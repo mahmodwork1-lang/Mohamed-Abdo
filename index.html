@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta property="og:title" content="كتب كتاب محمد وسلمى">
+<meta property="og:description" content="يدعوكم المهندس إبراهيم الزغبي لحضور كتب كتاب محمد وسلمى · الخميس ٢٦ نوفمبر ٢٠٢٦">
+<meta property="og:image" content="couple.jpg">
+<style>:root{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>كتب كتاب محمد وسلمى</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;500;600&display=swap">
+<style>
+/* Layout: a phone-width invitation column. Sealed envelope cover -> arched hero -> scratch-to-reveal date -> countdown -> programme -> place -> RSVP. Single deliberate light look: ivory paper, champagne gold, taupe envelope. */
+:root{
+  --paper:#fbf6ec;
+  --paper-2:#f3ead9;
+  --ink:#4a3b2a;
+  --ink-soft:#7d6a52;
+  --gold:#b8924f;
+  --gold-hi:#e7cf98;
+  --taupe:#8f8270;
+  --taupe-2:#a59885;
+  --line:#dccaa6;
+  --f-display:"Aref Ruqaa","Amiri",serif;
+  --f-body:"Amiri","Times New Roman",serif;
+  --f-ui:"Reem Kufi","Tahoma",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{background:var(--paper-2)}
+body{
+  color:var(--ink);font-family:var(--f-body);font-size:18px;line-height:1.8;
+  padding-left:max(16px, env(safe-area-inset-left,0px));
+  padding-right:max(16px, env(safe-area-inset-right,0px));
+  padding-block:0 40px;
+}
+body.locked{overflow:hidden}
+
+/* ---------- envelope cover ---------- */
+#env{
+  position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
+  background:
+    radial-gradient(circle at 50% 56%, rgba(255,236,190,.35), transparent 45%),
+    radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(40,28,15,.45) 100%),
+    var(--taupe);
+  transition:transform 1.3s cubic-bezier(.7,0,.3,1) 2.3s, opacity .9s ease 2.8s;
+  perspective:1400px;overflow:hidden;
+}
+#env .pattern{position:absolute;inset:0;opacity:.32;pointer-events:none}
+#env .flap{
+  position:absolute;left:0;right:0;top:0;height:56%;
+  background:linear-gradient(180deg,var(--taupe-2),var(--taupe));
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top center;transition:transform 1s cubic-bezier(.6,0,.3,1);
+  filter:drop-shadow(0 6px 10px rgba(60,45,30,.35));
+  z-index:2;
+}
+#env .flap::after{content:"";position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 2px,transparent 2px 9px)}
+#env .vline{position:absolute;inset:0;pointer-events:none;z-index:1}
+#env .seal{
+  position:absolute;top:56%;left:50%;transform:translate(-50%,-50%);z-index:3;
+  width:132px;height:132px;border-radius:50%;border:0;cursor:pointer;
+  background:radial-gradient(circle at 38% 32%, #fff6e2, #e6d6b6 45%, #c9b38a 100%);
+  box-shadow:0 10px 24px rgba(50,35,20,.4), inset 0 0 0 7px rgba(255,255,255,.35), inset 0 0 0 9px rgba(160,130,80,.35);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  font-family:var(--f-display);color:#7a5f36;transition:transform .5s ease, opacity .5s ease;
+  animation:pulse 2.4s ease-in-out infinite;
+}
+#env .seal b{font-size:2.1rem;line-height:1}
+#env .seal small{font-family:var(--f-ui);font-size:.68rem;letter-spacing:.04em;margin-top:6px;color:#8a7046}
+#env .seal:focus-visible{outline:3px solid #fff;outline-offset:6px}
+#env .hint{position:absolute;bottom:calc(9% + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;
+  font-family:var(--f-ui);color:#f6efe2;font-size:1rem;z-index:3;letter-spacing:.03em}
+#env .top-names{position:absolute;top:calc(14% + env(safe-area-inset-top,0px));left:0;right:0;text-align:center;z-index:3;
+  font-family:var(--f-display);color:#fbf3e4;font-size:1.9rem;text-shadow:0 2px 8px rgba(0,0,0,.2);transition:opacity .4s}
+@keyframes pulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.05)}}
+#env.open .flap{transform:rotateX(180deg)}
+#env.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.6);animation:none}
+#env.open .hint,#env.open .top-names{opacity:0;animation:none}
+#env.open{transform:translateY(-105%);opacity:0;pointer-events:none}
+#env.gone{display:none}
+
+/* ---------- invitation ---------- */
+.wrap{max-width:460px;margin:0 auto;background:var(--paper);min-height:100vh;
+  box-shadow:0 0 0 1px var(--line), 0 20px 50px rgba(90,70,40,.12);
+  display:flex;flex-direction:column;align-items:stretch;text-align:center}
+section{padding:36px 22px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.orn{width:170px;height:16px;color:var(--gold);margin-inline:auto}
+h2.sec{font-family:var(--f-display);font-weight:400;font-size:2rem;color:var(--ink);margin:0;line-height:1.3}
+.sub{font-family:var(--f-ui);font-size:.9rem;color:var(--ink-soft);margin:0}
+
+/* hero */
+.hero{padding:0;position:relative}
+.hero svg.scene{display:block;width:100%;height:auto}
+.hero .txt{position:absolute;top:21%;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.hero .kind{font-family:var(--f-display);font-size:1.7rem;color:var(--gold);line-height:1.2}
+.hero .names{font-family:var(--f-display);font-weight:700;font-size:clamp(2.4rem,11vw,3.2rem);line-height:1.2;color:var(--ink);margin:0}
+.hero .names i{font-style:normal;color:var(--gold);font-size:.7em;margin-inline:8px}
+.hero .when{font-family:var(--f-ui);font-size:1rem;color:var(--ink-soft)}
+
+.verse{font-size:1.1rem;color:var(--ink-soft);max-width:30ch;margin:0}
+.verse small{display:block;font-family:var(--f-ui);font-size:.72rem;color:var(--gold);margin-top:2px}
+.host{font-family:var(--f-ui);font-size:1rem;color:var(--ink-soft);margin:0}
+.host b{display:block;font-family:var(--f-display);font-weight:700;font-size:1.7rem;color:var(--ink);line-height:1.5}
+.msg{margin:0;max-width:32ch;font-size:1.12rem}
+
+/* scratch */
+.scratch-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:340px;direction:rtl}
+.sc{display:flex;flex-direction:column;align-items:center;gap:6px}
+.sc .box{position:relative;width:100%;aspect-ratio:1;max-width:100%;border-radius:14px;overflow:hidden;
+  background:#fffaf0;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 12px rgba(150,115,60,.15)}
+.sc .val{font-family:var(--f-display);font-weight:700;font-size:1.9rem;color:var(--ink);line-height:1}
+.sc .val.small{font-size:1.35rem}
+.sc canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;transition:opacity .6s}
+.sc canvas.done{opacity:0;pointer-events:none}
+.sc span{font-family:var(--f-ui);font-size:.8rem;color:var(--ink-soft)}
+.time-pill{font-family:var(--f-ui);font-size:1rem;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 18px;background:#fffaf0}
+
+/* countdown */
+.cd{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.cd .u{width:62px;padding:10px 4px;border-radius:12px;background:linear-gradient(160deg,var(--gold-hi),var(--gold));color:#fff;
+  box-shadow:0 4px 12px rgba(150,115,60,.25)}
+.cd b{display:block;font-family:var(--f-ui);font-weight:600;font-size:1.6rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.cd span{font-family:var(--f-ui);font-size:.75rem}
+.cd-done{font-family:var(--f-display);font-size:1.5rem;color:var(--gold)}
+
+/* timeline */
+.tl{position:relative;width:100%;max-width:360px;display:flex;flex-direction:column;gap:22px;padding-block:6px}
+.tl::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--line)}
+.ev{display:grid;grid-template-columns:1fr 34px 1fr;align-items:center;gap:8px}
+.ev .dot{width:34px;height:34px;border-radius:50%;background:var(--paper);border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold);position:relative;z-index:1}
+.ev .dot svg{width:18px;height:18px}
+.ev .t{font-family:var(--f-ui);font-weight:600;color:var(--gold);font-size:1rem}
+.ev .w{font-family:var(--f-display);font-size:1.25rem;line-height:1.3}
+.ev .t{text-align:left}.ev .w{text-align:right}
+.ev:nth-child(even) .t{order:3;text-align:right}.ev:nth-child(even) .w{order:1;text-align:left}.ev:nth-child(even) .dot{order:2}
+.note{font-family:var(--f-ui);font-size:.75rem;color:var(--ink-soft);margin:0}
+
+/* place */
+.place{width:100%;max-width:360px;border:1px solid var(--line);border-radius:18px;padding:22px 18px;background:#fffaf0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.place .pin{width:46px;height:46px;border-radius:50%;background:var(--paper-2);display:flex;align-items:center;justify-content:center;color:var(--gold)}
+.place .pin svg{width:24px;height:24px}
+
+.btn{font-family:var(--f-ui);font-size:1rem;text-decoration:none;cursor:pointer;border-radius:999px;
+  color:#fff;background:linear-gradient(160deg,#c9a463,var(--gold));border:0;padding:12px 26px;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 12px rgba(150,115,60,.3)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold);box-shadow:none}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.btn svg{width:18px;height:18px}
+
+/* rsvp */
+form{width:100%;max-width:360px;display:flex;flex-direction:column;gap:12px;text-align:right}
+label{font-family:var(--f-ui);font-size:.85rem;color:var(--ink-soft)}
+input[type=text],textarea{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:#fffaf0;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--gold-hi);border-color:var(--gold)}
+.choice{display:flex;gap:10px}
+.choice label{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:8px 10px;cursor:pointer;background:#fffaf0;color:var(--ink);font-size:.9rem}
+.choice input{accent-color:var(--gold)}
+.choice label:has(input:checked){border-color:var(--gold);background:var(--paper-2)}
+.err{font-family:var(--f-ui);font-size:.8rem;color:#a3462f;min-height:1.1em;margin:0}
+
+.closing{font-family:var(--f-display);font-size:1.6rem;margin:0}
+.toast{font-family:var(--f-ui);font-size:.8rem;color:var(--ink-soft);min-height:1.2em;margin:0}
+
+/* music */
+#music{position:fixed;z-index:40;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:calc(16px + env(safe-area-inset-left,0px));
+  width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:var(--paper);color:var(--gold);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(90,70,40,.2)}
+#music svg{width:22px;height:22px}
+#music.on{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media (prefers-reduced-motion:reduce){
+  #env .seal,#music.on{animation:none}
+  #env,#env .flap{transition-duration:.01s;transition-delay:0s}
+}
+
+/* hero motion */
+#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scene .sway{transform-box:fill-box;transform-origin:50% 0;animation:sway 4s ease-in-out infinite}
+.scene .sunglow{animation:glow 5s ease-in-out infinite}
+.scene .veil{transform-box:fill-box;transform-origin:0 0;animation:veil 5s ease-in-out infinite}
+.scene .veil.v2{animation-duration:6.5s;animation-delay:-1s}
+.scene .breathe{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 6s ease-in-out infinite}
+.hero .txt{animation:fadeUp 1.6s ease both 3.6s}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes glow{0%,100%{opacity:.75}50%{opacity:1}}
+@keyframes veil{0%,100%{transform:skewX(0) scaleX(1)}50%{transform:skewX(-4deg) scaleX(1.05)}}
+@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+@keyframes fadeUp{from{transform:translateY(10px);filter:blur(2px)}to{transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){.scene *, .hero .txt{animation:none!important}}
+
+/* envelope lights */
+#envLights{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+#env .garland{position:absolute;top:env(safe-area-inset-top,0px);left:0;width:100%;height:90px;z-index:4;pointer-events:none}
+#env .bulbs{position:absolute;inset:0;z-index:4;pointer-events:none}
+#env .bulbs i{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff1c4;
+  box-shadow:0 0 6px 2px rgba(255,225,150,.9),0 0 18px 6px rgba(255,210,120,.45);animation:twinkle 2.2s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+#env .halo{position:absolute;top:56%;left:50%;width:300px;height:300px;transform:translate(-50%,-50%);border-radius:50%;z-index:2;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,236,185,.75) 0%,rgba(255,220,150,.28) 35%,transparent 70%);animation:halo 3s ease-in-out infinite}
+@keyframes halo{0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(.92)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
+#env .hint{animation:shimmer 2.6s ease-in-out infinite}
+@keyframes shimmer{0%,100%{opacity:.55}50%{opacity:1;text-shadow:0 0 12px rgba(255,230,170,.9)}}
+#env .letter{position:absolute;left:50%;top:58%;width:min(78vw,320px);aspect-ratio:3/4;transform:translate(-50%,10%) scale(.9);z-index:1;
+  background:linear-gradient(180deg,#fffaf0,#f4e8d0);border:1px solid #e3cf9f;box-shadow:0 10px 30px rgba(40,28,15,.35);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;opacity:0;
+  transition:transform 1.3s cubic-bezier(.3,.7,.2,1) .8s, opacity .4s ease .8s}
+#env .letter::before{content:"";position:absolute;inset:10px;border:1px solid #d8bf86}
+#env .letter b{font-family:var(--f-display);font-size:2.2rem;color:#4a3b2a}
+#env .letter span{font-family:var(--f-ui);font-size:.85rem;color:#b8924f}
+#env .flash{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 50% 45%,rgba(255,250,235,1) 0%,rgba(255,236,190,.85) 30%,rgba(255,220,150,0) 75%)}
+#env.open .letter{opacity:1;transform:translate(-50%,-62%) scale(1)}
+#env.open .halo{animation:none;opacity:0;transition:opacity .6s}
+#env.open .flash{animation:flash 1.6s ease 1.9s both}
+@keyframes flash{0%{opacity:0}45%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#env .bulbs i,#env .halo,#env .hint{animation:none}#env .letter{transition-duration:.01s}}
+
+/* hero photo */
+.hero{padding:14px 14px 0;background:var(--paper)}
+.hero .photo{position:relative;overflow:hidden;border-radius:50% 50% 0 0 / 20% 20% 0 0;
+  box-shadow:0 0 0 2px var(--gold),0 0 0 7px var(--paper),0 0 0 8px var(--line),0 18px 40px rgba(90,70,40,.25)}
+.hero .photo img{display:block;width:100%;height:auto;max-width:100%;transform-origin:50% 70%;animation:kenburns 18s ease-in-out infinite alternate}
+.hero .photo::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,248,235,.88) 0%,rgba(255,248,235,.55) 26%,rgba(255,248,235,0) 42%,rgba(0,0,0,0) 80%,rgba(251,246,236,.6) 100%)}
+.hero .photo .frame{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 6px);pointer-events:none;z-index:1}
+.hero #dust{z-index:2}
+.hero .txt{top:9%;z-index:3}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.hero .photo img{animation:none}}
+</style>
+
+</head>
+<body>
+<!-- ===== Envelope cover ===== -->
+<div id="env" dir="rtl" lang="ar">
+  <svg class="pattern" aria-hidden="true" width="100%" height="100%">
+    <defs>
+      <pattern id="flor" width="90" height="90" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="#f6efe2" stroke-width="1">
+          <circle cx="45" cy="45" r="6"/>
+          <path d="M45 33c4 4 4 8 0 12-4-4-4-8 0-12zM45 57c4-4 4-8 0-12-4 4-4 8 0 12zM33 45c4-4 8-4 12 0-4 4-8 4-12 0zM57 45c-4-4-8-4-12 0 4 4 8 4 12 0z"/>
+          <path d="M0 0c10 6 14 14 12 22M90 90c-10-6-14-14-12-22M90 0c-6 10-14 14-22 12M0 90c6-10 14-14 22-12"/>
+        </g>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#flor)"/>
+  </svg>
+  <svg class="vline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 100 L50 56 L100 100" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".3"/>
+  </svg>
+  <canvas id="envLights" aria-hidden="true"></canvas>
+  <svg class="garland" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-10 6 Q100 80 200 30 T410 6" fill="none" stroke="rgba(255,240,205,.55)" stroke-width="1"/>
+  </svg>
+  <div class="bulbs" aria-hidden="true"></div>
+  <div class="letter" aria-hidden="true"><span>بسم الله</span><b>محمد و سلمى</b><span>كتب كتاب · ٢٦ نوفمبر</span></div>
+  <div class="halo" aria-hidden="true"></div>
+  <div class="flap"></div>
+  <div class="flash" aria-hidden="true"></div>
+  <div class="top-names">محمد و سلمى</div>
+  <button class="seal" id="seal" type="button" aria-label="افتح الدعوة">
+    <b>م ♡ س</b><small>٢٦ · ١١ · ٢٠٢٦</small>
+  </button>
+  <div class="hint">اضغط على الختم لفتح الدعوة</div>
+</div>
+
+<button id="music" type="button" aria-label="تشغيل الموسيقى" title="الموسيقى">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+</button>
+
+<!-- ===== Invitation ===== -->
+<main class="wrap" dir="rtl" lang="ar">
+
+  <div class="hero">
+    <div class="photo">
+      <img src="couple.jpg" alt="عريس وعروسة واقفين قدام جامع وقت الغروب" width="900" height="1594">
+      <svg class="frame" viewBox="0 0 100 177" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M3 177V40C3 18 50 3 50 3S97 18 97 40V177" fill="none" stroke="#e7cf98" stroke-width=".8" vector-effect="non-scaling-stroke"/>
+      </svg>
+    </div>
+    <canvas id="dust" aria-hidden="true"></canvas>
+    <div class="txt">
+      <div class="kind">كتب كتاب</div>
+      <h1 class="names"><span id="groom">محمد</span><i>و</i><span id="bride">سلمى</span></h1>
+      <div class="when" id="heroWhen">الخميس ٢٦ نوفمبر ٢٠٢٦</div>
+    </div>
+  </div>
+
+  <section>
+    <p class="verse">﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾<small>سورة الروم · ٢١</small></p>
+    <svg class="orn" viewBox="0 0 170 16" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M0 8h66M104 8h66"/><path d="M85 1l7 7-7 7-7-7z" fill="currentColor"/><circle cx="72" cy="8" r="2" fill="currentColor"/><circle cx="98" cy="8" r="2" fill="currentColor"/></svg>
+    <p class="host">يتشرّف بدعوتكم<b id="host">المهندس إبراهيم الزغبي</b>لحضور كتب كتاب نجله</p>
+    <p class="msg">وبوجودكم تكمل فرحتنا، ونتشرّف بمشاركتكم أجمل يوم في حياتنا</p>
+  </section>
+
+  <section style="background:var(--paper-2)">
+    <h2 class="sec">التاريخ</h2>
+    <p class="sub">✦ امسح بصباعك عشان يظهر التاريخ ✦</p>
+    <div class="scratch-row">
+      <div class="sc"><div class="box"><div class="val" id="vDay">٢٦</div><canvas aria-label="اكشف اليوم" tabindex="0"></canvas></div><span>اليوم</span></div>
+      <div class="sc"><div class="box"><div class="val small" id="vMonth">نوفمبر</div><canvas aria-label="اكشف الشهر" tabindex="0"></canvas></div><span>الشهر</span></div>
+      <div class="sc"><div class="box"><div class="val small" id="vYear">٢٠٢٦</div><canvas aria-label="اكشف السنة" tabindex="0"></canvas></div><span>السنة</span></div>
+    </div>
+    <div class="time-pill" id="timePill">الخميس · من ٣ لـ ٦ العصر</div>
+  </section>
+
+  <section>
+    <h2 class="sec">باقي على كتب الكتاب</h2>
+    <div class="cd" id="cd" aria-live="polite">
+      <div class="u"><b id="cd-d">٠</b><span>يوم</span></div>
+      <div class="u"><b id="cd-h">٠</b><span>ساعة</span></div>
+      <div class="u"><b id="cd-m">٠</b><span>دقيقة</span></div>
+      <div class="u"><b id="cd-s">٠</b><span>ثانية</span></div>
+    </div>
+  </section>
+
+  <section style="background:var(--paper-2)">
+    <h2 class="sec">برنامج اليوم</h2>
+    <div class="tl">
+      <div class="ev"><div class="t">٣:٠٠</div><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V10l8-6 8 6v11"/><path d="M9 21v-6h6v6"/></svg></div><div class="w">استقبال الضيوف</div></div>
+      <div class="ev"><div class="t">٣:٣٠</div><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg></div><div class="w">عقد القران</div></div>
+      <div class="ev"><div class="t">٤:٣٠</div><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 14h16a8 8 0 0 1-16 0z"/><path d="M12 6v3M9 3v2M15 3v2"/></svg></div><div class="w">الضيافة والتهاني</div></div>
+      <div class="ev"><div class="t">٦:٠٠</div><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></div><div class="w">ختام الحفل</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">المكان</h2>
+    <div class="place">
+      <div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+      <div style="font-family:var(--f-display);font-size:1.4rem" id="venue">مكان كتب الكتاب</div>
+      <p class="sub" id="addr">اضغط على الزرار والخريطة توصّلك</p>
+      <a class="btn" id="mapBtn" href="https://maps.app.goo.gl/4j9m7cV2Wv765V5p7" target="_blank" rel="noopener">افتح اللوكيشن</a>
+    </div>
+  </section>
+
+  <section style="background:var(--paper-2)">
+    <h2 class="sec">تأكيد الحضور</h2>
+    <p class="sub">نرجو تأكيد الحضور قبل الموعد</p>
+    <form id="rsvp" novalidate>
+      <div><label for="rName">الاسم</label><input type="text" id="rName" autocomplete="name" placeholder="اكتب اسمك"></div>
+      <div>
+        <label>هتشرّفنا؟</label>
+        <div class="choice">
+          <label><input type="radio" name="att" id="attYes" value="yes" checked> هحضر بكل سرور</label>
+          <label><input type="radio" name="att" id="attNo" value="no"> أعتذر عن الحضور</label>
+        </div>
+      </div>
+      <div><label for="rMsg">كلمة للعروسين</label><textarea id="rMsg" placeholder="ألف مبروك..."></textarea></div>
+      <p class="err" id="rErr" role="alert"></p>
+      <button class="btn" type="submit">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>
+        ابعت التأكيد على واتساب
+      </button>
+    </form>
+  </section>
+
+  <section>
+    <svg class="orn" viewBox="0 0 170 16" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M0 8h66M104 8h66"/><path d="M85 1l7 7-7 7-7-7z" fill="currentColor"/></svg>
+    <p class="closing">بحضوركم تكتمل فرحتنا</p>
+    <button class="btn ghost" id="shareBtn" type="button">انسخ لينك الدعوة</button>
+    <p class="toast" id="toast" role="status"></p>
+  </section>
+</main>
+
+<script>
+/* ====== البيانات ====== */
+const INFO = {
+  start: "2026-11-26T15:00:00+02:00",
+  end:   "2026-11-26T18:00:00+02:00",
+  whatsapp: "201551003001",            // رقم واتساب لتأكيد الحضور بالصيغة الدولية مثل 201001234567 (فاضي = يختار الضيف الشات)
+};
+/* ===================== */
+const $ = id => document.getElementById(id);
+const ar = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const target = new Date(INFO.start), endAt = new Date(INFO.end);
+
+
+/* envelope lights: bokeh + garland bulbs + opening burst */
+const envLights = (() => {
+  const c = $("envLights"), x = c.getContext("2d"), d = devicePixelRatio || 1;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let w, h, bokeh = [], sparks = [], running = true;
+  const bulbs = document.querySelector("#env .bulbs");
+  const size = () => {
+    w = c.width = innerWidth*d; h = c.height = innerHeight*d;
+    bokeh = Array.from({length:26}, () => ({x:Math.random()*w, y:Math.random()*h, r:(Math.random()*14+6)*d, v:(Math.random()*.25+.05)*d, a:Math.random()*6.28}));
+    bulbs.innerHTML = "";
+    for (let i = 0; i < 13; i++){
+      const t = i/12, px = t*innerWidth;
+      const q = (p0,p1,p2,u) => (1-u)*(1-u)*p0 + 2*(1-u)*u*p1 + u*u*p2;
+      const X = t*420-10;
+      let y; if (X <= 200){ const u = (X+10)/210; y = q(6,80,30,u); } else { const u = (X-200)/210; y = q(30,-20,6,u); }
+      const b = document.createElement("i"); b.style.left = (px-3.5)+"px"; b.style.top = "calc(env(safe-area-inset-top,0px) + "+(y-3)+"px)";
+      b.style.animationDelay = (-(i*0.37)%2.2)+"s"; bulbs.appendChild(b);
+    }
+  };
+  const draw = () => {
+    if (!running) return;
+    x.clearRect(0,0,w,h);
+    for (const p of bokeh){
+      p.y -= p.v; p.a += .015; if (p.y < -p.r) { p.y = h + p.r; p.x = Math.random()*w; }
+      x.globalAlpha = .12 + Math.sin(p.a)*.08;
+      const g = x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r); g.addColorStop(0,"#fff0c8"); g.addColorStop(1,"rgba(255,220,150,0)");
+      x.fillStyle = g; x.beginPath(); x.arc(p.x,p.y,p.r,0,7); x.fill();
+    }
+    for (let i = sparks.length-1; i >= 0; i--){
+      const s = sparks[i]; s.x += s.vx; s.y += s.vy; s.vy += .06*d; s.vx *= .99; s.life -= .012;
+      if (s.life <= 0){ sparks.splice(i,1); continue; }
+      x.globalAlpha = s.life; x.fillStyle = s.c;
+      x.save(); x.translate(s.x,s.y); x.rotate(s.rot += s.vr); x.fillRect(-s.s/2,-s.s/4,s.s,s.s/2); x.restore();
+    }
+    if (!reduce || sparks.length) requestAnimationFrame(draw);
+  };
+  addEventListener("resize", size); size(); draw();
+  return {
+    burst(){
+      const cx = w/2, cy = h*.56, cols = ["#f3dc9c","#d8b46a","#fff6dc","#c9a463","#ffffff"];
+      for (let i = 0; i < 140; i++){
+        const ang = Math.random()*Math.PI*2, sp = (Math.random()*7+2)*d;
+        sparks.push({x:cx, y:cy, vx:Math.cos(ang)*sp, vy:Math.sin(ang)*sp - 3*d, life:1+Math.random()*.6, s:(Math.random()*6+4)*d, rot:Math.random()*6, vr:(Math.random()-.5)*.3, c:cols[i%cols.length]});
+      }
+      if (reduce) requestAnimationFrame(draw);
+      setTimeout(() => running = false, 4200);
+    }
+  };
+})();
+function burst(){ setTimeout(() => envLights.burst(), 250); }
+
+/* envelope */
+document.body.classList.add("locked");
+const env = $("env");
+$("seal").addEventListener("click", () => {
+  env.classList.add("open");
+  startMusic();
+  burst();
+  setTimeout(() => { env.classList.add("gone"); document.body.classList.remove("locked"); }, 3800);
+});
+
+/* countdown */
+function tick(){
+  const diff = target - Date.now();
+  if (diff <= 0){
+    $("cd").innerHTML = Date.now() < endAt
+      ? '<div class="cd-done">كتب الكتاب شغّال دلوقتي، مستنيينك</div>'
+      : '<div class="cd-done">ألف مبروك للعروسين</div>';
+    return;
+  }
+  const s = Math.floor(diff/1000);
+  $("cd-d").textContent = ar(Math.floor(s/86400));
+  $("cd-h").textContent = ar(Math.floor(s%86400/3600));
+  $("cd-m").textContent = ar(Math.floor(s%3600/60));
+  $("cd-s").textContent = ar(s%60);
+  setTimeout(tick, 1000);
+}
+tick();
+
+/* scratch cards */
+document.querySelectorAll(".sc canvas").forEach(cv => {
+  const ctx = cv.getContext("2d");
+  let w, h, drawing = false, done = false, moves = 0;
+  const paint = () => {
+    const r = cv.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+    w = cv.width = Math.max(1, r.width*dpr); h = cv.height = Math.max(1, r.height*dpr);
+    const g = ctx.createLinearGradient(0,0,w,h);
+    g.addColorStop(0,"#e9d39f"); g.addColorStop(.45,"#c9a463"); g.addColorStop(.55,"#f3e2b6"); g.addColorStop(1,"#b8924f");
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+    ctx.strokeStyle = "rgba(255,255,255,.25)"; ctx.lineWidth = 2*dpr;
+    for (let x=-h; x<w; x+=14*dpr){ ctx.beginPath(); ctx.moveTo(x,h); ctx.lineTo(x+h,0); ctx.stroke(); }
+  };
+  const reveal = () => { if (done) return; done = true; cv.classList.add("done"); };
+  const scratch = e => {
+    if (!drawing || done) return;
+    const r = cv.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+    const x = (e.clientX - r.left)*dpr, y = (e.clientY - r.top)*dpr;
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.beginPath(); ctx.arc(x, y, 16*dpr, 0, Math.PI*2); ctx.fill();
+    if (++moves % 8 === 0){
+      const d = ctx.getImageData(0,0,w,h).data; let clear = 0;
+      for (let i=3; i<d.length; i+=64) if (d[i] === 0) clear++;
+      if (clear / (d.length/64) > .45) reveal();
+    }
+  };
+  cv.addEventListener("pointerdown", e => { drawing = true; cv.setPointerCapture(e.pointerId); scratch(e); });
+  cv.addEventListener("pointermove", scratch);
+  cv.addEventListener("pointerup", () => drawing = false);
+  cv.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); reveal(); } });
+  cv.addEventListener("dblclick", reveal);
+  requestAnimationFrame(paint);
+  addEventListener("resize", () => { if (!done) paint(); });
+});
+
+/* RSVP via WhatsApp */
+$("rsvp").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("rName").value.trim();
+  if (!name){ $("rErr").textContent = "اكتب اسمك الأول"; $("rName").focus(); return; }
+  $("rErr").textContent = "";
+  const yes = $("attYes").checked;
+  const msg = $("rMsg").value.trim();
+  const text = `تأكيد حضور كتب كتاب محمد وسلمى\nالاسم: ${name}\n${yes ? "هحضر بكل سرور" : "أعتذر عن الحضور"}${msg ? "\nكلمة للعروسين: " + msg : ""}`;
+  const url = "https://wa.me/" + INFO.whatsapp + "?text=" + encodeURIComponent(text);
+  const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener";
+  document.body.appendChild(a); a.click(); a.remove();
+});
+
+/* copy link */
+$("shareBtn").addEventListener("click", () => {
+  const url = location.href.split("#")[0];
+  try { navigator.clipboard.writeText(url).then(() => $("toast").textContent = "اتنسخ اللينك، ابعته لحبايبك", () => $("toast").textContent = url); }
+  catch(e){ $("toast").textContent = url; }
+});
+
+
+/* gold dust over hero */
+(() => {
+  const c = $("dust"); if (!c) return; const x = c.getContext("2d");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let w, h, pts = [];
+  const size = () => { const r = c.getBoundingClientRect(), d = devicePixelRatio||1; w = c.width = r.width*d; h = c.height = r.height*d;
+    pts = Array.from({length:45}, () => ({x:Math.random()*w, y:Math.random()*h, r:(Math.random()*1.8+.6)*d, v:(Math.random()*.35+.1)*d, a:Math.random()*6.28, dx:(Math.random()-.5)*.2*d})); };
+  const draw = () => { x.clearRect(0,0,w,h);
+    for (const p of pts){ p.y -= p.v; p.x += p.dx; p.a += .03; if (p.y < -4){ p.y = h+4; p.x = Math.random()*w; }
+      const al = .35 + Math.sin(p.a)*.35; x.globalAlpha = Math.max(0, al);
+      const g = x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*3); g.addColorStop(0,"#fff3c8"); g.addColorStop(1,"rgba(216,180,106,0)");
+      x.fillStyle = g; x.beginPath(); x.arc(p.x,p.y,p.r*3,0,7); x.fill(); }
+    requestAnimationFrame(draw); };
+  addEventListener("resize", size); size(); draw();
+})();
+
+/* song */
+const song = new Audio("song.mp3"); song.loop = true; song.preload = "auto";
+let playing = false;
+function startMusic(){
+  song.play().then(() => {
+    playing = true; $("music").classList.add("on"); $("music").setAttribute("aria-label","إيقاف الموسيقى");
+  }).catch(() => {});
+}
+function stopMusic(){
+  song.pause(); playing = false;
+  $("music").classList.remove("on"); $("music").setAttribute("aria-label","تشغيل الموسيقى");
+}
+$("music").addEventListener("click", () => playing ? stopMusic() : startMusic());
+</script>
+
+</body>
+</html>
