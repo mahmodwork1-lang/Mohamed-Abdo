@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الأربعون النووية – مسجد اليسر</title>
+<style>
+@font-face{font-family:Amiri;src:url(fonts/amiri-arabic-400-normal.woff2);font-weight:400}
+@font-face{font-family:Amiri;src:url(fonts/amiri-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Ruqaa;src:url(fonts/aref-ruqaa-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Tajawal;src:url(fonts/tajawal-arabic-500-normal.woff2);font-weight:500}
+@font-face{font-family:Tajawal;src:url(fonts/tajawal-arabic-700-normal.woff2);font-weight:700}
+html,body{margin:0;background:#072219}
+canvas{display:block;width:540px;height:960px}
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+/* ============ إعدادات قابلة للتعديل لاحقًا ============ */
+const CONFIG = {
+  // اكتب موعد الدورة ووسيلة التواصل هنا عند توفرها، ثم أعد التصيير
+  courseDate: '',
+  contact: '',
+  logoSrc: 'logo.png' // إن وُجد ملف الشعار الرسمي بهذا الاسم فسيُستخدم بدل الشعار المؤقت
+};
+
+/* ============ النصوص والتوقيتات ============ */
+const SUBS = [
+  [0.7, 3.5, 'كيف نبني جيلًا يعرف دينه،'],
+  [3.5, 7.7, 'ويقتدي بنبيه، ويتحلى بمكارم الأخلاق؟'],
+  [8.3, 11.2, 'من هدي النبي ﷺ، ومن أعظم ما جمع من جوامع كلمه،'],
+  [11.2, 14.6, 'تأتي الأربعون النووية؛ أحاديث عظيمة اختارها الإمام النووي،'],
+  [14.6, 17.8, 'جمعت أصولًا مهمة من دين الإسلام.'],
+  [18.3, 20.9, 'نتعلم فيها الإخلاص، ومراقبة الله،'],
+  [20.9, 24.0, 'وحب الخير للناس، والرحمة، وحسن الخلق،'],
+  [24.0, 28.6, 'ونتعرف على قواعد عظيمة في العبادة والمعاملات،'],
+  [28.6, 32.8, 'ونفهم كيف نطبق سنة نبينا ﷺ في حياتنا اليومية.'],
+  [33.3, 36.6, 'ليست غايتنا أن نحفظ الأحاديث فحسب،'],
+  [36.6, 40.0, 'بل أن نفهم معانيها، ونعمل بها،'],
+  [40.0, 44.8, 'ونجعلها أخلاقًا نعيش بها، وأعمالًا نتقرب بها إلى الله.'],
+  [45.3, 48.6, 'يدعوكم مسجد اليسر للانضمام إلى دورة الأربعين النووية،'],
+  [48.6, 51.9, 'رحلة إيمانية وتربوية نتعلم فيها حديثًا بعد حديث،'],
+  [51.9, 54.7, 'ونحفظ، ونتدبر، ونتنافس في الخير.'],
+  [54.7, 59.5, 'فهيا بنا نقترب من هدي نبينا ﷺ، ونبدأ رحلة العلم والعمل!']
+];
+if (window.SUBS_OVERRIDE) SUBS.splice(0, SUBS.length, ...window.SUBS_OVERRIDE);
+
+/* ============ أدوات ============ */
+const W = 1080, H = 1920;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const COL = {deep:'#06241a', green:'#0d3b2e', green2:'#165642', green3:'#1f6b52', gold:'#d6a94a', gold2:'#f4d68c',
+  beige:'#eadcbc', beige2:'#f3e9d2', ivory:'#fbf7ee', ink:'#3d2b14', brown:'#8a5a2b', skin:'#e8c29c', skin2:'#d7a97f'};
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=t=>1-Math.pow(1-t,3);              // ease out cubic
+const eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const eback=t=>{const c1=1.4,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)};
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function fadeWin(t,a,b,fi=.5,fo=.5){return Math.min(seg(t,a,a+fi), 1-seg(t,b-fo,b))}
+function A(a,fn){ if(a<=0.002) return; ctx.save(); ctx.globalAlpha*=a; fn(); ctx.restore(); }
+function font(sz,fam='Amiri',w=700){return `${w} ${sz}px ${fam}, Amiri, serif`}
+function text(s,x,y,o={}){
+  ctx.save();
+  ctx.font=font(o.size||60,o.fam||'Amiri',o.w||700);
+  ctx.direction='rtl'; ctx.textAlign=o.align||'center'; ctx.textBaseline='middle';
+  if(o.glow){ctx.shadowColor=o.glowColor||'rgba(244,214,140,.9)'; ctx.shadowBlur=o.glow;}
+  if(o.stroke){ctx.lineWidth=o.stroke; ctx.strokeStyle=o.strokeColor||COL.deep; ctx.lineJoin='round'; ctx.strokeText(s,x,y);}
+  if(o.grad){const m=ctx.measureText(s).width;const g=ctx.createLinearGradient(0,y-(o.size||60)/2,0,y+(o.size||60)/2);g.addColorStop(0,COL.gold2);g.addColorStop(.55,COL.gold);g.addColorStop(1,'#a87a2a');ctx.fillStyle=g;}
+  else ctx.fillStyle=o.color||COL.ivory;
+  ctx.fillText(s,x,y);
+  ctx.restore();
+}
+function measure(s,sz,fam,w){ctx.save();ctx.font=font(sz,fam,w);const m=ctx.measureText(s).width;ctx.restore();return m}
+// كشف النص من اليمين إلى اليسار
+function revealText(s,x,y,p,o={}){
+  const wdt=measure(s,o.size||60,o.fam||'Amiri',o.w||700)+80;
+  ctx.save(); ctx.beginPath();
+  const right=x+wdt/2; ctx.rect(right-wdt*p, y-(o.size||60)*1.2, wdt*p, (o.size||60)*2.4); ctx.clip();
+  text(s,x,y,o); ctx.restore();
+}
+function rrect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function star8(x,y,r,rot=0){ctx.beginPath();for(let i=0;i<16;i++){const a=rot+i*Math.PI/8;const rr=i%2?r*0.72:r;ctx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}ctx.closePath();}
+function octa(x,y,r,rot=0){ // نجمة ثمانية بمربعين متداخلين
+  ctx.beginPath();for(let k=0;k<2;k++){const off=rot+k*Math.PI/4;for(let i=0;i<4;i++){const a=off+i*Math.PI/2;ctx[i?'lineTo':'moveTo'](x+Math.cos(a)*r,y+Math.sin(a)*r)}ctx.closePath();}
+}
+function archPath(cx,bottom,w,top,spring){
+  const L=cx-w/2,R=cx+w/2;
+  ctx.beginPath();ctx.moveTo(L,bottom);ctx.lineTo(L,spring);
+  ctx.bezierCurveTo(L,spring-(spring-top)*0.55, cx-w*0.18,top+ (spring-top)*0.12, cx,top);
+  ctx.bezierCurveTo(cx+w*0.18,top+(spring-top)*0.12, R,spring-(spring-top)*0.55, R,spring);
+  ctx.lineTo(R,bottom);ctx.closePath();
+}
+
+/* ============ خلفية الزخرفة ============ */
+const pat=document.createElement('canvas');pat.width=W+240;pat.height=H+240;
+(function(){const p=pat.getContext('2d');p.strokeStyle='rgba(214,169,74,1)';p.lineWidth=2;
+  const s=120;for(let y=0;y<pat.height+s;y+=s)for(let x=0;x<pat.width+s;x+=s){
+    const cx=x,cy=y; p.beginPath();
+    for(let k=0;k<2;k++){const off=k*Math.PI/4;for(let i=0;i<=4;i++){const a=off+i*Math.PI/2;const px=cx+Math.cos(a)*42,py=cy+Math.sin(a)*42;i?p.lineTo(px,py):p.moveTo(px,py)}}
+    p.stroke();
+    p.beginPath();p.moveTo(cx+42,cy);p.lineTo(cx+s-42,cy);p.moveTo(cx,cy+42);p.lineTo(cx,cy+s-42);p.stroke();
+    p.beginPath();p.arc(cx+s/2,cy+s/2,10,0,Math.PI*2);p.stroke();
+  }})();
+const DUST=(()=>{const r=rng(7),a=[];for(let i=0;i<70;i++)a.push({x:r()*W,y:r()*H,s:1+r()*3.5,sp:8+r()*22,ph:r()*6.28,a:.25+r()*.6});return a})();
+function background(t,warm=0){
+  const g=ctx.createRadialGradient(W/2,H*0.42,80,W/2,H*0.5,H*0.8);
+  g.addColorStop(0,warm?'#2a6a50':'#1d5a45');g.addColorStop(.55,COL.green);g.addColorStop(1,'#041a12');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  A(.07,()=>ctx.drawImage(pat,-120+Math.sin(t*.05)*60,-120-(t*6)%120));
+  // غبار ذهبي
+  for(const d of DUST){const y=(d.y-t*d.sp+H*4)%H;const x=d.x+Math.sin(t*.4+d.ph)*20;
+    A(d.a*(0.5+0.5*Math.sin(t*1.3+d.ph)),()=>{ctx.fillStyle=COL.gold2;ctx.shadowColor=COL.gold2;ctx.shadowBlur=8;ctx.beginPath();ctx.arc(x,y,d.s,0,7);ctx.fill();});}
+  // تظليل الأطراف
+  const v=ctx.createRadialGradient(W/2,H/2,H*0.3,W/2,H/2,H*0.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.55)');
+  ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
+}
+function glowSpot(x,y,r,a,col='244,214,140'){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(1,`rgba(${col},0)`);ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r);}
+function rays(x,y,len,n,a,t){ctx.save();ctx.translate(x,y);ctx.rotate(t*0.05);for(let i=0;i<n;i++){ctx.rotate(Math.PI*2/n);const g=ctx.createLinearGradient(0,0,0,-len);g.addColorStop(0,`rgba(244,214,140,${a})`);g.addColorStop(1,'rgba(244,214,140,0)');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(-14,0);ctx.lineTo(14,0);ctx.lineTo(60,-len);ctx.lineTo(-60,-len);ctx.fill();}ctx.restore();}
+function ornamentLine(cx,y,w,a=1){A(a,()=>{ctx.strokeStyle=COL.gold;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(cx-w/2,y);ctx.lineTo(cx-30,y);ctx.moveTo(cx+30,y);ctx.lineTo(cx+w/2,y);ctx.stroke();ctx.fillStyle=COL.gold;octa(cx,y,18,Math.PI/8);ctx.fill();ctx.fillStyle=COL.deep;ctx.beginPath();ctx.arc(cx,y,6,0,7);ctx.fill();
+  [-1,1].forEach(s=>{ctx.fillStyle=COL.gold;ctx.beginPath();ctx.arc(cx+s*w/2,y,5,0,7);ctx.fill()});});}
+
+/* ============ الشخصيات (بأسلوب مسطّح بلا ملامح) ============ */
+function limb(x,y,a1,a2,l1,l2,col,wd){const ex=x+Math.sin(a1)*l1,ey=y+Math.cos(a1)*l1;const hx=ex+Math.sin(a2)*l2,hy=ey+Math.cos(a2)*l2;
+  ctx.strokeStyle=col;ctx.lineWidth=wd;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(ex,ey);ctx.lineTo(hx,hy);ctx.stroke();return[hx,hy]}
+function shade(hex,f){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;r=clamp(Math.round(r*f),0,255);g=clamp(Math.round(g*f),0,255);b=clamp(Math.round(b*f),0,255);return`rgb(${r},${g},${b})`}
+function person(o){
+  const s=o.s||1, robe=o.robe||'#ffffff', skin=o.skin||COL.skin, sleeve=shade(robe,.9);
+  ctx.save();ctx.translate(o.x,o.y);ctx.scale(s*(o.flip?-1:1),s);
+  if(o.bow) {ctx.rotate(o.bow);}
+  const sit=o.pose==='sit';
+  const shY=sit?-170:-205, hemY=sit?-40:-14, headY=sit?-210:-246;
+  // ظل
+  A(.18,()=>{ctx.fillStyle='#000';ctx.beginPath();ctx.ellipse(0,0,sit?110:62,12,0,0,7);ctx.fill()});
+  if(sit){ctx.fillStyle=shade(robe,.82);ctx.beginPath();ctx.ellipse(0,-26,98,30,0,0,7);ctx.fill();}
+  else{ctx.fillStyle='#4a3a2a';ctx.beginPath();ctx.ellipse(-22,-6,20,8,0,0,7);ctx.ellipse(22,-6,20,8,0,0,7);ctx.fill();}
+  // الجسم
+  ctx.fillStyle=robe;ctx.beginPath();
+  ctx.moveTo(-44,shY);ctx.quadraticCurveTo(0,shY-14,44,shY);
+  ctx.lineTo(sit?72:60,hemY);ctx.quadraticCurveTo(0,hemY+(sit?6:10),sit?-72:-60,hemY);ctx.closePath();ctx.fill();
+  ctx.strokeStyle=shade(robe,.8);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,shY+4);ctx.lineTo(0,shY+60);ctx.stroke();
+  if(o.vest){ctx.fillStyle=o.vest;ctx.beginPath();ctx.moveTo(-44,shY);ctx.lineTo(-20,shY-4);ctx.lineTo(-26,hemY+(sit?-10:-40));ctx.lineTo(-58,hemY+(sit?-10:-40));ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(44,shY);ctx.lineTo(20,shY-4);ctx.lineTo(26,hemY+(sit?-10:-40));ctx.lineTo(58,hemY+(sit?-10:-40));ctx.closePath();ctx.fill();}
+  // الرأس
+  if(o.cap==='hijab'){
+    const hc=o.capColor||'#7a9e8e';
+    ctx.fillStyle=hc;ctx.beginPath();ctx.ellipse(0,headY+2,44,48,0,0,7);ctx.fill();
+    ctx.beginPath();ctx.moveTo(-46,headY+10);ctx.quadraticCurveTo(-62,shY+30,-52,shY+46);ctx.lineTo(52,shY+46);ctx.quadraticCurveTo(62,shY+30,46,headY+10);ctx.fill();
+    ctx.fillStyle=skin;ctx.beginPath();ctx.ellipse(3,headY+6,25,30,0,0,7);ctx.fill();
+  } else if(o.back){
+    ctx.fillStyle=skin;ctx.fillRect(-11,headY+24,22,22);
+    ctx.fillStyle='#2f2218';ctx.beginPath();ctx.arc(0,headY,36,0,7);ctx.fill();
+    ctx.fillStyle=skin;ctx.beginPath();ctx.ellipse(-35,headY+4,7,10,0,0,7);ctx.ellipse(35,headY+4,7,10,0,0,7);ctx.fill();
+    ctx.fillStyle=o.capColor||'#fff';ctx.beginPath();ctx.arc(0,headY-6,35,Math.PI,0);ctx.closePath();ctx.fill();
+  } else {
+    ctx.fillStyle=skin;ctx.fillRect(-11,headY+24,22,22);
+    ctx.beginPath();ctx.arc(0,headY,36,0,7);ctx.fill();
+    ctx.fillStyle=skin;ctx.beginPath();ctx.ellipse(-35,headY+4,7,10,0,0,7);ctx.ellipse(35,headY+4,7,10,0,0,7);ctx.fill();
+    if(o.beard){ctx.fillStyle=o.beard;ctx.beginPath();ctx.moveTo(-33,headY+12);ctx.quadraticCurveTo(-28,headY+54,0,headY+58);ctx.quadraticCurveTo(28,headY+54,33,headY+12);ctx.quadraticCurveTo(0,headY+36,-33,headY+12);ctx.fill();}
+    if(o.cap==='imama'){ctx.fillStyle=o.capColor||'#fff';ctx.beginPath();ctx.ellipse(0,headY-16,42,26,0,Math.PI,0);ctx.ellipse(0,headY-14,40,12,0,0,Math.PI);ctx.fill();
+      ctx.strokeStyle='rgba(0,0,0,.1)';ctx.lineWidth=2;for(let i=0;i<3;i++){ctx.beginPath();ctx.ellipse(0,headY-22+i*7,38,9,0,Math.PI*1.05,Math.PI*1.95);ctx.stroke();}}
+    else {ctx.fillStyle='#3a2a1c';ctx.beginPath();ctx.arc(0,headY,37,Math.PI*1.08,Math.PI*1.92);ctx.fill();
+      ctx.fillStyle=o.capColor||'#fff';ctx.beginPath();ctx.arc(0,headY-8,34,Math.PI,0);ctx.closePath();ctx.fill();
+      ctx.fillStyle='rgba(0,0,0,.08)';ctx.fillRect(-34,headY-12,68,5);}
+  }
+  // الذراعان
+  const aL=o.armL||[0.15,0.1], aR=o.armR||[-0.15,-0.1];
+  const hands=[];
+  [[-38,aL],[38,aR]].forEach(([sx,a])=>{const h=limb(sx,shY+12,a[0],a[1],64,58,sleeve,25);hands.push(h)});
+  ctx.fillStyle=skin;hands.forEach(h=>{ctx.beginPath();ctx.arc(h[0],h[1],12,0,7);ctx.fill();});
+  if(o.holdBook){const h=hands[o.holdBook==='L'?0:1];bookIcon(h[0]+(o.holdBook==='L'?-6:6),h[1]-14,o.bookColor||COL.green2,0.9);}
+  ctx.restore();
+}
+function bookIcon(x,y,col,s=1,open=false){ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+  if(open){ctx.fillStyle=COL.ivory;ctx.beginPath();ctx.moveTo(0,4);ctx.quadraticCurveTo(-30,-6,-56,0);ctx.lineTo(-56,34);ctx.quadraticCurveTo(-30,28,0,38);ctx.quadraticCurveTo(30,28,56,34);ctx.lineTo(56,0);ctx.quadraticCurveTo(30,-6,0,4);ctx.fill();
+    ctx.strokeStyle='rgba(61,43,20,.35)';ctx.lineWidth=2;for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(-48,8+i*8);ctx.lineTo(-10,10+i*8);ctx.moveTo(10,10+i*8);ctx.lineTo(48,8+i*8);ctx.stroke();}
+    ctx.fillStyle=col;ctx.fillRect(-58,32,116,6);}
+  else{ctx.fillStyle=col;rrect(-26,-34,52,68,5);ctx.fill();ctx.strokeStyle=COL.gold;ctx.lineWidth=2;rrect(-20,-28,40,56,3);ctx.stroke();ctx.fillStyle=COL.gold;octa(0,0,9);ctx.fill();}
+  ctx.restore();}
+
+/* ============ المشهد 1: الكتاب يُفتح (0–8) ============ */
+const WORDS=[['الإيمان',-290,-360],['الإخلاص',290,-360],['الرحمة',-330,-210],['الأخلاق',330,-210],['العمل الصالح',0,-490]];
+function scene1(t){
+  const z=1+t*0.012; ctx.save();ctx.translate(W/2,H/2);ctx.scale(z,z);ctx.translate(-W/2,-H/2);
+  const bx=540, by=1160, pw=330, ph=440;
+  const open=eio(seg(t,0.9,2.5));
+  // هالة ضوئية
+  A(open,()=>{rays(bx,by-40,900,14,.10,t);glowSpot(bx,by-30,620,.55);});
+  A(.35,()=>{ctx.fillStyle='#000';ctx.beginPath();ctx.ellipse(bx,by+ph/2+30,pw*1.15,40,0,0,7);ctx.fill()});
+  // الصفحات
+  const pageG=(x0,x1)=>{const g=ctx.createLinearGradient(x0,0,x1,0);g.addColorStop(0,'#e7d6b0');g.addColorStop(1,COL.ivory);return g};
+  ctx.save();
+  // الصفحة اليسرى (تظهر مع الفتح)
+  ctx.fillStyle=COL.green;rrect(bx-pw-14,by-ph/2-12,2*pw+28,ph+24,14);ctx.fill();
+  ctx.fillStyle=pageG(bx-pw,bx);ctx.beginPath();ctx.moveTo(bx,by-ph/2+10);ctx.quadraticCurveTo(bx-pw/2,by-ph/2-12,bx-pw,by-ph/2);ctx.lineTo(bx-pw,by+ph/2);ctx.quadraticCurveTo(bx-pw/2,by+ph/2-14,bx,by+ph/2+8);ctx.fill();
+  ctx.fillStyle=pageG(bx+pw,bx);ctx.beginPath();ctx.moveTo(bx,by-ph/2+10);ctx.quadraticCurveTo(bx+pw/2,by-ph/2-12,bx+pw,by-ph/2);ctx.lineTo(bx+pw,by+ph/2);ctx.quadraticCurveTo(bx+pw/2,by+ph/2-14,bx,by+ph/2+8);ctx.fill();
+  // أسطر على الصفحات
+  A(open,()=>{ctx.strokeStyle='rgba(61,43,20,.22)';ctx.lineWidth=4;ctx.lineCap='round';
+    for(let i=0;i<9;i++){const yy=by-ph/2+60+i*40;ctx.beginPath();ctx.moveTo(bx-pw+40,yy);ctx.lineTo(bx-40-(i%3)*30,yy);ctx.stroke();ctx.beginPath();ctx.moveTo(bx+40+(i%2)*40,yy);ctx.lineTo(bx+pw-40,yy);ctx.stroke();}
+    ctx.strokeStyle=COL.gold;ctx.lineWidth=2;rrect(bx-pw+18,by-ph/2+18,pw-36,ph-36,6);ctx.stroke();rrect(bx+18,by-ph/2+18,pw-36,ph-36,6);ctx.stroke();});
+  // الغلاف: يدور حول الكعب (الكعب في الوسط، والغلاف يغطي النصف الأيسر ثم ينفتح نحو اليسار)
+  const ang=open*Math.PI; const cw=Math.cos(ang); // 1 مغلق -> -1 مفتوح
+  if(cw>-0.98){
+    ctx.save();ctx.translate(bx,0);ctx.scale(cw,1);
+    const front=cw>0;
+    ctx.fillStyle=front?COL.green2:'#0f4535';rrect(-pw-14,by-ph/2-12,pw+14,ph+24,14);ctx.fill();
+    if(front){ctx.strokeStyle=COL.gold;ctx.lineWidth=5;rrect(-pw+10,by-ph/2+12,pw-34,ph-24,10);ctx.stroke();
+      ctx.lineWidth=2;rrect(-pw+26,by-ph/2+28,pw-66,ph-56,6);ctx.stroke();
+      ctx.fillStyle=COL.gold;octa(-pw/2-8,by,70,t*0.2);ctx.fill();ctx.fillStyle=COL.green2;octa(-pw/2-8,by,52,t*0.2);ctx.fill();
+      ctx.fillStyle=COL.gold;star8(-pw/2-8,by,26);ctx.fill();}
+    ctx.restore();
+  }
+  ctx.restore();
+  // الكلمات المضيئة
+  WORDS.forEach((w,i)=>{const st=2.3+i*0.42;const p=eo(seg(t,st,st+1.1));if(p<=0)return;
+    const fx=bx+w[1]*p, fy=(by-60)+w[2]*p+Math.sin(t*1.2+i)*6;
+    A(Math.min(1,p*1.5)*(1-seg(t,7.4,8.2)*0.6),()=>{glowSpot(fx,fy,150,.25*p);text(w[0],fx,fy,{size:62+8*p,fam:'Amiri',color:COL.gold2,glow:28});});
+    A(.6*(1-p),()=>{ctx.fillStyle=COL.gold2;for(let k=0;k<6;k++){ctx.beginPath();ctx.arc(lerp(bx,fx,1-k*0.12)+Math.sin(k*2+i)*14,lerp(by-60,fy,1-k*0.12),5-k*0.6,0,7);ctx.fill();}});
+  });
+  ctx.restore();
+  // العنوان
+  const tp=seg(t,4.4,5.6);
+  A(eo(tp),()=>{text('جيل يعرف دينه...',W/2,250,{size:92,fam:'Ruqaa',grad:true,glow:20,glowColor:'rgba(0,0,0,.6)'});});
+  const tp2=seg(t,5.3,6.5);
+  A(eo(tp2),()=>{text('ويقتدي بنبيه',W/2,375,{size:92,fam:'Ruqaa',grad:true,glow:20,glowColor:'rgba(0,0,0,.6)'});ornamentLine(W/2,470,420,eo(tp2));});
+}
+
+/* ============ المشهد 2: المخطوطة والعنوان (8–18) ============ */
+const HADITH2=['«إنما الأعمال بالنيات»','«الدين النصيحة»','«احفظ الله يحفظك»','«لا تغضب»','«من حسن إسلام المرء تركه ما لا يعنيه»'];
+function scroll(cx,cy,w,hFull,p,t){
+  const h=hFull*p;
+  const top=cy-h/2, bot=cy+h/2;
+  const g=ctx.createLinearGradient(cx-w/2,0,cx+w/2,0);g.addColorStop(0,'#e2cd9f');g.addColorStop(.15,COL.beige2);g.addColorStop(.85,COL.beige2);g.addColorStop(1,'#e2cd9f');
+  ctx.fillStyle=g;ctx.fillRect(cx-w/2,top,w,h);
+  ctx.strokeStyle='rgba(138,90,43,.5)';ctx.lineWidth=3;ctx.strokeRect(cx-w/2+26,top+20,w-52,Math.max(0,h-40));
+  ctx.strokeStyle='rgba(214,169,74,.8)';ctx.lineWidth=2;ctx.strokeRect(cx-w/2+36,top+30,w-72,Math.max(0,h-60));
+  [top,bot].forEach(y=>{const rg=ctx.createLinearGradient(0,y-24,0,y+24);rg.addColorStop(0,'#6b4320');rg.addColorStop(.5,'#b98a4b');rg.addColorStop(1,'#5a3818');
+    ctx.fillStyle=rg;rrect(cx-w/2-30,y-24,w+60,48,24);ctx.fill();ctx.fillStyle=COL.gold;[cx-w/2-44,cx+w/2+44].forEach(x=>{ctx.beginPath();ctx.arc(x,y,22,0,7);ctx.fill();});});
+  return [top,bot];
+}
+const PAGES=(()=>{const r=rng(11),a=[];for(let i=0;i<7;i++)a.push({x:r()*W,y:r()*H,rot:(r()-.5)*.8,sp:20+r()*30,ph:r()*6});return a})();
+function scene2(t){ // t محلي من 0 إلى 10
+  // أوراق متطايرة في الخلفية
+  PAGES.forEach(pg=>{const y=(pg.y-t*pg.sp+H*3)%H;A(.18,()=>{ctx.save();ctx.translate(pg.x+Math.sin(t*.5+pg.ph)*30,y);ctx.rotate(pg.rot+Math.sin(t*.4+pg.ph)*.2);
+    ctx.fillStyle=COL.beige;ctx.fillRect(-70,-90,140,180);ctx.strokeStyle='rgba(61,43,20,.5)';ctx.lineWidth=4;for(let k=0;k<6;k++){ctx.beginPath();ctx.moveTo(-50,-60+k*24);ctx.lineTo(50-(k%2)*30,-60+k*24);ctx.stroke();}ctx.restore();});});
+  // العنوان
+  const tp=seg(t,2.6,4.4);
+  A(seg(t,2.6,3.0),()=>{glowSpot(W/2,300,420,.35*eo(tp));revealText('الأربعون النووية',W/2,300,eio(tp),{size:150,fam:'Ruqaa',grad:true,glow:26,glowColor:'rgba(0,0,0,.55)'});});
+  A(eo(seg(t,4.0,4.8)),()=>{ornamentLine(W/2,430,560);});
+  // المخطوطة
+  const p=eio(seg(t,0.3,1.9));
+  const cy=1060, fullH=880, w=820;
+  const sc=lerp(.9,1,p);
+  ctx.save();ctx.translate(W/2,cy);ctx.scale(sc,sc);ctx.translate(-W/2,-cy);
+  A(.4,()=>{ctx.fillStyle='#000';ctx.beginPath();ctx.ellipse(W/2,cy+fullH*p/2+60,w*.55,30,0,0,7);ctx.fill();});
+  const [top,bot]=scroll(W/2,cy,w,fullH,Math.max(p,0.02),t);
+  ctx.save();ctx.beginPath();ctx.rect(W/2-w/2,top+26,w,Math.max(0,bot-top-52));ctx.clip();
+  // زخرفة رأس المخطوطة
+  ctx.fillStyle='rgba(214,169,74,.9)';octa(W/2,cy-fullH/2+95,34,t*.1);ctx.fill();ctx.fillStyle=COL.beige2;octa(W/2,cy-fullH/2+95,22,t*.1);ctx.fill();
+  text('من جوامع كلمه ﷺ',W/2,cy-fullH/2+170,{size:46,fam:'Amiri',color:COL.brown});
+  HADITH2.forEach((h,i)=>{const st=1.9+i*0.75;const q=seg(t,st,st+0.9);if(q<=0)return;
+    const y=cy-fullH/2+275+i*105;
+    A(eo(q),()=>{revealText(h,W/2,y,eio(q),{size:i===4?44:56,fam:'Amiri',color:COL.ink});});
+    if(i<4)A(eo(q)*.5,()=>{ctx.fillStyle=COL.gold;star8(W/2,y+54,6);ctx.fill();});
+  });
+  ctx.restore();ctx.restore();
+  // الإمام النووي
+  const ip=seg(t,6.4,7.4);
+  A(eo(ip),()=>{const y=1620;ctx.fillStyle='rgba(6,36,26,.75)';rrect(W/2-330,y-50,660,100,50);ctx.fill();ctx.strokeStyle=COL.gold;ctx.lineWidth=2;ctx.stroke();
+    text('اختارها الإمام النووي رحمه الله',W/2,y,{size:46,fam:'Amiri',color:COL.gold2});});
+}
+
+/* ============ المشهد 3: الثمرات (18–33) ============ */
+const VIGN=[
+  {a:0,b:2.6,label:'الإخلاص',quote:'«إنما الأعمال بالنيات»',draw:vIkhlas},
+  {a:2.6,b:5.4,label:'مراقبة الله',quote:'«أن تعبد الله كأنك تراه»',draw:vMuraqaba},
+  {a:5.4,b:8.4,label:'الرحمة وحب الخير',quote:'«حتى يحب لأخيه ما يحب لنفسه»',draw:vRahma},
+  {a:8.4,b:11.6,label:'حسن الخلق',quote:'«وخالق الناس بخلق حسن»',draw:vKhuluq},
+  {a:11.6,b:15,label:'العلم والعمل',quote:'«من سلك طريقًا يلتمس فيه علمًا»',draw:vIlm},
+];
+const AR={cx:540,bottom:1500,w:860,top:470,spring:800,floor:1420};
+function archInterior(warm){const g=ctx.createLinearGradient(0,AR.top,0,AR.bottom);g.addColorStop(0,warm||'#f6eedb');g.addColorStop(1,'#e4d3ad');ctx.fillStyle=g;ctx.fillRect(0,AR.top,W,AR.bottom-AR.top);
+  ctx.fillStyle='#d9c393';ctx.fillRect(0,AR.floor,W,AR.bottom-AR.floor);ctx.fillStyle='rgba(138,90,43,.15)';ctx.fillRect(0,AR.floor,W,6);}
+function scene3(t){
+  // الإطار
+  const fp=eo(seg(t,0,.7));
+  ctx.save();ctx.translate(W/2,AR.bottom);ctx.scale(lerp(.92,1,fp),lerp(.92,1,fp));ctx.translate(-W/2,-AR.bottom);
+  A(fp,()=>{ctx.save();ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=40;archPath(AR.cx,AR.bottom,AR.w+40,AR.top-28,AR.spring);ctx.fillStyle=COL.gold;ctx.fill();ctx.restore();
+    archPath(AR.cx,AR.bottom,AR.w+14,AR.top-12,AR.spring);ctx.fillStyle='#0b3326';ctx.fill();});
+  A(fp,()=>{ctx.save();archPath(AR.cx,AR.bottom,AR.w,AR.top,AR.spring);ctx.clip();
+    VIGN.forEach((v,i)=>{const a=fadeWin(t,v.a,v.b+0.45,0.45,0.45);if(i===0)A(1,()=>{});if(a<=0)return;
+      A(a,()=>{v.draw(t-v.a,t);
+        A(eo(seg(t,v.a+0.2,v.a+0.8)),()=>{text(v.quote,W/2,AR.top+250,{size:v.quote.length>26?44:52,fam:'Amiri',color:COL.brown});});});});
+    ctx.restore();});
+  ctx.restore();
+  // التسمية
+  VIGN.forEach(v=>{const a=fadeWin(t,v.a+0.1,v.b+0.35,0.4,0.4);if(a<=0)return;const p=eo(seg(t,v.a+0.1,v.a+0.6));
+    A(a,()=>{text(v.label,W/2,300+(1-p)*30,{size:108,fam:'Ruqaa',grad:true,glow:22,glowColor:'rgba(0,0,0,.55)'});});});
+  // مؤشر التقدم: خمس نجوم
+  VIGN.forEach((v,i)=>{const x=W/2+(2-i)*70, y=1585;const on=t>=v.a;A(.9,()=>{ctx.fillStyle=on?COL.gold:'rgba(214,169,74,.25)';octa(x,y,on&&t<v.b?16:12,Math.PI/8);ctx.fill();});});
+}
+function lamp(x,y,t,a=1){A(a,()=>{glowSpot(x,y+30,240,.5);ctx.strokeStyle=COL.gold;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,AR.top-20);ctx.lineTo(x,y-40);ctx.stroke();
+  ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(t*1.5)*.04);ctx.fillStyle=COL.gold;ctx.beginPath();ctx.moveTo(0,-40);ctx.lineTo(26,-10);ctx.lineTo(20,30);ctx.lineTo(-20,30);ctx.lineTo(-26,-10);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#fff3c4';ctx.beginPath();ctx.moveTo(0,-26);ctx.lineTo(14,-6);ctx.lineTo(10,22);ctx.lineTo(-10,22);ctx.lineTo(-14,-6);ctx.closePath();ctx.fill();ctx.restore();});}
+function vIkhlas(l,t){archInterior();
+  // نافذة وضوء
+  glowSpot(760,980,320,.45);
+  ctx.fillStyle='#cdb27a';archPath(760,1120,180,840,930);ctx.fill();ctx.fillStyle='#fff6d8';archPath(760,1110,150,860,940);ctx.fill();
+  // مكتب منخفض
+  ctx.fillStyle='#9a6a38';rrect(330,1270,420,34,8);ctx.fill();ctx.fillStyle='#7b522a';ctx.fillRect(360,1300,24,110);ctx.fillRect(696,1300,24,110);
+  bookIcon(470,1240,COL.green2,1.5,true);
+  // الطالب
+  const wr=Math.sin(l*9)*0.12;
+  person({x:500,y:1430,s:1.45,pose:'sit',robe:'#ffffff',vest:'#2e6f57',armL:[0.9,1.9+wr],armR:[-0.5,0.9]});
+  // قلم
+  A(1,()=>{const hx=500-1.45*(38)+0,hy=1430;});
+  // شرارات النية
+  for(let i=0;i<5;i++){const p=((l*0.5+i*0.2)%1);A((1-p)*.9,()=>{ctx.fillStyle=COL.gold;star8(430+i*30,1180-p*220,7+3*(1-p));ctx.fill();});}
+  // قلب نور
+  A(.8,()=>{glowSpot(500,1050,140,.4+.15*Math.sin(l*3));});
+}
+function vMuraqaba(l,t){archInterior('#f2e6cc');
+  // محراب
+  ctx.fillStyle='#c9ab70';archPath(540,1420,330,760,920);ctx.fill();ctx.fillStyle='#e9d8b0';archPath(540,1420,270,800,950);ctx.fill();
+  ctx.strokeStyle=COL.gold;ctx.lineWidth=4;archPath(540,1420,300,780,935);ctx.stroke();
+  lamp(540,700,t);
+  // ضوء من الأعلى
+  A(.5,()=>{const g=ctx.createLinearGradient(0,AR.top,0,AR.floor);g.addColorStop(0,'rgba(255,240,190,.6)');g.addColorStop(1,'rgba(255,240,190,0)');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(470,AR.top);ctx.lineTo(610,AR.top);ctx.lineTo(720,AR.floor);ctx.lineTo(360,AR.floor);ctx.fill();});
+  // سجادة
+  ctx.fillStyle='#8e2f2f';ctx.beginPath();ctx.moveTo(400,1450);ctx.lineTo(680,1450);ctx.lineTo(640,1385);ctx.lineTo(440,1385);ctx.closePath();ctx.fill();
+  ctx.strokeStyle=COL.gold;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(415,1443);ctx.lineTo(665,1443);ctx.lineTo(630,1392);ctx.lineTo(450,1392);ctx.closePath();ctx.stroke();
+  person({x:540,y:1418,s:1.5,robe:'#ffffff',armL:[0.35,-1.75],armR:[-0.35,1.75]});
+}
+function vRahma(l,t){archInterior();
+  // أشجار وأرض
+  ctx.fillStyle='#bcd3a8';ctx.beginPath();ctx.ellipse(250,1120,160,190,0,0,7);ctx.fill();ctx.fillStyle='#8a6a44';ctx.fillRect(238,1200,24,220);
+  ctx.fillStyle='#a9c792';ctx.beginPath();ctx.ellipse(850,1080,140,170,0,0,7);ctx.fill();ctx.fillStyle='#8a6a44';ctx.fillRect(838,1160,24,260);
+  const p=eio(seg(l,0.5,2.0));
+  // كتب متناثرة ثم تُجمع
+  const books=[[380,1410,-.4,'#2e6f57'],[455,1418,.3,'#8e2f2f'],[620,1412,.6,'#b8862f']];
+  books.forEach((b,i)=>{ctx.save();const bx=lerp(b[0],560,p*(i===2?0:0)),by=b[1];ctx.translate(bx,by);ctx.rotate(b[2]*(1-p*.0));ctx.fillStyle=b[3];rrect(-34,-12,68,24,4);ctx.fill();ctx.restore();});
+  // الصديق الجالس ينهض
+  const rise=p;
+  person({x:470,y:1430-rise*0,s:1.4,pose:'sit',robe:'#e9f1ff',vest:'#5b7db0',armL:[0.3,0.2],armR:[-2.0+rise*0.3,-2.2+rise*0.3],bow:-.06*(1-rise)});
+  // المساعد يمد يده
+  person({x:720,y:1430,s:1.5,robe:'#ffffff',vest:'#2e6f57',bow:-0.12,armL:[0.6+0.9*p,1.3+0.5*p],armR:[-0.2,-0.1],holdBook:'R',bookColor:'#2e6f57'});
+  // قلوب
+  for(let i=0;i<4;i++){const q=((l*0.45+i*0.25)%1);A(seg(l,0.8,1.2)*(1-q),()=>{heart(600+Math.sin(q*6+i)*30,1150-q*260,14+6*(1-q),'#d9705f');});}
+}
+function heart(x,y,s,c){ctx.save();ctx.translate(x,y);ctx.scale(s/20,s/20);ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(0,8);ctx.bezierCurveTo(-26,-10,-12,-30,0,-14);ctx.bezierCurveTo(12,-30,26,-10,0,8);ctx.fill();ctx.restore();}
+function vKhuluq(l,t){archInterior('#f4ecd8');
+  // مبنى المسجد في الخلفية
+  A(.35,()=>{ctx.fillStyle='#b89c66';ctx.beginPath();ctx.arc(540,1060,150,Math.PI,0);ctx.fill();ctx.fillRect(360,1060,360,360);ctx.fillRect(250,880,40,540);ctx.beginPath();ctx.moveTo(250,880);ctx.lineTo(270,830);ctx.lineTo(290,880);ctx.fill();ctx.fillRect(790,880,40,540);ctx.beginPath();ctx.moveTo(790,880);ctx.lineTo(810,830);ctx.lineTo(830,880);ctx.fill();});
+  const p=eo(seg(l,0.2,1.2));
+  // فتاتان تتصافحان (يمين) وولدان يتصافحان (يسار)؟ نجعل: ولدان في الوسط يتصافحان وفتاتان تحملان كتبًا تبتسمان
+  person({x:lerp(330,390,p),y:1430,s:1.45,robe:'#ffffff',vest:'#2e6f57',armR:[-0.2,-0.1],armL:[-1.1*p+0.1,-1.3*p+0.1]});
+  person({x:lerp(750,690,p),y:1430,s:1.45,robe:'#f2efe6',vest:'#7a5a36',flip:true,armR:[-0.2,-0.1],armL:[-1.1*p+0.1,-1.3*p+0.1]});
+  // فقاعة السلام
+  const bp=eback(seg(l,1.0,1.6));
+  A(seg(l,1.0,1.3),()=>{ctx.save();ctx.translate(540,1000);ctx.scale(bp,bp);ctx.fillStyle='#fff';ctx.strokeStyle=COL.gold;ctx.lineWidth=3;rrect(-170,-55,340,110,55);ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-20,55);ctx.lineTo(0,85);ctx.lineTo(20,55);ctx.fill();
+    text('السلام عليكم',0,0,{size:52,fam:'Amiri',color:COL.green2});ctx.restore();});
+  for(let i=0;i<3;i++){const q=((l*0.4+i*0.33)%1);A(seg(l,1.4,1.8)*(1-q),()=>heart(470+i*70,1130-q*120,12,'#d9705f'));}
+}
+function vIlm(l,t){archInterior();
+  const ph=eio(seg(l,1.65,1.85)); // الانتقال من القراءة إلى العمل
+  glowSpot(540,1000,360,.35);
+  // المرحلة 1: يقرأ
+  A(1-ph,()=>{
+    person({x:540,y:1430,s:1.5,robe:'#ffffff',vest:'#2e6f57',armL:[1.2,2.4],armR:[-1.2,-2.4]});
+    bookIcon(540,1180,COL.green2,1.6,true);
+    for(let i=0;i<4;i++){const q=((l*0.6+i*0.25)%1);A(1-q,()=>{text(['علم','نور','هدى','عمل'][i],540+(i-1.5)*80,1100-q*200,{size:34,fam:'Amiri',color:COL.gold,glow:8});});}
+  });
+  // المرحلة 2: يسقي غرسًا ينمو
+  A(ph,()=>{
+    const g=eo(seg(l,2.0,3.3));
+    // الغرس
+    const px=700, py=1420;
+    ctx.fillStyle='#8a5a2b';ctx.beginPath();ctx.ellipse(px,py,70,16,0,0,7);ctx.fill();
+    ctx.strokeStyle='#4f7a3a';ctx.lineWidth=10;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px,py-60-200*g);ctx.stroke();
+    const leaves=Math.floor(1+g*6);for(let i=0;i<leaves;i++){const ly=py-50-i*32*g-10;const s=i%2?1:-1;ctx.fillStyle=i%2?'#6aa04f':'#7dbb5c';ctx.beginPath();ctx.ellipse(px+s*30,ly,32*Math.min(1,g*2),14,s*0.5,0,7);ctx.fill();}
+    if(g>0.6){A(seg(l,2.8,3.3),()=>{ctx.fillStyle='#f2c9d2';[[-20,-260],[22,-230],[0,-285]].forEach(f=>{ctx.beginPath();ctx.arc(px+f[0]*g,py+f[1]*g,14,0,7);ctx.fill();ctx.fillStyle='#f6dd7a';ctx.beginPath();ctx.arc(px+f[0]*g,py+f[1]*g,5,0,7);ctx.fill();ctx.fillStyle='#f2c9d2';});});}
+    person({x:440,y:1430,s:1.5,robe:'#ffffff',vest:'#2e6f57',bow:0.08,armL:[0.3,0.2],armR:[-1.4,-1.0]});
+    // إبريق
+    ctx.save();ctx.translate(560,1210);ctx.rotate(-0.4);ctx.fillStyle='#b8862f';rrect(-30,-28,60,56,12);ctx.fill();ctx.strokeStyle='#b8862f';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(26,-10);ctx.lineTo(70,-34);ctx.stroke();ctx.restore();
+    for(let i=0;i<7;i++){const q=((l*2.2+i/7)%1);A(.8,()=>{ctx.fillStyle='#7fc4e8';ctx.beginPath();ctx.arc(lerp(628,690,q),lerp(1205,1380,q*q),5,0,7);ctx.fill();});}
+  });
+}
+
+/* ============ المشهد 4: الحفظ والتطبيق (33–45) ============ */
+const NOTE=['إنما الأعمال بالنيات','الدين النصيحة','لا تغضب','احفظ الله يحفظك'];
+function notebook(t){
+  const cx=540, cy=1000;
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(-0.04);
+  A(.45,()=>{ctx.fillStyle='#000';ctx.beginPath();ctx.ellipse(0,520,470,40,0,0,7);ctx.fill();});
+  ctx.fillStyle='#174f3d';rrect(-450,-520,900,1040,24);ctx.fill();
+  ctx.fillStyle=COL.ivory;rrect(-420,-495,410,990,12);ctx.fill();rrect(10,-495,410,990,12);ctx.fill();
+  ctx.strokeStyle='rgba(90,140,170,.35)';ctx.lineWidth=2;for(let i=0;i<14;i++){const y=-400+i*66;ctx.beginPath();ctx.moveTo(-400,y);ctx.lineTo(-30,y);ctx.moveTo(30,y);ctx.lineTo(400,y);ctx.stroke();}
+  ctx.strokeStyle='rgba(200,80,80,.4)';ctx.beginPath();ctx.moveTo(370,-480);ctx.lineTo(370,480);ctx.stroke();
+  // حلقات
+  for(let i=0;i<12;i++){ctx.strokeStyle='#9a9a9a';ctx.lineWidth=6;ctx.beginPath();ctx.ellipse(0,-450+i*82,22,10,0,0,7);ctx.stroke();}
+  // الصفحة اليمنى: عنوان
+  text('دفتري',215,-430,{size:54,fam:'Ruqaa',color:COL.green2});
+  // الأحاديث تُكتب
+  let pen=null;
+  NOTE.forEach((s,i)=>{const st=0.5+i*0.95;const q=seg(t,st,st+0.9);if(q<=0)return;const y=-300+i*132;
+    text(String(i+1).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'.',380,y,{size:44,fam:'Amiri',color:COL.gold,align:'right'});
+    const wdt=measure(s,50,'Amiri',700);
+    ctx.save();ctx.beginPath();ctx.rect(340-wdt*q,y-50,wdt*q+10,100);ctx.clip();text(s,340,y,{size:50,fam:'Amiri',color:COL.ink,align:'right'});ctx.restore();
+    if(q<1)pen=[340-wdt*q,y+10];
+  });
+  // الصفحة اليسرى: نجوم الإنجاز
+  NOTE.forEach((s,i)=>{const st=1.3+i*0.95;const q=eback(seg(t,st,st+0.4));if(q<=0)return;
+    ctx.save();ctx.translate(-215,-300+i*132);ctx.scale(q,q);ctx.fillStyle=COL.gold;octa(0,0,40,Math.PI/8);ctx.fill();ctx.fillStyle=COL.ivory;octa(0,0,28,Math.PI/8);ctx.fill();
+    ctx.strokeStyle=COL.green2;ctx.lineWidth=7;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-12,0);ctx.lineTo(-3,10);ctx.lineTo(14,-10);ctx.stroke();ctx.restore();});
+  text('حديثًا بعد حديث',-215,330,{size:50,fam:'Amiri',color:COL.brown});
+  if(pen){ctx.save();ctx.translate(pen[0],pen[1]);ctx.rotate(-0.7+Math.sin(t*20)*.05);ctx.fillStyle='#e9b949';ctx.fillRect(-8,-150,16,130);ctx.fillStyle='#f0d2a8';ctx.beginPath();ctx.moveTo(-8,-20);ctx.lineTo(8,-20);ctx.lineTo(0,4);ctx.fill();ctx.fillStyle='#d27a7a';ctx.fillRect(-8,-170,16,20);ctx.restore();}
+  ctx.restore();
+}
+function mosqueInterior(t,warm=1){
+  // جدار وأقواس ونوافذ
+  const g=ctx.createLinearGradient(0,380,0,1560);g.addColorStop(0,'#f1e2bf');g.addColorStop(1,'#d7bf8c');ctx.fillStyle=g;ctx.fillRect(60,380,960,1180);
+  for(let i=0;i<3;i++){const x=240+i*300;ctx.fillStyle='#c7a96b';archPath(x,1180,230,600,760);ctx.fill();
+    const wg=ctx.createLinearGradient(0,620,0,1170);wg.addColorStop(0,'#fff8de');wg.addColorStop(1,'#f3dca0');ctx.fillStyle=wg;archPath(x,1170,196,624,770);ctx.fill();
+    ctx.strokeStyle='rgba(184,134,47,.6)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,630);ctx.lineTo(x,1170);ctx.moveTo(x-98,900);ctx.lineTo(x+98,900);ctx.stroke();
+    A(.5*warm,()=>{const rg=ctx.createLinearGradient(x,700,x+120,1500);rg.addColorStop(0,'rgba(255,236,170,.55)');rg.addColorStop(1,'rgba(255,236,170,0)');ctx.fillStyle=rg;ctx.beginPath();ctx.moveTo(x-90,760);ctx.lineTo(x+90,760);ctx.lineTo(x+240,1560);ctx.lineTo(x-20,1560);ctx.fill();});}
+  // شريط زخرفي
+  ctx.fillStyle='#165642';ctx.fillRect(60,500,960,46);for(let i=0;i<13;i++){ctx.fillStyle=COL.gold;octa(100+i*76,523,14,Math.PI/8);ctx.fill();}
+  // سجاد
+  ctx.fillStyle='#7a2626';ctx.fillRect(60,1250,960,310);ctx.strokeStyle='rgba(214,169,74,.6)';ctx.lineWidth=3;for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(60,1280+i*60);ctx.lineTo(1020,1280+i*60);ctx.stroke();}
+  // فوانيس
+  [[200,0],[540,1.2],[880,2.1]].forEach(([x,ph])=>{const y=470+Math.sin(t*1.2+ph)*6;ctx.strokeStyle=COL.gold;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,380);ctx.lineTo(x,y-40);ctx.stroke();
+    ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(t*1.2+ph)*.05);glowSpot(0,0,150,.55*warm);ctx.fillStyle=COL.gold;ctx.beginPath();ctx.moveTo(0,-44);ctx.lineTo(26,-12);ctx.lineTo(18,32);ctx.lineTo(-18,32);ctx.lineTo(-26,-12);ctx.closePath();ctx.fill();ctx.fillStyle='#fff1c0';ctx.beginPath();ctx.moveTo(0,-28);ctx.lineTo(14,-8);ctx.lineTo(9,24);ctx.lineTo(-9,24);ctx.lineTo(-14,-8);ctx.closePath();ctx.fill();ctx.restore();});
+}
+function halaqa(t,count=7){
+  // المعلم
+  person({x:540,y:1300,s:1.3,pose:'sit',robe:'#efe6d2',vest:'#165642',cap:'imama',beard:'#5a4a3a',armL:[0.8,1.6],armR:[-0.8,-1.6]});
+  bookIcon(540,1172,COL.green2,1.5,true);
+  // الأطفال في نصف دائرة (يُرون من الخلف)
+  const kids=[[200,1500,'#ffffff','#2e6f57'],[330,1530,'#f5f5f5','#5b7db0'],[470,1545,'#ffffff','#7a5a36'],[610,1545,'#fdfdfd','#2e6f57'],[750,1530,'#ffffff','#8e2f2f'],[880,1500,'#f2efe6','#5b7db0'],[120,1430,'#ffffff','#7a5a36'],[960,1430,'#ffffff','#2e6f57']].slice(0,count);
+  kids.forEach((k,i)=>{const nod=Math.sin(t*2+i)*0.02;person({x:k[0],y:k[1],s:1.05,pose:'sit',back:true,robe:k[2],vest:null,bow:nod+(k[0]-540)*0.0002,armL:[0.25,0.15],armR:[-0.25,-0.15]});});
+}
+function scene4(t){ // 0..12
+  const a1=fadeWin(t,-1,4.8,0.01,0.5);
+  A(a1,()=>{const z=eo(seg(t,0,.8));ctx.save();ctx.translate(W/2,1000);ctx.scale(lerp(.9,1,z)+t*0.006,lerp(.9,1,z)+t*0.006);ctx.translate(-W/2,-1000);notebook(t);ctx.restore();
+    text('نحفظ ونتدبر',W/2,300,{size:100,fam:'Ruqaa',grad:true,glow:22,glowColor:'rgba(0,0,0,.55)'});});
+  const a2=fadeWin(t,4.4,8.9,0.5,0.5);
+  A(a2,()=>{const z=1+(t-4.4)*0.012;ctx.save();ctx.translate(W/2,1100);ctx.scale(z,z);ctx.translate(-W/2,-1100);
+    ctx.save();ctx.beginPath();rrect(60,380,960,1180,30);ctx.clip();mosqueInterior(t);halaqa(t,6);ctx.restore();
+    ctx.strokeStyle=COL.gold;ctx.lineWidth=6;rrect(60,380,960,1180,30);ctx.stroke();ctx.restore();
+    text('نفهم ونعمل',W/2,250,{size:100,fam:'Ruqaa',grad:true,glow:22,glowColor:'rgba(0,0,0,.55)'});});
+  // الكلمات الأربع
+  const a3=fadeWin(t,8.5,12.6,0.4,0.3);
+  A(a3,()=>{const words=['نحفظ','نفهم','نتدبر','نعمل'];
+    const ys=[560,830,1100,1370];
+    ctx.strokeStyle='rgba(214,169,74,.6)';ctx.lineWidth=4;ctx.setLineDash([2,14]);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(W/2,ys[0]);ctx.lineTo(W/2,ys[0]+(ys[3]-ys[0])*eo(seg(t,8.6,11.6)));ctx.stroke();ctx.setLineDash([]);
+    words.forEach((w,i)=>{const st=8.7+i*0.72;const q=eback(seg(t,st,st+0.5));if(q<=0)return;
+      ctx.save();ctx.translate(W/2,ys[i]);ctx.scale(q,q);
+      glowSpot(0,0,260,.3);
+      ctx.fillStyle=COL.gold;octa(0,0,128,t*.15);ctx.fill();ctx.fillStyle=COL.green;octa(0,0,116,t*.15);ctx.fill();
+      ctx.strokeStyle='rgba(214,169,74,.7)';ctx.lineWidth=2;octa(0,0,100,t*.15);ctx.stroke();
+      ctx.fillStyle='rgba(214,169,74,.25)';ctx.fillRect(-250,-1,140,2);ctx.fillRect(110,-1,140,2);
+      text(w,0,6,{size:88,fam:'Ruqaa',color:COL.gold2,glow:16});ctx.restore();});});
+}
+
+/* ============ المشهد 5: الختام (45–60) ============ */
+let LOGO=null;
+function emblem(cx,cy,r,t){
+  ctx.save();ctx.translate(cx,cy);
+  glowSpot(0,0,r*2.2,.35);
+  ctx.fillStyle=COL.gold;octa(0,0,r,t*.05);ctx.fill();ctx.fillStyle=COL.green;octa(0,0,r-10,t*.05);ctx.fill();
+  ctx.strokeStyle=COL.gold;ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,r*0.72,0,7);ctx.stroke();
+  // قبة ومئذنتان
+  ctx.fillStyle=COL.gold2;ctx.beginPath();ctx.moveTo(-r*0.36,r*0.3);ctx.lineTo(-r*0.36,0);ctx.bezierCurveTo(-r*0.36,-r*0.32,-r*0.06,-r*0.34,0,-r*0.5);ctx.bezierCurveTo(r*0.06,-r*0.34,r*0.36,-r*0.32,r*0.36,0);ctx.lineTo(r*0.36,r*0.3);ctx.closePath();ctx.fill();
+  [-1,1].forEach(s=>{ctx.fillRect(s*r*0.5-6,-r*0.36,12,r*0.66);ctx.beginPath();ctx.moveTo(s*r*0.5-8,-r*0.36);ctx.lineTo(s*r*0.5,-r*0.52);ctx.lineTo(s*r*0.5+8,-r*0.36);ctx.fill();});
+  ctx.fillRect(-r*0.6,r*0.3,r*1.2,8);
+  ctx.fillStyle=COL.green;archPath(0,r*0.3,r*0.2,0.02*r,r*0.12);ctx.fill();
+  ctx.fillStyle=COL.gold2;ctx.beginPath();ctx.arc(0,-r*0.58,6,0,7);ctx.fill();
+  ctx.restore();
+}
+function scene5(t){ // 0..15
+  const a1=fadeWin(t,-1,7.0,0.01,0.7);
+  A(a1,()=>{const z=1.0+t*0.012;ctx.save();ctx.translate(W/2,1250);ctx.scale(z,z);ctx.translate(-W/2,-1250);
+    ctx.save();ctx.beginPath();rrect(40,300,1000,1320,36);ctx.clip();mosqueInterior(t,1.3);halaqa(t,8);
+    A(.25,()=>{glowSpot(540,1100,700,.6);});ctx.restore();
+    ctx.strokeStyle=COL.gold;ctx.lineWidth=6;rrect(40,300,1000,1320,36);ctx.stroke();ctx.restore();
+    A(eo(seg(t,.8,2)),()=>{ctx.fillStyle='rgba(6,36,26,.82)';rrect(160,150,760,120,60);ctx.fill();ctx.strokeStyle=COL.gold;ctx.lineWidth=2;ctx.stroke();
+      text('حلقة علم وإيمان',W/2,212,{size:72,fam:'Ruqaa',grad:true});});});
+  // شاشة النهاية
+  const e=t-6.6;
+  if(e>0){
+    A(eo(seg(e,0,.9)),()=>{
+      // إطار زخرفي
+      ctx.fillStyle='rgba(4,26,18,.55)';ctx.fillRect(0,0,W,H);
+      ctx.strokeStyle=COL.gold;ctx.lineWidth=4;rrect(50,70,980,1780,30);ctx.stroke();ctx.lineWidth=1.5;rrect(66,86,948,1748,24);ctx.stroke();
+      [[50,70],[1030,70],[50,1850],[1030,1850]].forEach(([x,y])=>{ctx.fillStyle=COL.gold;octa(x,y,22,Math.PI/8);ctx.fill();ctx.fillStyle=COL.deep;ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.fill();});
+    });
+    const lp=eback(seg(e,0.2,1.1));
+    A(seg(e,.2,.6),()=>{ctx.save();ctx.translate(W/2,330);ctx.scale(lp,lp);
+      if(LOGO){glowSpot(0,0,300,.3);const s=300/Math.max(LOGO.width,LOGO.height);ctx.drawImage(LOGO,-LOGO.width*s/2,-LOGO.height*s/2,LOGO.width*s,LOGO.height*s);}
+      else emblem(0,0,140,t);ctx.restore();});
+    A(eo(seg(e,0.7,1.5)),()=>text('مسجد اليسر',W/2,560,{size:120,fam:'Ruqaa',grad:true,glow:20,glowColor:'rgba(0,0,0,.6)'}));
+    A(eo(seg(e,1.3,2.1)),()=>text('يسرّنا دعوتكم للانضمام إلى',W/2,700,{size:56,fam:'Tajawal',w:500,color:COL.ivory}));
+    A(eo(seg(e,1.8,2.8)),()=>{glowSpot(W/2,840,420,.25);revealText('دورة الأربعين النووية',W/2,840,eio(seg(e,1.8,2.8)),{size:116,fam:'Ruqaa',grad:true,glow:24,glowColor:'rgba(0,0,0,.6)'});});
+    ornamentLine(W/2,950,560,eo(seg(e,2.6,3.2)));
+    A(eo(seg(e,3.0,3.8)),()=>text('نحفظ الحديث... نفهم معناه... ونعمل به.',W/2,1050,{size:56,fam:'Amiri',color:COL.beige}));
+    // مساحة الموعد ووسيلة التواصل
+    A(eo(seg(e,3.6,4.4)),()=>{const y0=1150,h=330;ctx.fillStyle='rgba(251,247,238,.07)';rrect(150,y0,780,h,26);ctx.fill();ctx.strokeStyle='rgba(214,169,74,.7)';ctx.lineWidth=2.5;rrect(150,y0,780,h,26);ctx.stroke();
+      [[150,y0],[930,y0],[150,y0+h],[930,y0+h]].forEach(([x,y])=>{ctx.fillStyle=COL.gold;octa(x,y,12,Math.PI/8);ctx.fill();});
+      if(CONFIG.courseDate)text(CONFIG.courseDate,W/2,y0+105,{size:54,fam:'Tajawal',color:COL.ivory});
+      if(CONFIG.contact)text(CONFIG.contact,W/2,y0+225,{size:50,fam:'Tajawal',color:COL.gold2});
+      if(CONFIG.courseDate||CONFIG.contact){ctx.strokeStyle='rgba(214,169,74,.35)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(260,y0+h/2);ctx.lineTo(820,y0+h/2);ctx.stroke();}
+    });
+  }
+}
+
+/* ============ الترجمة ============ */
+function wrapLines(s,size,maxW){const words=s.split(' ');const lines=[];let cur='';words.forEach(w=>{const tst=cur?cur+' '+w:w;if(measure(tst,size,'Tajawal',700)>maxW&&cur){lines.push(cur);cur=w}else cur=tst});if(cur)lines.push(cur);
+  if(lines.length===2){// موازنة السطرين
+    const all=words;let best=null;for(let k=1;k<all.length;k++){const a=all.slice(0,k).join(' '),b=all.slice(k).join(' ');const d=Math.abs(measure(a,size,'Tajawal',700)-measure(b,size,'Tajawal',700));if(measure(a,size,'Tajawal',700)<=maxW&&measure(b,size,'Tajawal',700)<=maxW&&(!best||d<best[0]))best=[d,[a,b]];}if(best)return best[1];}
+  return lines}
+function subtitles(t){
+  for(const [a,b,s] of SUBS){if(t<a||t>=b)continue;const al=Math.min(seg(t,a,a+0.18),1-seg(t,b-0.16,b));
+    const size=46;const lines=wrapLines(s,size,880);const lh=64;const h=lines.length*lh+34;const y0=1745-h/2;
+    let mw=0;lines.forEach(l=>mw=Math.max(mw,measure(l,size,'Tajawal',700)));
+    A(al,()=>{ctx.fillStyle='rgba(4,22,15,.72)';rrect(W/2-mw/2-40,y0,mw+80,h,22);ctx.fill();ctx.strokeStyle='rgba(214,169,74,.5)';ctx.lineWidth=1.5;ctx.stroke();
+      lines.forEach((l,i)=>text(l,W/2,y0+17+lh/2+i*lh+2,{size,fam:'Tajawal',w:700,color:COL.ivory}));});}
+}
+
+/* ============ التجميع ============ */
+const SCENES=[[0,8,scene1],[8,18,scene2],[18,33,scene3],[33,45,scene4],[45,60,scene5]];
+function render(t){
+  ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.clearRect(0,0,W,H);
+  background(t, t>45?1:0);
+  for(const [a,b,fn] of SCENES){
+    const fi=a===0?0.001:0.55, fo=b>=60?0.001:0.55;
+    if(t<a||t>b+fo)continue;
+    const al=Math.min(a===0?seg(t,0,0.6):seg(t,a,a+fi), b>=60?1:1-seg(t,b,b+fo));
+    A(al,()=>fn(t-a));
+  }
+  subtitles(t);
+  // ظهور من السواد في البداية
+  if(t<0.6)A(1-seg(t,0,0.6),()=>{ctx.fillStyle='#000';ctx.fillRect(0,0,W,H)});
+}
+window.render=render;
+window.ready=(async()=>{
+  const fams=[['700 40px Amiri'],['400 40px Amiri'],['700 40px Ruqaa'],['700 40px Tajawal'],['500 40px Tajawal']];
+  for(const [f] of fams) await document.fonts.load(f,'العربية ﷺ');
+  await new Promise(r=>{const im=new Image();im.onload=()=>{LOGO=im;r()};im.onerror=()=>r();im.src=CONFIG.logoSrc;});
+  return true;
+})();
+// معاينة حية في المتصفح
+if(!navigator.webdriver){window.ready.then(()=>{const t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%60);requestAnimationFrame(loop)})()});}
+</script>
+</body>
+</html>
