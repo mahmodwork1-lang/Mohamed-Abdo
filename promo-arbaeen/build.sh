@@ -10,7 +10,7 @@ ffmpeg -y -loglevel error -f concat -safe 0 -i build/list.txt -c copy build/vide
 
 # بدايات المشاهد ومدة كل مقطع صوتي المتاحة
 STARTS=(0.6 8.3 18.3 33.3 45.3); SLOTS=(7.2 9.6 14.6 11.6 14.4)
-inputs=(-i build/sfx.wav); filters=""; mix="[0:a]"; n=1
+inputs=(-i build/sfx.wav); filters=""; mix=""; n=2
 for i in 0 1 2 3 4; do
   f=$(ls vo/s$((i+1)).* 2>/dev/null | head -1 || true)
   [ -n "$f" ] || continue
@@ -21,11 +21,11 @@ for i in 0 1 2 3 4; do
   filters+="[$n:a]aresample=48000,aformat=channel_layouts=stereo,atempo=$tempo,adelay=${ms}|${ms},volume=1.0[v$n];"
   mix+="[v$n]"; n=$((n+1))
 done
-if [ $n -gt 1 ]; then
+if [ $n -gt 2 ]; then
   # خفض المؤثرات قليلًا تحت صوت الراوي
-  filt="${filters}[0:a]volume=0.6[bg];${mix/\[0:a\]/[bg]}amix=inputs=$n:normalize=0,alimiter=limit=0.95[a]"
+  filt="${filters}[1:a]volume=0.6[bg];[bg]${mix}amix=inputs=$((n-1)):normalize=0,alimiter=limit=0.95[a]"
 else
-  filt="[0:a]anull[a]"
+  filt="[1:a]anull[a]"
 fi
 ffmpeg -y -loglevel error -i build/video.mp4 "${inputs[@]}" -filter_complex "$filt" \
   -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -t 60 -movflags +faststart \
