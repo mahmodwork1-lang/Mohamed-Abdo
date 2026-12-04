@@ -41,6 +41,7 @@ body.locked{overflow:hidden}
 
 /* ---------- envelope cover ---------- */
 #env{
+  cursor:pointer;
   position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
   background:
     radial-gradient(circle at 50% 56%, rgba(255,236,190,.35), transparent 45%),
@@ -269,7 +270,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold-hi);border-color:var(--g
   <button class="seal" id="seal" type="button" aria-label="افتح الدعوة">
     <svg class="seal-orn" viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke="#8a7046" stroke-width="1.6"><path d="M30 6l6 12 13-2-5 12 10 9-13 3 1 13-12-6-12 6 1-13-13-3 10-9-5-12 13 2z"/><circle cx="30" cy="31" r="7"/></g><circle cx="30" cy="31" r="2.5" fill="#8a7046"/></svg>
   </button>
-  <div class="hint">اضغط على الختم لفتح الدعوة</div>
+  <div class="hint">اضغط في أي مكان لفتح الدعوة</div>
 </div>
 
 <button id="music" type="button" aria-label="تشغيل الموسيقى" title="الموسيقى">
@@ -428,7 +429,9 @@ function burst(){ setTimeout(() => envLights.burst(), 250); }
 /* envelope */
 document.body.classList.add("locked");
 const env = $("env");
-$("seal").addEventListener("click", () => {
+let opened = false;
+env.addEventListener("click", () => {
+  if (opened) return; opened = true;
   env.classList.add("open");
   startMusic();
   burst();
