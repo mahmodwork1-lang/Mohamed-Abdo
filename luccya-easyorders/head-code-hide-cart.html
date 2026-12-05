@@ -1,0 +1,7 @@
+<!-- LUCCYA: إخفاء السلة من المتجر كله — يتحط في (تصميم المتجر ← الثيمات ← اضافة كود للهيد) -->
+<style>
+  .cart-btn, .ab-cart-count, #header-cart-count { display: none !important; }
+</style>
+<script>
+  if (/^\/cart\b/.test(location.pathname)) location.replace('/');
+</script>
