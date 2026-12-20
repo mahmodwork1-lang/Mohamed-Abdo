@@ -166,6 +166,11 @@ input:focus,textarea:focus{outline:2px solid var(--gold-hi);border-color:var(--g
 .choice label:has(input:checked){border-color:var(--gold);background:var(--paper-2)}
 .err{font-family:var(--f-ui);font-size:.8rem;color:#a3462f;min-height:1.1em;margin:0}
 
+.hero .hq{position:absolute;left:0;right:0;bottom:4%;z-index:3;width:max-content;max-width:86%;margin-inline:auto!important;animation:fadeUp 1.6s ease both 4.2s;font-family:var(--f-display);font-size:clamp(.95rem,4.2vw,1.15rem);line-height:1.6;color:var(--ink);margin:10px 26px 0;padding:6px 16px;border-radius:14px;background:rgba(253,246,236,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:1px solid rgba(201,162,92,.45)}
+.quote{font-family:var(--f-display);font-size:1.45rem;line-height:1.7;color:var(--ink);margin:0;position:relative;padding:0 10px}
+.quote::before,.quote::after{color:var(--gold);font-size:1.6em;line-height:0;vertical-align:-.3em;margin:0 4px}
+.quote::before{content:"❝"}.quote::after{content:"❞"}
+.qsec{padding-top:6px;padding-bottom:6px}
 .closing{font-family:var(--f-display);font-size:1.6rem;margin:0}
 .toast{font-family:var(--f-ui);font-size:.8rem;color:var(--ink-soft);min-height:1.2em;margin:0}
 
@@ -282,9 +287,9 @@ input:focus,textarea:focus{outline:2px solid var(--gold-hi);border-color:var(--g
 
   <div class="hero">
     <div class="photo">
-      <img src="couple.jpg" alt="عريس وعروسة واقفين قدام جامع وقت الغروب" width="900" height="1594">
-      <svg class="frame" viewBox="0 0 100 177" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M3 177V40C3 18 50 3 50 3S97 18 97 40V177" fill="none" stroke="#e7cf98" stroke-width=".8" vector-effect="non-scaling-stroke"/>
+      <img src="couple.jpg" alt="عريس وعروسة واقفين قدام جامع وقت الغروب" width="1030" height="1448">
+      <svg class="frame" viewBox="0 0 100 141" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M3 141V34C3 15 50 3 50 3S97 15 97 34V141" fill="none" stroke="#e7cf98" stroke-width=".8" vector-effect="non-scaling-stroke"/>
       </svg>
     </div>
     <canvas id="dust" aria-hidden="true"></canvas>
@@ -293,6 +298,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold-hi);border-color:var(--g
       <h1 class="names"><span id="groom">محمود</span><i>و</i><span id="bride">فاطمة</span></h1>
       <div class="when" id="heroWhen">الجمعة ١ يناير ٢٠٢٧</div>
     </div>
+    <p class="hq">ما أجمل القدر حين تجد روحًا تشبه روحك،<br>وقلبًا تألفه دون عناء</p>
   </div>
 
   <section>
@@ -300,6 +306,10 @@ input:focus,textarea:focus{outline:2px solid var(--gold-hi);border-color:var(--g
     <svg class="orn" viewBox="0 0 170 16" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M0 8h66M104 8h66"/><path d="M85 1l7 7-7 7-7-7z" fill="currentColor"/><circle cx="72" cy="8" r="2" fill="currentColor"/><circle cx="98" cy="8" r="2" fill="currentColor"/></svg>
     <p class="host">بكل الحب والسرور ندعوكم لحفل خطوبة<b id="host">محمود وفاطمة</b></p>
     <p class="msg">وبوجودكم تكمل فرحتنا، ونتشرّف بمشاركتكم أجمل يوم في حياتنا</p>
+  </section>
+
+  <section class="qsec">
+    <p class="quote">هناك قلوب لا نحتاج معها إلى شرح،<br>يكفي أن نكون بقربها</p>
   </section>
 
   <section style="background:var(--paper-2)">
@@ -314,7 +324,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold-hi);border-color:var(--g
   </section>
 
   <section>
-    <h2 class="sec">باقي على الفرح</h2>
+    <h2 class="sec">باقي على الخطوبة</h2>
     <div class="cd" id="cd" aria-live="polite">
       <div class="u"><b id="cd-d">٠</b><span>يوم</span></div>
       <div class="u"><b id="cd-h">٠</b><span>ساعة</span></div>
@@ -355,6 +365,8 @@ input:focus,textarea:focus{outline:2px solid var(--gold-hi);border-color:var(--g
   </section>
 
   <section>
+    <svg class="orn" viewBox="0 0 170 16" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M0 8h66M104 8h66"/><path d="M85 1l7 7-7 7-7-7z" fill="currentColor"/></svg>
+    <p class="quote">وطن المرء ليس أرضًا دائمًا،<br>قد يكون قلبًا يأوي إليه</p>
     <svg class="orn" viewBox="0 0 170 16" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M0 8h66M104 8h66"/><path d="M85 1l7 7-7 7-7-7z" fill="currentColor"/></svg>
     <p class="closing">حضوركم سيزيد من بهجة اليوم وسيكون أفضل هدية نتلقاها</p>
     <button class="btn ghost" id="shareBtn" type="button">انسخ لينك الدعوة</button>
@@ -443,7 +455,7 @@ function tick(){
   const diff = target - Date.now();
   if (diff <= 0){
     $("cd").innerHTML = Date.now() < endAt
-      ? '<div class="cd-done">الفرح شغّال دلوقتي، مستنيينك</div>'
+      ? '<div class="cd-done">الخطوبة شغّالة دلوقتي، مستنيينك</div>'
       : '<div class="cd-done">ألف مبروك للعروسين</div>';
     return;
   }
