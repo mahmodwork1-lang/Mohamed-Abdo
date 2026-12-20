@@ -597,7 +597,15 @@ $("rsvp").addEventListener("submit", e => {
     if (!still) requestAnimationFrame(frame);
   }
   init(); nextFlock = 0.8;
-  addEventListener("resize", () => { init(); });
+  let lastW = cv.clientWidth;
+  addEventListener("resize", () => {
+    const w = cv.clientWidth, h = cv.clientHeight;
+    if (Math.abs(w - lastW) < 2 && Math.abs(h - H) < 2) return;  /* mobile toolbars: keep the same clouds */
+    const sx = w / (W || w), sy = h / (H || h);
+    lastW = w; size();
+    for (const c of clouds){ c.x *= sx; c.y *= sy; }
+    for (const b of birds){ b.x *= sx; b.y *= sy; }
+  });
   requestAnimationFrame(frame);
 })();
 
