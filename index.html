@@ -11,7 +11,7 @@
 </style>
 <title>خطوبة محمود وفاطمة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Lateef:wght@700&family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;500;600&display=swap">
 <style>
 /* Layout: a phone-width invitation column. Sealed envelope cover -> arched hero -> scratch-to-reveal date -> countdown -> programme -> place. Single deliberate light look: ivory paper, champagne gold, taupe envelope. */
 :root{
@@ -166,7 +166,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold-hi);border-color:var(--g
 .choice label:has(input:checked){border-color:var(--gold);background:var(--paper-2)}
 .err{font-family:var(--f-ui);font-size:.8rem;color:#a3462f;min-height:1.1em;margin:0}
 
-.hero .hq{position:absolute;left:0;right:0;bottom:4%;z-index:3;width:max-content;max-width:86%;margin-inline:auto!important;animation:fadeUp 1.6s ease both 4.2s;font-family:var(--f-display);font-size:clamp(.95rem,4.2vw,1.15rem);line-height:1.6;color:var(--ink);margin:10px 26px 0;padding:6px 16px;border-radius:14px;background:rgba(253,246,236,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:1px solid rgba(201,162,92,.45)}
+.hero .hq{position:absolute;left:0;right:0;bottom:4%;z-index:3;width:max-content;max-width:94%;white-space:nowrap;margin-inline:auto!important;animation:fadeUp 1.6s ease both 4.2s;font-family:var(--f-display);font-size:clamp(.72rem,3.4vw,1rem);line-height:1.6;color:var(--ink);margin:10px 26px 0;padding:5px 12px;border-radius:14px;background:rgba(253,246,236,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:1px solid rgba(201,162,92,.45)}
 .quote{font-family:var(--f-display);font-size:1.45rem;line-height:1.7;color:var(--ink);margin:0;position:relative;padding:0 10px}
 .quote::before,.quote::after{color:var(--gold);font-size:1.6em;line-height:0;vertical-align:-.3em;margin:0 4px}
 .quote::before{content:"❝"}.quote::after{content:"❞"}
@@ -233,12 +233,15 @@ input:focus,textarea:focus{outline:2px solid var(--gold-hi);border-color:var(--g
 .hero{padding:14px 14px 0;background:var(--paper)}
 .hero .photo{position:relative;overflow:hidden;border-radius:50% 50% 0 0 / 20% 20% 0 0;
   box-shadow:0 0 0 2px var(--gold),0 0 0 7px var(--paper),0 0 0 8px var(--line),0 18px 40px rgba(90,70,40,.25)}
-.hero .photo img{display:block;width:100%;height:auto;max-width:100%;transform-origin:50% 70%;animation:kenburns 18s ease-in-out infinite alternate}
+.hero .photo img{display:block;width:100%;height:auto;max-width:100%;}
 .hero .photo::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(255,248,235,.88) 0%,rgba(255,248,235,.55) 26%,rgba(255,248,235,0) 42%,rgba(0,0,0,0) 80%,rgba(251,246,236,.6) 100%)}
+  background:linear-gradient(180deg,rgba(70,40,30,.28) 0%,rgba(70,40,30,.12) 22%,rgba(70,40,30,0) 38%)}
 .hero .photo .frame{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 6px);pointer-events:none;z-index:1}
 .hero #dust{z-index:2}
-.hero .txt{top:9%;z-index:3}
+.hero .txt{top:8%;z-index:3}
+.hero .kind{font-family:var(--f-ui);font-size:1.05rem;letter-spacing:.12em;color:#fff3dc;text-shadow:0 1px 6px rgba(60,30,15,.45)}
+.hero .names{font-family:"Lateef","Amiri",serif;font-weight:700;font-size:clamp(3rem,15vw,4.2rem);line-height:1.1;color:#fffaf0;text-shadow:0 2px 14px rgba(60,30,15,.45),0 0 2px rgba(60,30,15,.3)}
+.hero .names i{color:#f3d48e;font-size:.6em}
 @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){.hero .photo img{animation:none}}
 </style>
@@ -296,9 +299,8 @@ input:focus,textarea:focus{outline:2px solid var(--gold-hi);border-color:var(--g
     <div class="txt">
       <div class="kind">حفل خطوبة</div>
       <h1 class="names"><span id="groom">محمود</span><i>و</i><span id="bride">فاطمة</span></h1>
-      <div class="when" id="heroWhen">الجمعة ١ يناير ٢٠٢٧</div>
     </div>
-    <p class="hq">ما أجمل القدر حين تجد روحًا تشبه روحك،<br>وقلبًا تألفه دون عناء</p>
+    <p class="hq">ما أجمل القدر حين تجد روحًا تشبه روحك، وقلبًا تألفه دون عناء</p>
   </div>
 
   <section>
