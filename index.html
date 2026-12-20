@@ -238,6 +238,8 @@ input:focus,textarea:focus{outline:2px solid var(--gold-hi);border-color:var(--g
   background:linear-gradient(180deg,rgba(70,40,30,.28) 0%,rgba(70,40,30,.12) 22%,rgba(70,40,30,0) 38%)}
 .hero .photo .frame{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 6px);pointer-events:none;z-index:1}
 .hero #dust{z-index:2}
+.hero .photo #sky{position:absolute;left:0;top:0;width:100%;height:45.58%;pointer-events:none}
+.hero .photo img.fg{position:absolute;left:0;top:0;width:100%;height:auto;pointer-events:none}
 .hero .txt{top:8%;z-index:3}
 .hero .kind{font-family:var(--f-ui);font-size:1.05rem;letter-spacing:.12em;color:#fff3dc;text-shadow:0 1px 6px rgba(60,30,15,.45)}
 .hero .names{font-family:"Lateef","Amiri",serif;font-weight:700;font-size:clamp(3rem,15vw,4.2rem);line-height:1.1;color:#fffaf0;text-shadow:0 2px 14px rgba(60,30,15,.45),0 0 2px rgba(60,30,15,.3)}
@@ -291,6 +293,8 @@ input:focus,textarea:focus{outline:2px solid var(--gold-hi);border-color:var(--g
   <div class="hero">
     <div class="photo">
       <img src="couple.jpg" alt="عريس وعروسة واقفين قدام جامع وقت الغروب" width="1030" height="1448">
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <img class="fg" src="fg.webp" alt="" aria-hidden="true" width="1030" height="660">
       <svg class="frame" viewBox="0 0 100 141" preserveAspectRatio="none" aria-hidden="true">
         <path d="M3 141V34C3 15 50 3 50 3S97 15 97 34V141" fill="none" stroke="#e7cf98" stroke-width=".8" vector-effect="non-scaling-stroke"/>
       </svg>
@@ -519,6 +523,78 @@ $("rsvp").addEventListener("submit", e => {
   const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener";
   document.body.appendChild(a); a.click(); a.remove();
 });
+
+/* living sky: drifting clouds and birds behind the minarets */
+(() => {
+  const cv = $("sky"); if (!cv) return;
+  const ctx = cv.getContext("2d");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W = 0, H = 0, dpr = 1;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  function size(){
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function makeCloud(w){
+    const c = document.createElement("canvas"), h = w * .42;
+    c.width = w * 2; c.height = h * 2;
+    const g = c.getContext("2d"); g.scale(2, 2);
+    const puffs = 9 + Math.floor(Math.random() * 6);
+    for (let i = 0; i < puffs; i++){
+      const x = rnd(.15, .85) * w, y = rnd(.45, .7) * h, r = rnd(.12, .26) * w;
+      const gr = g.createRadialGradient(x, y, 0, x, y, r);
+      gr.addColorStop(0, "rgba(255,247,244,.85)");
+      gr.addColorStop(.55, "rgba(255,240,236,.38)");
+      gr.addColorStop(1, "rgba(255,236,232,0)");
+      g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+    }
+    return {img: c, w, h};
+  }
+  let clouds = [], birds = [], last = 0, nextFlock = 0;
+  function init(){
+    size();
+    clouds = [];
+    for (let i = 0; i < 6; i++){
+      const w = rnd(.45, .9) * W;
+      clouds.push({...makeCloud(w), x: rnd(-w, W), y: rnd(-.05, .55) * H, v: rnd(4, 11), a: rnd(.7, 1)});
+    }
+  }
+  function flock(){
+    const n = 3 + Math.floor(Math.random() * 4), y0 = rnd(.52, .78) * H, s = rnd(.8, 1.2);
+    for (let i = 0; i < n; i++){
+      birds.push({x: W + 20 + i * rnd(14, 26), y: y0 + rnd(-14, 14), v: rnd(26, 34) * s, size: rnd(5, 8) * s,
+        ph: Math.random() * 6, f: rnd(7, 9), drift: rnd(-3, 3)});
+    }
+  }
+  function bird(b, t){
+    const flap = Math.sin(t * b.f + b.ph), k = b.size;
+    ctx.beginPath();
+    ctx.moveTo(b.x - k, b.y - flap * k * .7);
+    ctx.quadraticCurveTo(b.x - k * .45, b.y - k * .15, b.x, b.y + k * .12);
+    ctx.quadraticCurveTo(b.x + k * .45, b.y - k * .15, b.x + k, b.y - flap * k * .7);
+    ctx.stroke();
+  }
+  function frame(now){
+    const t = now / 1000, dt = last ? Math.min(.05, t - last) : 0; last = t;
+    ctx.clearRect(0, 0, W, H);
+    for (const c of clouds){
+      c.x += c.v * dt;
+      if (c.x > W + 10){ c.x = -c.w - rnd(0, W * .3); c.y = rnd(-.05, .55) * H; }
+      ctx.globalAlpha = c.a; ctx.drawImage(c.img, c.x, c.y, c.w, c.h);
+    }
+    ctx.globalAlpha = 1;
+    if (t > nextFlock){ flock(); nextFlock = t + rnd(7, 12); }
+    ctx.strokeStyle = "rgba(70,45,45,.78)"; ctx.lineWidth = 1.4; ctx.lineCap = "round";
+    birds = birds.filter(b => b.x > -30);
+    for (const b of birds){ b.x -= b.v * dt; b.y += b.drift * dt; bird(b, t); }
+    if (!still) requestAnimationFrame(frame);
+  }
+  init(); nextFlock = 0.8;
+  addEventListener("resize", () => { init(); });
+  requestAnimationFrame(frame);
+})();
 
 /* copy link */
 $("shareBtn").addEventListener("click", () => {
