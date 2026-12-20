@@ -231,17 +231,16 @@ input:focus,textarea:focus{outline:2px solid var(--gold-hi);border-color:var(--g
 
 /* hero photo */
 .hero{padding:14px 14px 0;background:var(--paper)}
-.hero .photo{position:relative;overflow:hidden;border-radius:50% 50% 0 0 / 13% 13% 0 0;
+.hero .photo{position:relative;overflow:hidden;border-radius:50% 50% 0 0 / 18% 18% 0 0;
   box-shadow:0 0 0 2px var(--gold),0 0 0 7px var(--paper),0 0 0 8px var(--line),0 18px 40px rgba(90,70,40,.25)}
 .hero .photo img{display:block;width:100%;height:auto;max-width:100%;}
 .hero .photo::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(70,40,30,.28) 0%,rgba(70,40,30,.12) 22%,rgba(70,40,30,0) 38%)}
 .hero .photo .frame{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 6px);pointer-events:none;z-index:1}
 .hero #dust{z-index:2}
-.hero .photo{height:calc(100svh - 14px)}
-.hero .photo .stage{position:absolute;top:50%;--sw:max(100%,calc((100svh - 14px) * 1030 / 1448));width:var(--sw);aspect-ratio:1030/1448;transform:translateY(-50%);left:clamp(calc(100% - var(--sw)),calc(50% - var(--sw) * .58),0px)}
+.hero .photo .stage{position:relative;width:100%;aspect-ratio:1086/1448}
 .hero .photo .stage>img:first-child{width:100%;height:100%}
-.hero .photo #sky{position:absolute;left:0;top:0;width:100%;height:45.58%;pointer-events:none;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.hero .photo #sky{position:absolute;left:0;top:0;width:100%;height:48.34%;pointer-events:none;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
 .hero .photo img.fg{position:absolute;left:0;top:0;width:100%;height:auto;pointer-events:none}
 .hero .txt{top:8%;z-index:3}
 .hero .kind{font-family:var(--f-ui);font-size:1.05rem;letter-spacing:.12em;color:#fff3dc;text-shadow:0 1px 6px rgba(60,30,15,.45)}
@@ -299,12 +298,12 @@ input:focus,textarea:focus{outline:2px solid var(--gold-hi);border-color:var(--g
   <div class="hero">
     <div class="photo">
       <div class="stage">
-        <img src="couple.jpg" alt="عريس وعروسة واقفين قدام جامع وقت الغروب" width="1030" height="1448">
+        <img src="couple.jpg" alt="عريس وعروسة واقفين قدام المسجد النبوي وقت الغروب" width="1086" height="1448">
         <canvas id="sky" aria-hidden="true"></canvas>
-        <img class="fg" src="fg.webp" alt="" aria-hidden="true" width="1030" height="660">
+        <img class="fg" src="fg.webp" alt="" aria-hidden="true" width="1086" height="700">
       </div>
-      <svg class="frame" viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M3 200V30C3 13 50 3 50 3S97 13 97 30V200" fill="none" stroke="#e7cf98" stroke-width=".8" vector-effect="non-scaling-stroke"/>
+      <svg class="frame" viewBox="0 0 100 133" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M3 133V30C3 13 50 3 50 3S97 13 97 30V133" fill="none" stroke="#e7cf98" stroke-width=".8" vector-effect="non-scaling-stroke"/>
       </svg>
     </div>
     <canvas id="dust" aria-hidden="true"></canvas>
@@ -546,12 +545,12 @@ $("rsvp").addEventListener("submit", e => {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   function makeCloud(w){
-    const c = document.createElement("canvas"), h = w * .42;
+    const c = document.createElement("canvas"), h = w * .6;
     c.width = w * 2; c.height = h * 2;
     const g = c.getContext("2d"); g.scale(2, 2);
     const puffs = 9 + Math.floor(Math.random() * 6);
     for (let i = 0; i < puffs; i++){
-      const x = rnd(.15, .85) * w, y = rnd(.45, .7) * h, r = rnd(.12, .26) * w;
+      const r = rnd(.1, .2) * w, x = rnd(.22, .78) * w, y = h * .5 + rnd(-.06, .06) * w;
       const gr = g.createRadialGradient(x, y, 0, x, y, r);
       gr.addColorStop(0, "rgba(255,247,244,.85)");
       gr.addColorStop(.55, "rgba(255,240,236,.38)");
