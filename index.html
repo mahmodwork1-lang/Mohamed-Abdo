@@ -282,6 +282,43 @@ body:not(.revealed) .hero .txt,body:not(.revealed) .hero .hq{animation-play-stat
   #intro .names .n{filter:none;transform:none}
 }
 
+
+/* ---------- duaa counter ---------- */
+.duaa-sec{background:radial-gradient(120% 80% at 50% 40%,#fbf5ea 0%,var(--paper) 60%,var(--paper-2) 100%)}
+.duaa-sec .lead{font-family:"Amiri",serif;font-size:1.15rem;color:var(--ink-soft);margin:-4px 0 4px}
+.duaa{position:relative;width:min(80vw,310px);aspect-ratio:1;margin:6px 0}
+.duaa-ring{position:absolute;inset:0;border:0;padding:0;margin:0;border-radius:50%;cursor:pointer;color:var(--ink);
+  background:radial-gradient(circle at 50% 38%,#fffdf8 0%,#fbf3e3 55%,#f1e3c6 100%);
+  box-shadow:0 0 0 1px #e2cfa2,0 0 0 7px #fbf6ec,0 0 0 8px #d9c08a,0 18px 40px rgba(120,90,40,.22),inset 0 -10px 30px rgba(184,146,79,.12);
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .18s ease}
+.duaa-ring:active{transform:scale(.975)}
+.duaa-ring:focus-visible{outline:2px solid var(--gold);outline-offset:10px}
+.duaa-ring svg.deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.duaa-ring .spin{transform-origin:150px 150px;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.duaa-ring .inner{position:absolute;inset:18%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.duaa-count{font-family:"Amiri",serif;font-weight:700;font-size:clamp(3rem,15vw,3.8rem);line-height:1;
+  background:linear-gradient(180deg,#a37a35 0%,#c9a058 45%,#e6cc8c 60%,#9c7330 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  font-variant-numeric:tabular-nums}
+.duaa-count.bump{animation:bump .5s cubic-bezier(.2,1.4,.3,1)}
+@keyframes bump{0%{transform:scale(.8);filter:drop-shadow(0 0 0 rgba(230,190,110,0))}40%{transform:scale(1.16);filter:drop-shadow(0 0 10px rgba(230,190,110,.9))}100%{transform:scale(1);filter:none}}
+.duaa-text{font-family:"Amiri",serif;font-size:clamp(.92rem,4.1vw,1.05rem);line-height:1.6;color:var(--ink);min-height:3.2em;
+  display:flex;align-items:center;justify-content:center;transition:opacity .22s ease,transform .22s ease}
+.duaa-text.out{opacity:0;transform:translateY(-6px)}
+.duaa-tap{font-family:var(--f-ui);font-size:.72rem;color:var(--gold);display:flex;align-items:center;gap:5px}
+.duaa-tap::before,.duaa-tap::after{content:"";width:16px;height:1px;background:currentColor;opacity:.6}
+.duaa .ripple{position:absolute;inset:0;border-radius:50%;pointer-events:none;border:2px solid rgba(214,176,102,.75);animation:ripple .9s ease-out forwards}
+@keyframes ripple{from{transform:scale(1);opacity:.9}to{transform:scale(1.22);opacity:0}}
+.duaa .spark{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,#fff6d6,#e2bf72);box-shadow:0 0 6px rgba(240,200,120,.9);animation:spark .9s ease-out forwards}
+@keyframes spark{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+.duaa-tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.duaa-tools button{font-family:var(--f-ui);font-size:.8rem;color:var(--ink-soft);background:var(--paper);border:1px solid var(--line);border-radius:999px;
+  padding:7px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;-webkit-tap-highlight-color:transparent}
+.duaa-tools button svg{width:16px;height:16px}
+.duaa-tools button.warn{border-color:#c9a463;color:#8a5a2a;background:#fbf1de}
+.duaa-foot{font-family:"Amiri",serif;font-size:1.05rem;color:var(--ink-soft);margin:0;text-align:center}
+@media (prefers-reduced-motion:reduce){.duaa-count.bump,.duaa .ripple,.duaa .spark{animation:none}.duaa .spark,.duaa .ripple{display:none}.duaa-ring .spin{transition:none}}
+
 /* hero photo */
 .hero{padding:14px 14px 0;background:var(--paper)}
 .hero .photo{position:relative;overflow:hidden;border-radius:50% 50% 0 0 / 18% 18% 0 0;
@@ -535,6 +572,37 @@ body:not(.revealed) .hero .txt,body:not(.revealed) .hero .hq{animation-play-stat
         ابعت التأكيد على واتساب
       </button>
     </form>
+  </section>
+
+  <section class="duaa-sec" id="duaaSec">
+    <h2 class="sec">دعوة من القلب</h2>
+    <p class="lead">لا تنسونا من صالح دعائكم</p>
+    <div class="duaa" id="duaaBox">
+      <button class="duaa-ring" id="duaaBtn" type="button" aria-describedby="duaaText">
+        <svg class="deco" viewBox="0 0 300 300" aria-hidden="true">
+          <defs>
+            <symbol id="dStar" viewBox="-6 -6 12 12"><rect x="-3.6" y="-3.6" width="7.2" height="7.2" fill="#f7ecd2" stroke="#b8924f" stroke-width=".8"/><rect x="-3.6" y="-3.6" width="7.2" height="7.2" fill="#f7ecd2" stroke="#b8924f" stroke-width=".8" transform="rotate(45)"/></symbol>
+          </defs>
+          <circle cx="150" cy="150" r="140" fill="none" stroke="#c9a463" stroke-width="1"/>
+          <circle cx="150" cy="150" r="134" fill="none" stroke="#c9a463" stroke-width="1.6" stroke-dasharray="0 6.2" stroke-linecap="round"/>
+          <g class="spin" id="duaaSpin">
+            <circle cx="150" cy="150" r="122" fill="none" stroke="#dcc493" stroke-width=".8"/>
+            <use href="#dStar" x="272.0" y="144.0" width="12" height="12"/><use href="#dStar" x="234.5" y="234.5" width="12" height="12"/><use href="#dStar" x="144.0" y="272.0" width="12" height="12"/><use href="#dStar" x="53.5" y="234.5" width="12" height="12"/><use href="#dStar" x="16.0" y="144.0" width="12" height="12"/><use href="#dStar" x="53.5" y="53.5" width="12" height="12"/><use href="#dStar" x="144.0" y="16.0" width="12" height="12"/><use href="#dStar" x="234.5" y="53.5" width="12" height="12"/>
+          </g>
+          <circle cx="150" cy="150" r="112" fill="none" stroke="#e6d4ab" stroke-width=".6"/>
+        </svg>
+        <span class="inner">
+          <span class="duaa-count" id="duaaCount" aria-live="polite">0</span>
+          <span class="duaa-text" id="duaaText">اضغط هنا وادعُ لمحمود وفاطمة</span>
+          <span class="duaa-tap">اضغط للدعاء</span>
+        </span>
+      </button>
+    </div>
+    <div class="duaa-tools">
+      <button type="button" id="duaaMute" aria-pressed="false"></button>
+      <button type="button" id="duaaReset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.34-5.66"/><path d="M4 4v5h5"/></svg><span>إعادة الضبط</span></button>
+    </div>
+    <p class="duaa-foot">كل ضغطة دعوة، وكل دعوة أمل في بركة العمر</p>
   </section>
 
   <section>
@@ -874,6 +942,126 @@ $("rsvp").addEventListener("submit", e => {
     for (const b of birds){ b.x *= sx; b.y *= sy; }
   });
   requestAnimationFrame(frame);
+})();
+
+/* ===== duaa counter: each tap adds one, shows the next supplication, and rings a soft glass chime ===== */
+(() => {
+  const DUAA = [
+    "اللهم بارك لهما وبارك عليهما واجمع بينهما في خير",
+    "اللهم ارزقهما المودة والرحمة والسكينة",
+    "اللهم اجعل بيتهما بيتًا عامرًا بذكرك وطاعتك",
+    "اللهم ألّف بين قلبيهما واجمعهما على الخير",
+    "اللهم ارزقهما حياة طيبة وذرية صالحة",
+    "اللهم اجعل كل أيامهما مودة ورحمة ورضا",
+    "اللهم احفظهما من كل سوء وبارك لهما في عمرهما",
+    "اللهم اجعل اجتماعهما اجتماعًا على طاعتك",
+    "اللهم ارزقهما السعادة والرضا وراحة البال",
+    "اللهم اجعل القرآن نورًا في بيتهما وقلبيهما"
+  ];
+  const btn = $("duaaBtn"), box = $("duaaBox"), countEl = $("duaaCount"), textEl = $("duaaText"), spin = $("duaaSpin");
+  const muteBtn = $("duaaMute"), resetBtn = $("duaaReset");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const store = {
+    get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : v; } catch(e){ return d; } },
+    set(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+  };
+  let count = parseInt(store.get("mf-duaa-count", "0"), 10) || 0;
+  let muted = store.get("mf-duaa-mute", "0") === "1";
+  let turn = 0;
+
+  /* --- crystal chime, synthesised: a few inharmonic partials with a glassy decay --- */
+  let ac = null, master = null, voice = null;
+  function ctx(){
+    if (!ac){
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+      try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch(e){}
+      ac = new AC();
+      master = ac.createGain(); master.gain.value = .9;
+      const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 9000;
+      master.connect(lp).connect(ac.destination);
+    }
+    if (ac.state === "suspended") ac.resume();
+    return ac;
+  }
+  function chime(){
+    if (muted) return;
+    const a = ctx(); if (!a) return;
+    const t = a.currentTime;
+    if (voice){                                   // fast taps: the previous ring fades out quickly instead of piling up
+      const old = voice; old.g.gain.cancelScheduledValues(t);
+      old.g.gain.setValueAtTime(old.g.gain.value, t); old.g.gain.linearRampToValueAtTime(0, t + .04);
+      old.oscs.forEach(o => { try { o.stop(t + .06); } catch(e){} });
+    }
+    const g = a.createGain(); g.connect(master);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.2, t + .006); g.gain.setValueAtTime(.2, t + .8); g.gain.linearRampToValueAtTime(0, t + .98);
+    const base = 1318.5;                              // E6, a bright glass bell
+    const partials = [[1, 1, .95], [2.0, .22, .7], [2.76, .3, .5], [5.4, .12, .3], [8.93, .05, .18]];
+    const oscs = partials.map(([ratio, amp, dur]) => {
+      const o = a.createOscillator(), pg = a.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(base * ratio, t);
+      pg.gain.setValueAtTime(amp, t); pg.gain.exponentialRampToValueAtTime(.0005, t + dur);
+      o.connect(pg).connect(g); o.start(t); o.stop(t + 1); return o;
+    });
+    voice = {g, oscs};
+    oscs[0].onended = () => { if (voice && voice.g === g) voice = null; };
+  }
+
+  /* --- view --- */
+  function paintMute(){
+    muteBtn.setAttribute("aria-pressed", muted ? "true" : "false");
+    muteBtn.innerHTML = muted
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg><span>النغمة مكتومة</span>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>النغمة شغالة</span>';
+  }
+  function setText(str, animate){
+    if (!animate || reduce){ textEl.textContent = str; return; }
+    textEl.classList.add("out");
+    setTimeout(() => { textEl.textContent = str; textEl.classList.remove("out"); }, 200);
+  }
+  function paint(animate){
+    countEl.textContent = count;
+    btn.setAttribute("aria-label", `عدد الدعوات ${count}. اضغط لتدعو لمحمود وفاطمة`);
+    setText(count > 0 ? DUAA[(count - 1) % DUAA.length] : "اضغط هنا وادعُ لمحمود وفاطمة", animate);
+  }
+  function sparkle(){
+    if (reduce) return;
+    const r = document.createElement("span"); r.className = "ripple"; box.appendChild(r);
+    setTimeout(() => r.remove(), 950);
+    const R = box.clientWidth / 2;
+    for (let i = 0; i < 12; i++){
+      const a = (i / 12) * Math.PI * 2 + Math.random() * .4, d = R * (1.02 + Math.random() * .18);
+      const sp = document.createElement("span"); sp.className = "spark";
+      sp.style.setProperty("--dx", (Math.cos(a) * d).toFixed(1) + "px");
+      sp.style.setProperty("--dy", (Math.sin(a) * d).toFixed(1) + "px");
+      sp.style.animationDelay = (Math.random() * .08).toFixed(2) + "s";
+      box.appendChild(sp); setTimeout(() => sp.remove(), 1100);
+    }
+  }
+
+  btn.addEventListener("click", () => {
+    count += 1; store.set("mf-duaa-count", String(count));
+    chime();
+    countEl.classList.remove("bump"); void countEl.offsetWidth; countEl.classList.add("bump");
+    turn += 45; spin.style.transform = `rotate(${turn}deg)`;
+    sparkle(); paint(true);
+  });
+  muteBtn.addEventListener("click", () => {
+    muted = !muted; store.set("mf-duaa-mute", muted ? "1" : "0"); paintMute();
+    if (!muted) chime();                               // a tiny preview so the guest hears it is back on
+  });
+  let armed = null;
+  resetBtn.addEventListener("click", () => {
+    const label = resetBtn.querySelector("span");
+    if (!armed){                                       // first press asks, second press within 3 s resets
+      resetBtn.classList.add("warn"); label.textContent = "اضغط تاني للتأكيد";
+      armed = setTimeout(() => { armed = null; resetBtn.classList.remove("warn"); label.textContent = "إعادة الضبط"; }, 3000);
+      return;
+    }
+    clearTimeout(armed); armed = null; resetBtn.classList.remove("warn"); label.textContent = "إعادة الضبط";
+    count = 0; store.set("mf-duaa-count", "0"); paint(true);
+  });
+
+  paintMute(); paint(false);
 })();
 
 /* copy link */
