@@ -98,6 +98,7 @@ h2.sec{font-family:var(--f-display);font-weight:400;font-size:2rem;color:var(--i
   box-shadow:0 4px 12px rgba(150,115,60,.25)}
 .cd b{display:block;font-family:var(--f-ui);font-weight:600;font-size:1.6rem;line-height:1.2;font-variant-numeric:tabular-nums}
 .cd span{font-family:var(--f-ui);font-size:.75rem}
+@media (max-width:360px){.cd{gap:6px}.cd .u{width:54px}.cd b{font-size:1.4rem}}
 .cd-done{font-family:var(--f-display);font-size:1.5rem;color:var(--gold)}
 
 /* timeline */
@@ -141,7 +142,25 @@ input:focus,textarea:focus{outline:2px solid var(--gold-hi);border-color:var(--g
 .quote::before,.quote::after{color:var(--gold);font-size:1.6em;line-height:0;vertical-align:-.3em;margin:0 4px}
 .quote::before{content:"❝"}.quote::after{content:"❞"}
 .qsec{padding-top:6px;padding-bottom:6px}
-.star-q .star-orn{width:120px;height:24px;display:block;margin:0 auto 10px}
+.night{position:relative;overflow:hidden;border-radius:18px;padding:52px 8px 24px;width:calc(100% + 16px);margin:0 -8px;max-width:none;box-sizing:border-box;min-width:0;
+  background:radial-gradient(120% 140% at 50% 0%,#5a4430 0%,#3c2e21 45%,#21170e 100%);
+  box-shadow:0 0 0 1px #c9a463,0 0 0 5px var(--paper),0 0 0 6px #e2cfa2,0 16px 34px rgba(60,40,20,.28)}
+.night::before{content:"";position:absolute;inset:6px;border:1px solid rgba(226,196,136,.35);border-radius:13px;pointer-events:none}
+.night .tw{position:absolute;left:var(--x);top:var(--y);width:3px;height:3px;border-radius:50%;background:#fff3cf;box-shadow:0 0 6px 1px rgba(255,230,170,.8);
+  animation:tw 2.8s ease-in-out infinite var(--d)}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}
+.night-row{position:static;display:flex;align-items:center;justify-content:center;min-width:0}
+.night-row svg{position:absolute;top:12px;width:46px;height:46px;overflow:visible}
+.night-row .n-star{right:16px}.night-row .n-moon{left:16px}
+.night-row::before{content:"";position:absolute;left:72px;right:72px;top:35px;height:1px;background:linear-gradient(90deg,transparent,rgba(226,196,136,.55),transparent)}
+.n-star{animation:nstar 3.2s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(255,220,140,.8))}
+@keyframes nstar{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.12) rotate(12deg)}}
+.n-moon{animation:nmoon 5s ease-in-out infinite;filter:drop-shadow(0 0 10px rgba(255,236,190,.75))}
+@keyframes nmoon{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.night-q{margin:0;white-space:nowrap;min-width:0;flex:0 1 auto;font-family:"Amiri",serif;font-weight:700;line-height:1.5;font-size:1.2rem;
+  background:linear-gradient(180deg,#fff6dc 0%,#f0d79a 55%,#d4ad62 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+@media (prefers-reduced-motion:reduce){.night .tw,.n-star,.n-moon{animation:none}}
 .closing{font-family:var(--f-display);font-size:1.6rem;margin:0}
 .toast{font-family:var(--f-ui);font-size:.8rem;color:var(--ink-soft);min-height:1.2em;margin:0}
 
@@ -737,9 +756,30 @@ body:not(.revealed) .hero .txt,body:not(.revealed) .hero .hq{animation-play-stat
     </div>
   </section>
 
-  <section class="qsec star-q">
-    <svg class="star-orn" viewBox="0 0 120 24" aria-hidden="true"><path d="M0 12H44M76 12H120" stroke="#c9a463" stroke-width=".9"/><path d="M60 2l2.6 6.6L69.5 9.6 64.2 14l1.7 7L60 17.3 54.1 21l1.7-7-5.3-4.4 6.9-1z" fill="#d4b06a" stroke="#a37a35" stroke-width=".5"/></svg>
-    <p class="quote">وتشاء أنت من الأماني نجمةً،<br>ويشاء ربك أن يناولك القمر</p>
+  <section class="qsec star-q" style="min-width:0;overflow:hidden">
+    <div class="night" aria-label="وتشاء أنت من الأماني نجمةً، ويشاء ربك أن يناولك القمر">
+      <i class="tw" style="--x:8%;--y:22%;--d:0s"></i><i class="tw" style="--x:22%;--y:78%;--d:1.1s"></i><i class="tw" style="--x:37%;--y:15%;--d:.5s"></i>
+      <i class="tw" style="--x:55%;--y:84%;--d:1.7s"></i><i class="tw" style="--x:68%;--y:18%;--d:.9s"></i><i class="tw" style="--x:83%;--y:80%;--d:2.2s"></i>
+      <i class="tw" style="--x:93%;--y:30%;--d:1.4s"></i><i class="tw" style="--x:47%;--y:30%;--d:2.6s"></i>
+      <div class="night-row" aria-hidden="true">
+        <svg class="n-star" viewBox="-50 -50 100 100">
+          <defs><radialGradient id="nStarG" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f3d98f"/><stop offset="1" stop-color="#c9973f"/></radialGradient></defs>
+          <circle r="34" fill="#ffe3a0" opacity=".18"/>
+          <path d="M0-30L7-9 29-9 11 4 18 25 0 12-18 25-11 4-29-9-7-9z" fill="url(#nStarG)" stroke="#fff3cf" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M0-44V-36M0 36V44M-44 0H-36M36 0H44" stroke="#fff3cf" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+        </svg>
+        <p class="night-q"><span class="a">وتشاء أنت من الأماني نجمةً،</span> <span class="b">ويشاء ربك أن يناولك القمر</span></p>
+        <svg class="n-moon" viewBox="-50 -50 100 100">
+          <defs>
+            <radialGradient id="nMoonG" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#fffdf2"/><stop offset=".55" stop-color="#f6e3b0"/><stop offset="1" stop-color="#d9b46a"/></radialGradient>
+            <mask id="nMoonM"><rect x="-50" y="-50" width="100" height="100" fill="#fff"/><circle cx="-13" cy="-9" r="27" fill="#000"/></mask>
+          </defs>
+          <circle r="40" fill="#ffe7b0" opacity=".14"/>
+          <circle r="30" fill="url(#nMoonG)" mask="url(#nMoonM)"/>
+          <circle cx="12" cy="10" r="2.6" fill="#e3c27c" opacity=".55" mask="url(#nMoonM)"/><circle cx="20" cy="-6" r="1.8" fill="#e3c27c" opacity=".5" mask="url(#nMoonM)"/>
+        </svg>
+      </div>
+    </div>
   </section>
 
     <section>
@@ -1587,6 +1627,18 @@ $("rsvp").addEventListener("submit", e => {
   });
 
   paintMute(); paint(false);
+})();
+
+/* keep the star-and-moon line on a single line at any width */
+(() => {
+  const q = document.querySelector(".night-q"); if (!q) return;
+  function fit(){
+    const row = q.parentElement, room = row.clientWidth - 6;
+    q.style.width = "max-content"; q.style.flex = "none";
+    let fs = 22; q.style.fontSize = fs + "px";
+    while (q.offsetWidth > room && fs > 10){ fs -= .5; q.style.fontSize = fs + "px"; }
+  }
+  fit(); addEventListener("resize", fit); document.fonts && document.fonts.ready.then(fit);
 })();
 
 /* copy link */
