@@ -161,6 +161,22 @@ input:focus,textarea:focus{outline:2px solid var(--gold-hi);border-color:var(--g
   background:linear-gradient(180deg,#fff6dc 0%,#f0d79a 55%,#d4ad62 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
   filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
 @media (prefers-reduced-motion:reduce){.night .tw,.n-star,.n-moon{animation:none}}
+.n-star,.n-moon{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;pointer-events:auto}
+.n-star.pop{animation:spop .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes spop{0%{transform:scale(1)}25%{transform:scale(1.5) rotate(72deg)}60%{transform:scale(.9) rotate(144deg)}100%{transform:scale(1) rotate(144deg)}}
+.n-moon .m-xeyes,.n-moon .m-tear,.n-moon .m-laugh{opacity:0}
+.n-moon.laugh .m-eyes,.n-moon.laugh .m-smile{opacity:0}
+.n-moon.laugh .m-xeyes,.n-moon.laugh .m-laugh,.n-moon.laugh .m-tear{opacity:1}
+.n-moon.laugh{animation:mlaugh .15s ease-in-out infinite alternate;filter:drop-shadow(0 0 18px rgba(255,246,214,.95))}
+@keyframes mlaugh{from{transform:rotate(-8deg) scale(1.1)}to{transform:rotate(8deg) scale(1.16) translateY(-2px)}}
+.n-moon.laugh .m-laugh{transform-box:fill-box;transform-origin:50% 0;animation:mmouth .15s ease-in-out infinite alternate}
+@keyframes mmouth{from{transform:scaleY(.75)}to{transform:scaleY(1.1)}}
+.n-moon.laugh .m-tear{transform-box:fill-box;animation:mtear .6s ease-in infinite}
+@keyframes mtear{0%{transform:translateY(0);opacity:1}100%{transform:translateY(9px);opacity:0}}
+.night-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.night-hint{position:relative;margin:12px 0 0;text-align:center;font-family:var(--f-ui);font-size:.78rem;color:rgba(255,238,196,.6);transition:opacity .8s}
+.night-hint.gone{opacity:0}
+.night .tw.wish{animation-duration:2.2s;background:#fff8e0}
 .closing{font-family:var(--f-display);font-size:1.6rem;margin:0}
 .toast{font-family:var(--f-ui);font-size:.8rem;color:var(--ink-soft);min-height:1.2em;margin:0}
 
@@ -772,11 +788,13 @@ body:not(.revealed) .hero .txt,body:not(.revealed) .hero .hq{animation-play-stat
               <circle r="44" fill="#fffbea" opacity=".16"/>
               <circle r="34" fill="url(#nMoonG)" stroke="#fffdf6" stroke-width="1"/>
               <circle cx="16" cy="-16" r="4.5" fill="#e6dfcf"/><circle cx="-20" cy="16" r="3.2" fill="#e9e3d4"/><circle cx="22" cy="8" r="2.4" fill="#e6dfcf"/>
-              <path d="M-15-4q4-5 8 0M7-4q4-5 8 0" fill="none" stroke="#6b5434" stroke-width="2.4" stroke-linecap="round"/>
+              <path class="m-eyes" d="M-15-4q4-5 8 0M7-4q4-5 8 0" fill="none" stroke="#6b5434" stroke-width="2.4" stroke-linecap="round"/><path class="m-xeyes" d="M-17-10L-8-5-17 0M17-10L8-5 17 0" fill="none" stroke="#6b5434" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path class="m-tear" d="M-23 0q-3 5 0 7q3-2 0-7zM23 0q-3 5 0 7q3-2 0-7z" fill="#bfe3ff" stroke="#8fc6ee" stroke-width=".8"/>
               <ellipse cx="-17" cy="5" rx="4.5" ry="2.8" fill="#f2b8a8" opacity=".7"/><ellipse cx="17" cy="5" rx="4.5" ry="2.8" fill="#f2b8a8" opacity=".7"/>
-              <path d="M-9 7q9 10 18 0" fill="#7a3b2e" stroke="#6b5434" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path class="m-smile" d="M-9 7q9 10 18 0" fill="#7a3b2e" stroke="#6b5434" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g class="m-laugh"><path d="M-14 5q14 24 28 0z" fill="#7a3b2e" stroke="#6b5434" stroke-width="2" stroke-linejoin="round"/><ellipse cx="0" cy="15" rx="6.5" ry="3.6" fill="#ee8f86"/></g>
             </svg>القمر</span></p>
       </div>
+      <canvas class="night-fx" aria-hidden="true"></canvas>
+      <p class="night-hint">المس النجمة.. وشوف ربنا هيناولك إيه</p>
     </div>
   </section>
 
@@ -1663,6 +1681,143 @@ $("rsvp").addEventListener("submit", async e => {
     while (q.offsetWidth > room && fs > 10){ fs -= .5; q.style.fontSize = fs + "px"; }
   }
   fit(); addEventListener("resize", fit); document.fonts && document.fonts.ready.then(fit);
+})();
+
+/* the star and the moon: touch the star and a shooting star is handed to the moon, who laughs with joy */
+(() => {
+  const night = document.querySelector(".night"), star = document.querySelector(".n-star"), moon = document.querySelector(".n-moon");
+  const cv = document.querySelector(".night-fx"), hint = document.querySelector(".night-hint");
+  if (!night || !star || !moon || !cv) return;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const g = cv.getContext("2d"); let W = 0, H = 0, dpr = 1, parts = [], comets = [], raf = 0, wishes = 0;
+
+  /* sound: synthesised, soft, never overlapping into noise */
+  let ac = null, out = null;
+  function ctx(){
+    if (!ac){
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+      try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch(e){}
+      ac = new AC(); out = ac.createGain(); out.gain.value = .8;
+      const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 9000;
+      out.connect(lp).connect(ac.destination);
+    }
+    if (ac.state === "suspended") ac.resume();
+    return ac;
+  }
+  function bell(f, t, amp, dur){
+    const a = ac, gg = a.createGain(); gg.connect(out);
+    gg.gain.setValueAtTime(0, t); gg.gain.linearRampToValueAtTime(amp, t + .005); gg.gain.exponentialRampToValueAtTime(.0004, t + dur);
+    [[1, 1], [2.76, .18], [5.4, .06]].forEach(([r, v]) => {
+      const o = a.createOscillator(), pg = a.createGain(); o.type = "sine"; o.frequency.value = f * r;
+      pg.gain.value = v; o.connect(pg).connect(gg); o.start(t); o.stop(t + dur + .05);
+    });
+  }
+  function twinkle(){
+    const a = ctx(); if (!a) return; const t = a.currentTime + .01;
+    [1568, 1976, 2349, 3136, 3951].forEach((f, i) => bell(f, t + i * .065, .1 - i * .012, .7));
+  }
+  function whoosh(dur){
+    const a = ctx(); if (!a) return; const t = a.currentTime;
+    const len = Math.floor(a.sampleRate * dur), buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    const src = a.createBufferSource(), bp = a.createBiquadFilter(), gg = a.createGain();
+    src.buffer = buf; bp.type = "bandpass"; bp.Q.value = 1.4;
+    bp.frequency.setValueAtTime(700, t); bp.frequency.exponentialRampToValueAtTime(4200, t + dur);
+    gg.gain.setValueAtTime(0, t); gg.gain.linearRampToValueAtTime(.07, t + dur * .6); gg.gain.linearRampToValueAtTime(0, t + dur);
+    src.connect(bp).connect(gg).connect(out); src.start(t); src.stop(t + dur);
+  }
+  function giggle(){
+    const a = ctx(); if (!a) return; const t0 = a.currentTime + .02;
+    const lp = a.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2600; lp.connect(out);
+    for (let i = 0; i < 6; i++){
+      const t = t0 + i * .115, f = 760 - i * 38, o = a.createOscillator(), o2 = a.createOscillator(), gg = a.createGain();
+      o.type = "triangle"; o2.type = "sine";
+      o.frequency.setValueAtTime(f * 1.22, t); o.frequency.exponentialRampToValueAtTime(f * .86, t + .1);
+      o2.frequency.setValueAtTime(f * 2.44, t); o2.frequency.exponentialRampToValueAtTime(f * 1.72, t + .1);
+      const g2 = a.createGain(); g2.gain.value = .25;
+      gg.gain.setValueAtTime(0, t); gg.gain.linearRampToValueAtTime(.17, t + .014); gg.gain.exponentialRampToValueAtTime(.0006, t + .105);
+      o.connect(gg); o2.connect(g2).connect(gg); gg.connect(lp);
+      o.start(t); o2.start(t); o.stop(t + .12); o2.stop(t + .12);
+    }
+    const t = t0 + .72;
+    [1046.5, 1318.5, 1568, 2093].forEach((f, i) => bell(f, t + i * .05, .08, 1.3));
+  }
+
+  /* particles on a canvas over the night card */
+  function size(){
+    const r = night.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1);
+    W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  }
+  function centre(el){
+    const n = night.getBoundingClientRect(), r = el.getBoundingClientRect();
+    return { x: r.left - n.left + r.width / 2, y: r.top - n.top + r.height / 2 };
+  }
+  function burst(x, y, n, col, sp){
+    for (let i = 0; i < n; i++){
+      const a = Math.random() * Math.PI * 2, v = (.4 + Math.random()) * sp;
+      parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - .3, life: 1, decay: .012 + Math.random() * .014, r: 1 + Math.random() * 2.2, col, spark: Math.random() < .35 });
+    }
+    run();
+  }
+  function sparkle(x, y, r, a){
+    g.save(); g.translate(x, y); g.globalAlpha = a; g.beginPath();
+    for (let i = 0; i < 4; i++){ g.rotate(Math.PI / 2); g.moveTo(0, 0); g.quadraticCurveTo(r * .18, r * .18, 0, r * 2.4); g.quadraticCurveTo(-r * .18, r * .18, 0, 0); }
+    g.fill(); g.restore();
+  }
+  function frame(now){
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    comets = comets.filter(c => {
+      const k = Math.min(1, (now - c.t0) / c.dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, u = 1 - e;
+      const x = u * u * c.a.x + 2 * u * e * c.c.x + e * e * c.b.x, y = u * u * c.a.y + 2 * u * e * c.c.y + e * e * c.b.y;
+      for (let i = 0; i < 3; i++) parts.push({ x: x + (Math.random() - .5) * 3, y: y + (Math.random() - .5) * 3, vx: (Math.random() - .5) * .4, vy: (Math.random() - .5) * .4 + .15, life: 1, decay: .025 + Math.random() * .02, r: 1 + Math.random() * 1.8, col: Math.random() < .5 ? "255,232,160" : "255,250,230" });
+      const gr = g.createRadialGradient(x, y, 0, x, y, 14); gr.addColorStop(0, "rgba(255,255,245,1)"); gr.addColorStop(.3, "rgba(255,226,150,.85)"); gr.addColorStop(1, "rgba(255,210,120,0)");
+      g.fillStyle = gr; g.beginPath(); g.arc(x, y, 14, 0, 7); g.fill();
+      if (k >= 1){ c.done(); return false; } return true;
+    });
+    parts = parts.filter(p => {
+      p.x += p.vx; p.y += p.vy; p.vy += .02; p.vx *= .985; p.life -= p.decay; if (p.life <= 0) return false;
+      g.fillStyle = "rgba(" + p.col + "," + p.life + ")";
+      if (p.spark) sparkle(p.x, p.y, p.r, p.life); else { g.beginPath(); g.arc(p.x, p.y, p.r * p.life + .3, 0, 7); g.fill(); }
+      return true;
+    });
+    if (parts.length || comets.length) raf = requestAnimationFrame(frame); else { raf = 0; g.clearRect(0, 0, W, H); }
+  }
+  function run(){ if (!raf) raf = requestAnimationFrame(frame); }
+
+  /* the moon laughs */
+  let laughT = 0;
+  function laugh(){
+    giggle();
+    moon.classList.add("laugh"); clearTimeout(laughT);
+    laughT = setTimeout(() => moon.classList.remove("laugh"), 1500);
+    if (still) return;
+    size(); const m = centre(moon);
+    burst(m.x, m.y, 26, "255,250,232", 2.2); burst(m.x, m.y, 12, "255,226,150", 1.4);
+  }
+  function wish(){
+    if (wishes >= 24) return; wishes++;
+    const i = document.createElement("i"); i.className = "tw wish";
+    i.style.cssText = "--x:" + (4 + Math.random() * 92) + "%;--y:" + (6 + Math.random() * 86) + "%;--d:" + (Math.random() * 2).toFixed(2) + "s";
+    night.insertBefore(i, night.firstChild);
+  }
+
+  star.addEventListener("click", e => {
+    e.stopPropagation();
+    twinkle();
+    if (hint) hint.classList.add("gone");
+    star.classList.remove("pop"); void star.getBoundingClientRect(); star.classList.add("pop");
+    if (still){ setTimeout(laugh, 500); return; }
+    if (comets.length >= 3) return;
+    size(); const a = centre(star), b = centre(moon);
+    burst(a.x, a.y, 22, "255,226,150", 1.8);
+    const c = { x: (a.x + b.x) / 2, y: Math.max(6, Math.min(a.y, b.y) - 46) };
+    setTimeout(() => {
+      whoosh(1.05);
+      comets.push({ a, b, c, t0: performance.now(), dur: 1050, done(){ laugh(); wish(); } }); run();
+    }, 260);
+  });
+  moon.addEventListener("click", e => { e.stopPropagation(); laugh(); });
+  addEventListener("resize", () => { if (raf) size(); });
 })();
 
 /* copy link */
