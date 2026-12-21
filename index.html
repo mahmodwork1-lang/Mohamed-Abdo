@@ -260,43 +260,55 @@ body:not(.revealed) .hero .txt,body:not(.revealed) .hero .hq{animation-play-stat
 }
 
 
-/* ---------- scene one: when hearts meet ---------- */
+/* ---------- scene one: two hearts.. one heart ---------- */
 #intro .meet{position:absolute;inset:0;z-index:6;transition:opacity 1.1s ease}
 #intro .meet::before{content:"";position:absolute;pointer-events:none;
   inset:calc(env(safe-area-inset-top,0px) + 10px) 10px calc(env(safe-area-inset-bottom,0px) + 10px);
   border:1px solid rgba(214,184,124,.32);outline:1px solid rgba(214,184,124,.14);outline-offset:-7px;border-radius:14px;
   opacity:0;transition:opacity 1.6s ease .2s}
-#intro .mtop{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 12vh);text-align:center;padding:0 26px;
+#intro .mtop{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 11vh);text-align:center;padding:0 26px;
   opacity:0;transform:translateY(10px);transition:opacity 1.6s ease .3s,transform 1.6s ease .3s}
-#intro .mtop svg{width:120px;height:14px;display:block;margin:0 auto 12px}
-#intro .mwhisper{margin:0;font-family:"Amiri",serif;font-size:clamp(1.25rem,5.6vw,1.6rem);line-height:1.7;color:#ecd9ae;text-shadow:0 0 22px rgba(255,214,140,.25)}
-#intro .nm{position:absolute;left:0;top:0;z-index:3;touch-action:none;cursor:grab;will-change:transform;
-  padding:.1em .55em .3em;border-radius:999px;font-family:"Amiri",serif;font-weight:700;font-size:clamp(1.95rem,9vw,2.6rem);line-height:1.3;white-space:nowrap;
-  background:radial-gradient(120% 140% at 50% 25%,rgba(255,232,185,.1),rgba(28,19,10,.45));border:1px solid rgba(226,196,136,.45);
-  box-shadow:0 0 0 4px rgba(226,196,136,.06),0 12px 30px rgba(0,0,0,.35);
-  opacity:0;transition:opacity 1.2s ease .6s,filter .9s ease,box-shadow .3s ease;-webkit-tap-highlight-color:transparent}
-#intro .nm span{background:linear-gradient(180deg,#fbeecb 0%,#e6c785 45%,#b98a3e 78%,#ecd59f 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;pointer-events:none}
-#intro .nm::after{content:"";position:absolute;inset:-6px;border-radius:inherit;border:1px solid rgba(240,214,150,.55);pointer-events:none;animation:nmring 2.8s ease-out infinite}
-#intro .nm.b::after{animation-delay:1.4s}
-@keyframes nmring{0%{transform:scale(.96);opacity:.8}100%{transform:scale(1.18);opacity:0}}
-#intro .nm.grab{cursor:grabbing;box-shadow:0 0 0 4px rgba(226,196,136,.12),0 0 28px rgba(255,214,140,.45),0 16px 34px rgba(0,0,0,.4)}
-#intro .nm.grab::after,#intro.touched .nm::after{animation:none;opacity:0}
-#intro .nm:focus-visible{outline:2px solid #f3dc9c;outline-offset:6px}
-#intro .hz{position:absolute;left:0;top:0;z-index:4;width:52px;height:47px;margin:0;padding:0;border:0;background:none;cursor:pointer;
-  perspective:420px;will-change:transform;-webkit-tap-highlight-color:transparent;opacity:0;transition:opacity 1.4s ease 1s}
-#intro .hz:focus-visible{outline:2px solid #f3dc9c;outline-offset:8px;border-radius:50%}
-#intro .hz3d{position:absolute;inset:0;transform-style:preserve-3d}
-#intro .hz3d i{position:absolute;inset:0;display:block;transform:translateZ(var(--z))}
-#intro .hz3d svg{width:100%;height:100%;display:block;overflow:visible}
-#intro .hz3d .side use{fill:#7a5626}
-#intro .hz3d .front use{fill:url(#heartG)}
-#intro .hz3d .back{transform:translateZ(-7px) rotateY(180deg)}
-#intro .hz3d .back use{fill:url(#heartG)}
-#intro .hz .shine{fill:#fff;opacity:.32}
-#intro .mhalo{position:absolute;left:0;top:0;z-index:2;width:300px;height:300px;margin:-150px 0 0 -150px;pointer-events:none;border-radius:50%;opacity:0;will-change:transform,opacity;
-  background:radial-gradient(circle,rgba(255,236,190,.55) 0%,rgba(255,210,130,.22) 30%,rgba(255,200,120,0) 66%)}
-#intro .mhint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 11vh);text-align:center;padding:0 20px;
+#intro .mtop svg{width:120px;height:14px;display:block;margin:0 auto 10px}
+#intro .mtop p{margin:0;font-family:"Amiri",serif;line-height:1.7;transition:opacity 1.2s ease,transform 1.2s ease,filter 1.2s ease}
+#intro .mtitle{font-size:clamp(1.15rem,5vw,1.4rem);color:#d9bd84;letter-spacing:0}
+#intro .mwhisper{position:absolute;left:26px;right:26px;top:24px;font-size:clamp(1.3rem,5.8vw,1.65rem);color:#f0dfb6;text-shadow:0 0 22px rgba(255,214,140,.3);
+  opacity:0;transform:translateY(8px);filter:blur(5px)}
+#intro .hu{position:absolute;left:0;top:0;z-index:3;touch-action:none;cursor:grab;will-change:transform;-webkit-tap-highlight-color:transparent;
+  opacity:0;transition:opacity 1.3s ease .5s}
+#intro .hu svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;
+  filter:drop-shadow(0 10px 18px rgba(0,0,0,.45)) drop-shadow(0 0 var(--gl,8px) rgba(255,214,140,var(--ga,.35)))}
+#intro .hu .body{fill:url(#heartG)}
+#intro .hu .inner,#intro .big .inner{fill:none;stroke:#fff3d0;stroke-width:.9;opacity:.75}
+#intro .hu .inner2,#intro .big .inner2{fill:none;stroke:#7a5626;stroke-width:.6;opacity:.55}
+#intro .hu .shine,#intro .big .shine{fill:#fff;opacity:.28}
+#intro .hu .nmt{position:absolute;left:0;right:0;top:27%;text-align:center;font-family:"Amiri",serif;font-weight:700;line-height:1.2;
+  color:#4a3212;text-shadow:0 1px 0 rgba(255,240,200,.55);pointer-events:none;white-space:nowrap}
+#intro .hu::after{content:"";position:absolute;left:50%;top:48%;width:150%;height:150%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:-1;
+  background:radial-gradient(circle,rgba(255,220,150,.22) 0%,rgba(255,200,120,0) 62%);animation:huglow 3.2s ease-in-out infinite}
+#intro .hu.b::after{animation-delay:-1.6s}
+@keyframes huglow{0%,100%{opacity:.6}50%{opacity:1}}
+#intro .hu.grab{cursor:grabbing}
+#intro .hu:focus-visible{outline:2px solid #f3dc9c;outline-offset:8px;border-radius:30%}
+#intro .mhalo{position:absolute;left:0;top:0;z-index:2;width:320px;height:320px;margin:-160px 0 0 -160px;pointer-events:none;border-radius:50%;opacity:0;will-change:transform,opacity;
+  background:radial-gradient(circle,rgba(255,236,190,.5) 0%,rgba(255,210,130,.2) 32%,rgba(255,200,120,0) 66%)}
+#intro .fuse{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible;display:none;
+  filter:drop-shadow(0 0 18px rgba(255,214,140,.55))}
+#intro .big{position:absolute;left:50%;top:50%;z-index:5;pointer-events:none;opacity:0;transform:translate(-50%,-50%)}
+#intro .big svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;
+  filter:drop-shadow(0 16px 30px rgba(0,0,0,.45)) drop-shadow(0 0 26px rgba(255,214,140,.55))}
+#intro .big .body{fill:url(#heartG)}
+#intro .big .inner{stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset 1.6s ease .1s}
+#intro .big .bt{position:absolute;left:0;right:0;top:30%;margin:0;text-align:center;font-family:"Amiri",serif;font-weight:700;line-height:1.25;white-space:nowrap;
+  color:#45300f;text-shadow:0 1px 0 rgba(255,240,200,.6);opacity:0;filter:blur(6px);transform:scale(.92);transition:opacity 1.1s ease .25s,filter 1.1s ease .25s,transform 1.4s cubic-bezier(.2,.8,.2,1) .25s}
+#intro .big .bt i{font-style:normal;font-weight:400;font-size:.7em;color:#6e4e1f;margin:0 .15em}
+#intro .big .bt small{display:block;margin-top:.15em;font-size:.55em;color:#8a2f2a}
+#intro .wave{position:absolute;left:50%;top:50%;z-index:3;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;pointer-events:none;opacity:0;
+  border:1.5px solid rgba(255,230,170,.8);box-shadow:0 0 30px rgba(255,214,140,.5),inset 0 0 30px rgba(255,214,140,.35)}
+#intro.fused .wave{animation:wave 1.8s cubic-bezier(.1,.6,.3,1) forwards}
+#intro.fused .wave.w2{animation-delay:.28s}
+#intro.fused .wave.w3{animation-delay:.56s}
+@keyframes wave{0%{transform:scale(.4);opacity:.95}100%{transform:scale(4.2);opacity:0}}
+#intro .mhint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 9vh);text-align:center;padding:0 20px;
   opacity:0;transition:opacity 1.2s ease 2s}
 #intro .mhint b{font-family:var(--f-ui);font-weight:500;font-size:.98rem;color:#f6e3b4;display:inline-flex;align-items:center;gap:10px;padding:9px 18px;border-radius:999px;
   background:rgba(40,28,16,.55);border:1px solid rgba(226,196,136,.7);animation:hintglow 2.6s ease-in-out infinite}
@@ -309,33 +321,31 @@ body:not(.revealed) .hero .txt,body:not(.revealed) .hero .hq{animation-play-stat
   text-decoration:underline;text-decoration-color:rgba(205,179,130,.45);text-underline-offset:4px}
 #intro .mhint button:focus-visible{outline:2px solid #f3dc9c;outline-offset:3px;border-radius:6px}
 #intro .flash{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:0;
-  background:radial-gradient(circle at 50% 50%,rgba(255,251,238,.95) 0%,rgba(255,228,165,.55) 20%,rgba(255,210,130,0) 58%)}
-#intro .seal{position:absolute;left:50%;top:50%;z-index:8;width:min(48vw,200px);aspect-ratio:1;pointer-events:none;
-  transform:translate(-50%,-50%) scale(.35);opacity:0;transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,1.2,.3,1);will-change:transform}
+  background:radial-gradient(circle at 50% 50%,rgba(255,251,238,.9) 0%,rgba(255,228,165,.5) 20%,rgba(255,210,130,0) 56%)}
+#intro .flash.on{animation:flash 1.1s ease-out}
+@keyframes flash{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+#intro .seal{position:absolute;left:50%;top:50%;z-index:8;width:min(50vw,210px);aspect-ratio:1;pointer-events:none;
+  transform:translate(-50%,-50%) scale(.3) rotate(-25deg);opacity:0;transition:opacity .9s ease,transform 1.3s cubic-bezier(.2,1.15,.3,1);will-change:transform}
 #intro .seal svg{width:100%;height:100%;display:block;overflow:visible;transition:transform 1.2s cubic-bezier(.5,0,.2,1),filter 1s ease;
   filter:drop-shadow(0 14px 26px rgba(0,0,0,.45)) drop-shadow(0 0 16px rgba(255,214,140,.35))}
-#intro .ayah{position:absolute;left:0;right:0;top:calc(50% + min(24vw,100px) + 22px);z-index:8;margin:0;text-align:center;padding:0 20px;
-  font-family:"Amiri",serif;font-weight:700;font-size:clamp(1.45rem,6.6vw,1.9rem);line-height:1.6;
-  background:linear-gradient(180deg,#fbeecb,#dcb874 60%,#f0dba6);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
-  opacity:0;transform:translateY(10px);filter:blur(6px);transition:opacity 1.4s ease,transform 1.4s ease,filter 1.4s ease}
 
-#intro.ready .meet::before,#intro.ready .nm,#intro.ready .hz,#intro.ready .mhint{opacity:1}
+#intro.ready .meet::before,#intro.ready .hu,#intro.ready .mhint{opacity:1}
 #intro.ready .mtop{opacity:1;transform:none}
 #intro.met .mhint,#intro.met .skip{opacity:0;transition:opacity .5s ease 0s;pointer-events:none}
-#intro.met .nm{pointer-events:none}
-#intro.met .nm::after{animation:none;opacity:0}
-#intro.met .rays{opacity:.55}
-@keyframes heart3d{0%{transform:scale(1.15) rotateY(0)}55%{transform:scale(2.4) rotateY(250deg)}100%{transform:scale(2.6) rotateY(360deg)}}
-#intro.spin .hz3d{animation:heart3d 1.45s cubic-bezier(.55,0,.2,1) forwards}
-#intro.sealed .nm{opacity:0;filter:blur(8px);transition:opacity .8s ease,filter .8s ease}
-#intro.sealed .hz{opacity:0;transition:opacity .5s ease}
-#intro.sealed .flash{animation:flash 1.4s ease-out}
-@keyframes flash{0%{opacity:0}16%{opacity:1}100%{opacity:0}}
-#intro.sealed .seal{opacity:1;transform:translate(-50%,-50%) scale(1)}
-#intro.sealed .mtop{opacity:0;transition:opacity .8s ease}
-#intro.ayah-in .ayah{opacity:1;transform:none;filter:none}
+#intro.met .hu{pointer-events:none}
+#intro.met .rays{opacity:.5}
+#intro.fusing .hu{opacity:0;transition:opacity .15s ease}
+#intro.fusing .fuse{display:block}
+#intro.fused .fuse{display:none}
+#intro.fused .big{opacity:1}
+#intro.fused .big .inner{stroke-dashoffset:0}
+#intro.fused .big .bt{opacity:1;filter:none;transform:none}
+#intro.fused .rays{opacity:.8}
+#intro.whisper .mtitle{opacity:0;transform:translateY(-6px)}
+#intro.whisper .mwhisper{opacity:1;transform:none;filter:none}
+#intro.sealed .big{opacity:0;transform:translate(-50%,-50%) scale(.45);transition:opacity .9s ease,transform 1.1s cubic-bezier(.6,0,.3,1)}
+#intro.sealed .seal{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}
 #intro.door .meet{opacity:0;pointer-events:none}
-#intro.door .ayah{opacity:0;transition:opacity .8s ease}
 #intro.door .rays{opacity:.25}
 #intro.door .skip{opacity:1;pointer-events:auto;transition:opacity .8s ease 1s}
 #intro.door .basmala{opacity:1;transform:none;transition:opacity 1.2s ease .5s,transform 1.2s ease .5s}
@@ -345,11 +355,9 @@ body:not(.revealed) .hero .txt,body:not(.revealed) .hero .hq{animation-play-stat
 #intro.open .seal svg{transform:scale(1.3)}
 #intro.open .skip{opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){
-  #intro.spin .hz3d{animation:none}
-  #intro .nm::after{display:none}
+  #intro .hu::after,#intro.fused .wave{animation:none}
   #intro .seal{transition-duration:.7s}
 }
-
 #intro.open .basmala{opacity:0;transition:opacity 1s ease 0s}
 
 /* ---------- duaa counter ---------- */
@@ -425,7 +433,7 @@ body:not(.revealed) .hero .txt,body:not(.revealed) .hero .hq{animation-play-stat
 </head>
 <body>
 <!-- ===== Opening experience: the door of union ===== -->
-<div id="intro" dir="rtl" lang="ar" role="dialog" aria-label="حين تلتقي القلوب: قرّب اسم محمود من اسم فاطمة لتفتح الدعوة">
+<div id="intro" dir="rtl" lang="ar" role="dialog" aria-label="قلبان وقلب واحد: قرّب قلب محمود من قلب فاطمة لتفتح الدعوة">
   <svg class="girih" aria-hidden="true" width="100%" height="100%">
     <defs>
       <pattern id="girih" width="64" height="64" patternUnits="userSpaceOnUse">
@@ -488,31 +496,47 @@ body:not(.revealed) .hero .txt,body:not(.revealed) .hero .hq{animation-play-stat
   <div class="meet" id="meet">
     <div class="mtop">
       <svg viewBox="0 0 120 14" aria-hidden="true"><path d="M0 7H47M73 7H120" stroke="#c9a463" stroke-width=".8"/><path d="M60 .5l6.5 6.5-6.5 6.5-6.5-6.5z" fill="none" stroke="#e2c88f" stroke-width=".9"/><circle cx="60" cy="7" r="1.7" fill="#e2c88f"/></svg>
+      <p class="mtitle">قلبان.. وقلب واحد</p>
       <p class="mwhisper">بعض الأقدار تأتي كأنها إجابة دعاء</p>
     </div>
     <div class="mhalo" id="mHalo" aria-hidden="true"></div>
-    <div class="nm a" id="nmA" role="button" tabindex="0" aria-label="اسم محمود، اسحبه نحو فاطمة أو اضغط Enter ليلتقيا"><span>محمود</span></div>
-    <div class="nm b" id="nmB" role="button" tabindex="0" aria-label="اسم فاطمة، اسحبه نحو محمود أو اضغط Enter ليلتقيا"><span>فاطمة</span></div>
-    <button class="hz" id="mHeart" type="button" aria-label="المس القلب ليلتقي الاسمان">
-      <span class="hz3d" id="mHeart3d" aria-hidden="true">
-        <i class="side" style="--z:-6.2px"><svg viewBox="0 0 100 90"><use href="#heartP"/></svg></i>
-        <i class="side" style="--z:-5.4px"><svg viewBox="0 0 100 90"><use href="#heartP"/></svg></i>
-        <i class="side" style="--z:-4.6px"><svg viewBox="0 0 100 90"><use href="#heartP"/></svg></i>
-        <i class="side" style="--z:-3.8px"><svg viewBox="0 0 100 90"><use href="#heartP"/></svg></i>
-        <i class="side" style="--z:-3px"><svg viewBox="0 0 100 90"><use href="#heartP"/></svg></i>
-        <i class="side" style="--z:-2.2px"><svg viewBox="0 0 100 90"><use href="#heartP"/></svg></i>
-        <i class="side" style="--z:-1.4px"><svg viewBox="0 0 100 90"><use href="#heartP"/></svg></i>
-        <i class="side" style="--z:-.6px"><svg viewBox="0 0 100 90"><use href="#heartP"/></svg></i>
-        <i class="back"><svg viewBox="0 0 100 90"><use href="#heartP"/></svg></i>
-        <i class="front" style="--z:0px"><svg viewBox="0 0 100 90"><use href="#heartP"/><ellipse class="shine" cx="30" cy="22" rx="13" ry="7" transform="rotate(-28 30 22)"/></svg></i>
-      </span>
-    </button>
+    <i class="wave" aria-hidden="true"></i><i class="wave w2" aria-hidden="true"></i><i class="wave w3" aria-hidden="true"></i>
+    <div class="hu a" id="huA" role="button" tabindex="0" aria-label="قلب محمود، اسحبه نحو قلب فاطمة أو اضغط Enter ليندمجا">
+      <svg viewBox="0 0 100 90" aria-hidden="true"><use class="body" href="#heartP"/><use class="inner" href="#heartP" transform="translate(50 45) scale(.88) translate(-50 -45)"/><use class="inner2" href="#heartP" transform="translate(50 45) scale(.83) translate(-50 -45)"/><ellipse class="shine" cx="29" cy="21" rx="14" ry="6.5" transform="rotate(-30 29 21)"/></svg>
+      <span class="nmt">محمود</span>
+    </div>
+    <div class="hu b" id="huB" role="button" tabindex="0" aria-label="قلب فاطمة، اسحبه نحو قلب محمود أو اضغط Enter ليندمجا">
+      <svg viewBox="0 0 100 90" aria-hidden="true"><use class="body" href="#heartP"/><use class="inner" href="#heartP" transform="translate(50 45) scale(.88) translate(-50 -45)"/><use class="inner2" href="#heartP" transform="translate(50 45) scale(.83) translate(-50 -45)"/><ellipse class="shine" cx="29" cy="21" rx="14" ry="6.5" transform="rotate(-30 29 21)"/></svg>
+      <span class="nmt">فاطمة</span>
+    </div>
+    <svg class="fuse" id="fuse" aria-hidden="true">
+      <defs>
+        <filter id="goo" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+          <feGaussianBlur id="gooBlur" in="SourceGraphic" stdDeviation="0"/>
+          <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -11"/>
+        </filter>
+        <mask id="fuseMask" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000">
+          <g filter="url(#goo)" fill="#fff"><use id="fuseA" href="#heartP"/><use id="fuseB" href="#heartP"/></g>
+        </mask>
+        <linearGradient id="fuseG" x1="0" y1="0" x2=".8" y2="1">
+          <stop offset="0" stop-color="#fbeac0"/><stop offset=".35" stop-color="#e2bf74"/><stop offset=".7" stop-color="#b48434"/><stop offset="1" stop-color="#8a6326"/>
+        </linearGradient>
+      </defs>
+      <rect id="fuseBody" fill="url(#fuseG)" mask="url(#fuseMask)"/>
+      <g font-family="Amiri, serif" font-weight="700" fill="#4a3212" text-anchor="middle">
+        <text id="fuseTA">محمود</text><text id="fuseTB">فاطمة</text>
+      </g>
+    </svg>
+    <div class="big" id="bigHeart" aria-hidden="true">
+      <svg viewBox="0 0 100 90"><use class="body" href="#heartP"/><use class="inner" href="#heartP" transform="translate(50 45) scale(.9) translate(-50 -45)"/><use class="inner2" href="#heartP" transform="translate(50 45) scale(.86) translate(-50 -45)"/><ellipse class="shine" cx="29" cy="21" rx="14" ry="6.5" transform="rotate(-30 29 21)"/></svg>
+      <p class="bt">محمود<i>&amp;</i>فاطمة</p>
+    </div>
     <div class="mhint" id="mHint">
-      <b><i>←</i>قرّب الاسمين من بعض<i class="l">→</i></b>
-      <button type="button" id="mAssist">لا تستطيع السحب؟ المس القلب أو هنا ليلتقيا</button>
+      <b><i>←</i>قرّب القلبين من بعض<i class="l">→</i></b>
+      <button type="button" id="mAssist">لا تستطيع السحب؟ المس هنا ليندمج القلبان</button>
     </div>
   </div>
-  <div class="flash" aria-hidden="true"></div>
+  <div class="flash" id="mFlash" aria-hidden="true"></div>
   <div class="seal" id="seal" aria-hidden="true">
     <svg viewBox="0 0 200 200">
       <path d="M100.0 3.0Q110.2 9.6 121.6 5.4Q130.1 14.1 142.1 12.6Q148.4 22.9 160.5 24.2Q164.3 35.7 175.8 39.5Q177.1 51.6 187.4 57.9Q185.9 69.9 194.6 78.4Q190.4 89.8 197.0 100.0Q190.4 110.2 194.6 121.6Q185.9 130.1 187.4 142.1Q177.1 148.4 175.8 160.5Q164.3 164.3 160.5 175.8Q148.4 177.1 142.1 187.4Q130.1 185.9 121.6 194.6Q110.2 190.4 100.0 197.0Q89.8 190.4 78.4 194.6Q69.9 185.9 57.9 187.4Q51.6 177.1 39.5 175.8Q35.7 164.3 24.2 160.5Q22.9 148.4 12.6 142.1Q14.1 130.1 5.4 121.6Q9.6 110.2 3.0 100.0Q9.6 89.8 5.4 78.4Q14.1 69.9 12.6 57.9Q22.9 51.6 24.2 39.5Q35.7 35.7 39.5 24.2Q51.6 22.9 57.9 12.6Q69.9 14.1 78.4 5.4Q89.8 9.6 100.0 3.0Z" fill="url(#sealG)" stroke="#f6e6b8" stroke-width=".8"/>
@@ -530,7 +554,6 @@ body:not(.revealed) .hero .txt,body:not(.revealed) .hero .hq{animation-play-stat
       <ellipse cx="70" cy="52" rx="34" ry="14" fill="#fff" opacity=".14" transform="rotate(-32 70 52)"/>
     </svg>
   </div>
-  <p class="ayah" id="mAyah">وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
   <div class="bloom" aria-hidden="true"></div>
   <div class="names" aria-live="polite">
     <p class="eyebrow">حفل خطوبة</p>
@@ -790,16 +813,13 @@ const dust = (() => {
   };
 })();
 
-/* ===== opening experience «حين تلتقي القلوب»: bring the two names together, the heart becomes a seal, the seal opens the door ===== */
+/* ===== opening experience «قلبان.. وقلب واحد»: each name has its own heart; bring them together, they fuse into one heart, which becomes the seal that opens the door ===== */
 const intro = (() => {
   const root = $("intro"), stage = root.querySelector(".stage"), portal = root.querySelector(".portal");
-  const heart = $("mHeart"), halo = $("mHalo"), seal = $("seal");
+  const halo = $("mHalo"), seal = $("seal"), big = $("bigHeart"), flashEl = $("mFlash");
+  const fuseA = $("fuseA"), fuseB = $("fuseB"), fuseBody = $("fuseBody"), gooBlur = $("gooBlur");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let state = "idle", timers = [], W = 0, H = 0, cx = 0, cy = 0, d0 = 1, dMet = 1, last = 0, bothT = 0;
-
-  function finishNow(){
-    root.classList.add("gone"); document.body.classList.remove("locked"); document.body.classList.add("revealed"); dust.stop(); state = "gone";
-  }
+  let state = "idle", timers = [], W = 0, H = 0, cx = 0, cy = 0, d0 = 1, dMet = 1, HS = 120, BIG = 260, last = 0, bothT = 0;
   document.body.classList.add("locked");
 
   /* --- soft non-verbal glass chime, made in code (no music, no voice) --- */
@@ -812,55 +832,58 @@ const intro = (() => {
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
     o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .05);
   }
-  const meetSound = () => { tone(1318.5, 1.8, .03); tone(1975.5, 2.1, .018, "sine", .07); tone(2637, 1.4, .008, "sine", .12); };
-  const latchSound = () => { tone(180, .12, .045, "triangle"); tone(1046.5, 1.6, .022, "sine", .05); };
+  const fuseSound = () => { tone(1318.5, 2, .028); tone(1975.5, 2.3, .016, "sine", .08); tone(2637, 1.5, .007, "sine", .14); };
+  const latchSound = () => { tone(180, .12, .045, "triangle"); tone(1046.5, 1.6, .02, "sine", .05); };
   const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch(e){} };
+  const flash = () => { flashEl.classList.remove("on"); void flashEl.offsetWidth; flashEl.classList.add("on"); };
 
-  /* --- the two names: محمود on the right, فاطمة on the left --- */
-  const names = [$("nmA"), $("nmB")].map((el, i) => ({el, i, w: 0, h: 0, home: {x: 0, y: 0}, pos: {x: 0, y: 0}, tgt: {x: 0, y: 0}, pid: null, gx: 0, gy: 0, user: false}));
-  const [A, B] = names;
-  const hp = {x: 0, y: 0};                       // heart position
+  /* --- the two hearts: محمود on the right, فاطمة on the left --- */
+  const hearts = [$("huA"), $("huB")].map((el, i) => ({el, i, home: {x: 0, y: 0}, pos: {x: 0, y: 0}, tgt: {x: 0, y: 0}, pid: null, gx: 0, gy: 0, user: false, rot: 0}));
+  const [A, B] = hearts;
+  const hp = {x: 0, y: 0};
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
   function layout(first){
     W = root.clientWidth; H = root.clientHeight; cx = W / 2; cy = H * .5;
-    names.forEach(n => { n.w = n.el.offsetWidth; n.h = n.el.offsetHeight; });
-    const off = Math.min(W * .3, 170, W / 2 - Math.max(A.w, B.w) / 2 - 16);
-    const dy = Math.min(H * .15, 130);
+    HS = Math.round(clamp(Math.min(W * .36, H * .21), 104, 156));
+    BIG = Math.round(Math.min(W * .76, 310, H * .5 / .9));
+    hearts.forEach(h => { h.el.style.width = HS + "px"; h.el.style.height = HS * .9 + "px"; h.el.style.fontSize = (HS * .155).toFixed(1) + "px"; });
+    big.style.width = BIG + "px"; big.style.height = BIG * .9 + "px"; big.style.fontSize = (BIG * .105).toFixed(1) + "px";
+    const off = Math.min(W * .27, 200, W / 2 - HS / 2 - 14);
+    const dy = Math.min(H * .13, 120);
     A.home = {x: cx + off, y: cy - dy}; B.home = {x: cx - off, y: cy + dy};
-    dMet = (A.w + B.w) / 2 + 44;
+    dMet = HS * 1.02;
     d0 = Math.hypot(A.home.x - B.home.x, A.home.y - B.home.y);
-    names.forEach(n => {
-      if (first){ n.pos = {x: n.home.x + (n.i ? -46 : 46), y: n.home.y}; n.tgt = {...n.home}; }
-      else if (!n.user && state === "idle") n.tgt = {...n.home};
-      else { n.tgt.x = clamp(n.tgt.x, n.w / 2 + 6, W - n.w / 2 - 6); n.tgt.y = clamp(n.tgt.y, n.h / 2 + 6, H - n.h / 2 - 6); }
+    hearts.forEach(h => {
+      if (first){ h.pos = {x: h.home.x + (h.i ? -40 : 40), y: h.home.y}; h.tgt = {...h.home}; }
+      else if (!h.user && state === "idle") h.tgt = {...h.home};
+      else { h.tgt.x = clamp(h.tgt.x, HS / 2 + 6, W - HS / 2 - 6); h.tgt.y = clamp(h.tgt.y, HS * .45 + 6, H - HS * .45 - 6); }
     });
     if (first){ hp.x = cx; hp.y = cy; }
   }
 
-  /* --- drag with Pointer Events (finger or mouse) --- */
-  names.forEach(n => {
-    n.el.addEventListener("pointerdown", e => {
+  /* --- drag each heart with Pointer Events (finger or mouse) --- */
+  hearts.forEach(h => {
+    h.el.addEventListener("pointerdown", e => {
       if (state !== "idle") return;
       e.preventDefault(); e.stopPropagation(); audio();
-      n.pid = e.pointerId; n.gx = e.clientX - n.pos.x; n.gy = e.clientY - n.pos.y;
-      try { n.el.setPointerCapture(e.pointerId); } catch(_){}
-      n.el.classList.add("grab"); root.classList.add("touched");
-      if (A.pid != null && B.pid != null){           // both names pressed together: they find each other
+      h.pid = e.pointerId; h.gx = e.clientX - h.pos.x; h.gy = e.clientY - h.pos.y;
+      try { h.el.setPointerCapture(e.pointerId); } catch(_){}
+      h.el.classList.add("grab"); root.classList.add("touched");
+      if (A.pid != null && B.pid != null){                 // both hearts held together: they find each other
         clearTimeout(bothT); bothT = setTimeout(() => { if (A.pid != null && B.pid != null) autoJoin(); }, 260);
       }
     });
-    n.el.addEventListener("pointermove", e => {
-      if (n.pid !== e.pointerId || state !== "idle") return;
-      n.user = true;
-      n.tgt.x = clamp(e.clientX - n.gx, n.w / 2 + 6, W - n.w / 2 - 6);
-      n.tgt.y = clamp(e.clientY - n.gy, n.h / 2 + 6, H - n.h / 2 - 6);
+    h.el.addEventListener("pointermove", e => {
+      if (h.pid !== e.pointerId || state !== "idle") return;
+      h.user = true;
+      h.tgt.x = clamp(e.clientX - h.gx, HS / 2 + 6, W - HS / 2 - 6);
+      h.tgt.y = clamp(e.clientY - h.gy, HS * .45 + 6, H - HS * .45 - 6);
     });
-    const up = e => { if (n.pid !== e.pointerId) return; n.pid = null; n.el.classList.remove("grab"); clearTimeout(bothT); };
-    n.el.addEventListener("pointerup", up); n.el.addEventListener("pointercancel", up); n.el.addEventListener("lostpointercapture", up);
-    n.el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); audio(); autoJoin(); } });
+    const up = e => { if (h.pid !== e.pointerId) return; h.pid = null; h.el.classList.remove("grab"); clearTimeout(bothT); };
+    h.el.addEventListener("pointerup", up); h.el.addEventListener("pointercancel", up); h.el.addEventListener("lostpointercapture", up);
+    h.el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); audio(); autoJoin(); } });
   });
-  heart.addEventListener("click", () => { audio(); autoJoin(); });
   $("mAssist").addEventListener("click", () => { audio(); autoJoin(); });
   root.addEventListener("pointerdown", e => { if (state === "reveal" && !e.target.closest(".skip")) leave(); });
   $("skipIntro").addEventListener("click", () => { audio(); startMusic(); leave(true); });
@@ -868,81 +891,114 @@ const intro = (() => {
   function autoJoin(){
     if (state !== "idle") return;
     state = "auto"; root.classList.add("touched");
-    names.forEach(n => { n.pid = null; n.el.classList.remove("grab"); });
+    hearts.forEach(h => { h.pid = null; h.el.classList.remove("grab"); });
   }
 
-  /* --- the living loop: smoothing, magnetic pull, heart grows with nearness --- */
+  /* --- the living loop: smoothing, floating, magnetic pull, light grows with nearness --- */
   function loop(now){
-    if (state === "gone") return;
+    if (state === "gone" || state === "leaving") return;
     const t = now / 1000, dt = last ? Math.min(.05, t - last) : .016; last = t;
-    let dx = B.pos.x - A.pos.x, dy = B.pos.y - A.pos.y, d = Math.hypot(dx, dy) || .01;
-    const ux = dx / d, uy = dy / d;
-    const magR = dMet + Math.min(110, Math.max(50, (d0 - dMet) * .5));
-    let mag = 0;
-    if (state === "auto"){
-      const k = 1 - Math.exp(-dt * 2.4);
-      A.tgt.x += (cx + dMet * .42 - A.tgt.x) * k; A.tgt.y += (cy - A.tgt.y) * k;
-      B.tgt.x += (cx - dMet * .42 - B.tgt.x) * k; B.tgt.y += (cy - B.tgt.y) * k;
-    } else if (state === "idle" && (A.user || B.user) && d < magR){
-      mag = Math.pow(1 - (d - dMet) / (magR - dMet), 2);       // 0 at the edge of the field, 1 at the meeting point
-      const pull = 120 * mag * dt;
-      if (A.pid == null){ A.tgt.x += ux * pull; A.tgt.y += uy * pull; }
-      if (B.pid == null){ B.tgt.x -= ux * pull; B.tgt.y -= uy * pull; }
+    if (state === "idle" || state === "auto" || state === "pause"){
+      let dx = B.pos.x - A.pos.x, dy = B.pos.y - A.pos.y, d = Math.hypot(dx, dy) || .01;
+      const ux = dx / d, uy = dy / d, magR = dMet + Math.min(120, Math.max(50, (d0 - dMet) * .55));
+      let mag = 0;
+      if (state === "auto"){
+        const k = 1 - Math.exp(-dt * 2.4);
+        A.tgt.x += (cx + dMet * .45 - A.tgt.x) * k; A.tgt.y += (cy - A.tgt.y) * k;
+        B.tgt.x += (cx - dMet * .45 - B.tgt.x) * k; B.tgt.y += (cy - B.tgt.y) * k;
+      } else if (state === "idle" && (A.user || B.user) && d < magR){
+        mag = Math.pow(1 - (d - dMet) / (magR - dMet), 2);   // magnetic field: stronger the closer they are
+        const pull = 130 * mag * dt;
+        if (A.pid == null){ A.tgt.x += ux * pull; A.tgt.y += uy * pull; }
+        if (B.pid == null){ B.tgt.x -= ux * pull; B.tgt.y -= uy * pull; }
+      }
+      if (state !== "pause") hearts.forEach(h => {
+        const s = 1 - Math.exp(-dt * (h.pid != null ? 22 : 7));
+        h.pos.x += (h.tgt.x - h.pos.x) * s; h.pos.y += (h.tgt.y - h.pos.y) * s;
+      });
+      dx = B.pos.x - A.pos.x; dy = B.pos.y - A.pos.y; d = Math.hypot(dx, dy) || .01;
+      const p = clamp((d0 - d) / (d0 - dMet), 0, 1);
+      const lean = state === "idle" ? mag * 12 : 0;
+      hearts.forEach(h => {
+        const sgn = h.i ? -1 : 1, still = h.pid != null || state === "pause" || reduce;
+        const bob = still ? 0 : Math.sin(t * 1.1 + h.i * 2.4) * 5, sway = still ? 0 : Math.sin(t * .8 + h.i * 1.7) * 3;
+        const x = h.pos.x + sgn * (dx / d) * lean, y = h.pos.y + sgn * (dy / d) * lean + bob;
+        const tilt = sway + (h.i ? 1 : -1) * p * 10;          // each heart leans toward the other as they near
+        const sc = (h.pid != null ? 1.05 : 1) + p * .06;
+        h.el.style.transform = `translate3d(${(x - HS / 2).toFixed(1)}px,${(y - HS * .45).toFixed(1)}px,0) rotate(${tilt.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+        h.el.style.setProperty("--gl", (8 + p * 22).toFixed(0) + "px"); h.el.style.setProperty("--ga", (.3 + p * .6).toFixed(2));
+        h.vis = {x, y, r: tilt, s: sc};
+      });
+      hp.x = (A.pos.x + B.pos.x) / 2; hp.y = (A.pos.y + B.pos.y) / 2;
+      halo.style.opacity = (p * .95).toFixed(2);
+      halo.style.transform = `translate3d(${hp.x.toFixed(1)}px,${hp.y.toFixed(1)}px,0) scale(${(.5 + p * 1.2).toFixed(2)})`;
+      if (!reduce && state !== "pause" && p > .1 && Math.random() < p * 1.2){       // small gold motes drift between the hearts
+        const h = Math.random() < .5 ? A : B;
+        dust.stream(h.pos.x + (Math.random() - .5) * HS * .5, h.pos.y + (Math.random() - .5) * HS * .4, hp.x + (Math.random() - .5) * 20, hp.y + (Math.random() - .5) * 20);
+      }
+      if ((state === "idle" || state === "auto") && d < dMet + 6) touch();
     }
-    names.forEach(n => {
-      const s = 1 - Math.exp(-dt * (n.pid != null ? 22 : 7));
-      n.pos.x += (n.tgt.x - n.pos.x) * s; n.pos.y += (n.tgt.y - n.pos.y) * s;
-    });
-    dx = B.pos.x - A.pos.x; dy = B.pos.y - A.pos.y; d = Math.hypot(dx, dy) || .01;
-    const p = clamp((d0 - d) / (d0 - dMet), 0, 1);
-
-    const lean = state === "idle" ? mag * 10 : 0;                // the names lean toward each other inside the field
-    names.forEach(n => {
-      const sgn = n.i ? -1 : 1, bob = (state === "idle" && n.pid == null && !reduce) ? Math.sin(t * 1.3 + n.i * 2) * 3 : 0;
-      const x = n.pos.x + sgn * (dx / d) * lean, y = n.pos.y + sgn * (dy / d) * lean + bob;
-      n.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) translate(-50%,-50%) scale(${n.pid != null ? 1.06 : 1})`;
-    });
-    const mx = state === "met" || state === "door" ? cx : (A.pos.x + B.pos.x) / 2, my = state === "met" || state === "door" ? cy : (A.pos.y + B.pos.y) / 2;
-    const hs = 1 - Math.exp(-dt * 8); hp.x += (mx - hp.x) * hs; hp.y += (my - hp.y) * hs;
-    const pulse = reduce ? 0 : Math.sin(t * (2.2 + p * 3)) * (.03 + p * .05);
-    const sc = state === "met" ? 1.15 : .5 + p * .62 + pulse;
-    heart.style.transform = `translate3d(${(hp.x - 26).toFixed(1)}px,${(hp.y - 23.5).toFixed(1)}px,0) scale(${sc.toFixed(3)})`;
-    if (state === "idle" || state === "auto") heart.style.filter = `brightness(${(.55 + p * .55).toFixed(2)}) drop-shadow(0 0 ${(4 + p * 18).toFixed(0)}px rgba(255,214,140,${(.25 + p * .6).toFixed(2)}))`;
-    const ho = state === "met" ? 1 : p * .95;
-    halo.style.opacity = ho.toFixed(2);
-    halo.style.transform = `translate3d(${hp.x.toFixed(1)}px,${hp.y.toFixed(1)}px,0) scale(${(.45 + p * 1.1 + (state === "met" ? .6 : 0)).toFixed(2)})`;
-
-    if (!reduce && (state === "idle" || state === "auto") && p > .12 && Math.random() < p * 1.1){   // gold motes flow from the names into the heart
-      const n = Math.random() < .5 ? A : B;
-      dust.stream(n.pos.x + (Math.random() - .5) * n.w * .6, n.pos.y + (Math.random() - .5) * n.h * .5, hp.x, hp.y);
-    }
-    if ((state === "idle" || state === "auto") && Math.abs(dx) < dMet + 12 && Math.abs(dy) < Math.max(A.h, B.h) * .9) met();
     requestAnimationFrame(loop);
   }
 
-  /* --- the meeting --- */
+  /* --- the fusion: a short stillness, a soft flash, they turn toward each other and melt into one heart --- */
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
-  function met(){
-    state = "met"; names.forEach(n => { n.pid = null; n.el.classList.remove("grab"); });
-    heart.style.filter = "";
-    A.tgt = {x: cx + A.w / 2 + 34, y: cy}; B.tgt = {x: cx - B.w / 2 - 34, y: cy};
-    meetSound(); buzz([16, 40, 26]);
-    root.classList.add("met");
-    dust.burst(cx, cy, 50, 16);
-    later(() => { root.classList.add("spin"); dust.ring(cx, cy); A.tgt.x = Math.min(cx + A.w / 2 + 84, W - A.w / 2 - 8); B.tgt.x = Math.max(cx - B.w / 2 - 84, B.w / 2 + 8); }, reduce ? 100 : 700);
-    later(() => {                                                  // the names melt into the heart, a flash, and the seal appears
-      A.tgt = {x: cx + 10, y: cy}; B.tgt = {x: cx - 10, y: cy};
-      root.classList.add("sealed"); dust.burst(cx, cy, 120, 24); buzz(20);
-    }, reduce ? 500 : 2050);
-    later(() => root.classList.add("ayah-in"), reduce ? 900 : 2800);
-    later(toDoor, reduce ? 2600 : 5200);
+  const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  const easeOut = k => 1 - Math.pow(1 - k, 3);
+  function touch(){
+    state = "pause"; hearts.forEach(h => { h.pid = null; h.el.classList.remove("grab"); });
+    root.classList.add("met"); buzz(12);
+    later(() => { flash(); fuseSound(); buzz([16, 40, 26]); fuse(); }, reduce ? 50 : 420);
+  }
+  function placeHeart(node, x, y, r, s){
+    node.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${r.toFixed(2)}) scale(${(s * HS / 100).toFixed(4)}) translate(-50 -45)`);
+  }
+  function fuse(){
+    state = "fusing";
+    const a0 = A.vis, b0 = B.vis, S = BIG / HS;
+    $("fuse").setAttribute("viewBox", `0 0 ${W} ${H}`);
+    [$("fuseTA"), $("fuseTB")].forEach(el => el.setAttribute("font-size", (HS * .155).toFixed(1)));
+    root.classList.add("fusing");
+    const T = reduce ? 450 : 1900, t0 = performance.now();
+    (function step(now){
+      const k = Math.min(1, (now - t0) / T);
+      // phase one (0 to .45): glide in and turn toward each other; phase two: swell into a single heart at the centre
+      const k1 = easeOut(Math.min(1, k / .45)), k2 = ease(clamp((k - .3) / .7, 0, 1));
+      const gap = HS * .34 * (1 - k2);
+      const turn = Math.sin(Math.min(1, k / .6) * Math.PI) * 16 * (1 - k2) + 10 * (1 - k1) * (1 - k2);
+      const sc = (1 + .12 * k1) * (1 - k2) + S * k2 + Math.sin(k2 * Math.PI) * .12 * S;
+      const ax = a0.x + (cx + gap - a0.x) * k1, ay = a0.y + (cy - a0.y) * k1;
+      const bx = b0.x + (cx - gap - b0.x) * k1, by = b0.y + (cy - b0.y) * k1;
+      placeHeart(fuseA, ax, ay, -turn, sc); placeHeart(fuseB, bx, by, turn, sc);
+      const fo = Math.max(0, 1 - k2 * 1.8).toFixed(2);              // the names drift together with their hearts, then dissolve into the one heart
+      [[fuseTA, ax, ay, -turn], [fuseTB, bx, by, turn]].forEach(([el, x, y, r]) => {
+        el.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(2)}) translate(0 ${(-HS * .02).toFixed(1)})`);
+        el.setAttribute("opacity", fo);
+      });
+      const blur = reduce ? 0 : Math.sin(Math.min(1, k / .92) * Math.PI) * HS * .05;    // the liquid bridge between them, gone at the end
+      gooBlur.setAttribute("stdDeviation", blur.toFixed(2));
+      const hw = HS * sc * .55, hh = HS * sc * .5;
+      const x1 = Math.min(ax, bx) - hw, x2 = Math.max(ax, bx) + hw, y1 = Math.min(ay, by) - hh, y2 = Math.max(ay, by) + hh;
+      fuseBody.setAttribute("x", x1.toFixed(1)); fuseBody.setAttribute("y", y1.toFixed(1));
+      fuseBody.setAttribute("width", (x2 - x1).toFixed(1)); fuseBody.setAttribute("height", (y2 - y1).toFixed(1));
+      halo.style.transform = `translate3d(${cx}px,${cy}px,0) scale(${(1.7 + k2 * .9).toFixed(2)})`; halo.style.opacity = "1";
+      if (k < 1) requestAnimationFrame(step); else fused();
+    })(t0);
+  }
+  function fused(){
+    state = "fused";
+    root.classList.add("fused");
+    dust.ring(cx, cy); dust.burst(cx, cy, 80, 20); buzz(18);
+    later(() => root.classList.add("whisper"), reduce ? 300 : 1500);
+    later(() => { root.classList.add("sealed"); flash(); dust.burst(cx, cy, 90, 24); }, reduce ? 1400 : 3700);
+    later(toDoor, reduce ? 2600 : 5600);
   }
 
   /* --- the seal travels to the heart of the door, then the door opens --- */
   function toDoor(){
-    if (state !== "met") return; state = "door";
+    if (state !== "fused") return; state = "door";
     const r = portal.getBoundingClientRect(), ir = root.getBoundingClientRect();
-    const pw = r.width / .96, ph = r.height / .96;                 // the portal is still in its entry pose (translateY 22px, scale .96)
+    const pw = r.width / .96, ph = r.height / .96;                  // the portal is still in its entry pose (translateY 22px, scale .96)
     const pcx = r.left - ir.left + r.width / 2, pcy = r.top - ir.top + r.height / 2 - 22 + (.58 - .5) * ph;
     const s = (pw * .46) / seal.offsetWidth;
     root.classList.add("door");
@@ -971,7 +1027,7 @@ const intro = (() => {
   layout(true);
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("ready")));
   requestAnimationFrame(loop);
-  return {finishNow};
+  return {};
 })();
 
 /* countdown */
