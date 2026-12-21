@@ -275,33 +275,42 @@ body:not(.revealed) .hero .txt,body:not(.revealed) .hero .hq{animation-play-stat
   opacity:0;transform:translateY(8px);filter:blur(5px)}
 #intro .hu{position:absolute;left:0;top:0;z-index:3;touch-action:none;cursor:grab;will-change:transform;-webkit-tap-highlight-color:transparent;
   opacity:0;transition:opacity 1.3s ease .5s}
-#intro .hu svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;
-  filter:drop-shadow(0 10px 18px rgba(0,0,0,.45)) drop-shadow(0 0 var(--gl,8px) rgba(255,214,140,var(--ga,.35)))}
-#intro .hu .body{fill:url(#heartG)}
-#intro .hu .inner,#intro .big .inner{fill:none;stroke:#fff3d0;stroke-width:.9;opacity:.75}
-#intro .hu .inner2,#intro .big .inner2{fill:none;stroke:#7a5626;stroke-width:.6;opacity:.55}
-#intro .hu .shine,#intro .big .shine{fill:#fff;opacity:.28}
-#intro .hu .nmt{position:absolute;left:0;right:0;top:27%;text-align:center;font-family:"Amiri",serif;font-weight:700;line-height:1.2;
-  color:#4a3212;text-shadow:0 1px 0 rgba(255,240,200,.55);pointer-events:none;white-space:nowrap}
-#intro .hu::after{content:"";position:absolute;left:50%;top:48%;width:150%;height:150%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:-1;
-  background:radial-gradient(circle,rgba(255,220,150,.22) 0%,rgba(255,200,120,0) 62%);animation:huglow 3.2s ease-in-out infinite}
+#intro .hu svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform-origin:50% 50%;
+  filter:drop-shadow(0 12px 18px rgba(0,0,0,.5)) drop-shadow(0 0 var(--gl,8px) rgba(255,214,140,var(--ga,.35)))}
+#intro .hu.beat svg{animation:beat .75s ease-in-out}
+@keyframes beat{0%{transform:scale(1)}14%{transform:scale(1.09)}28%{transform:scale(1)}44%{transform:scale(1.05)}100%{transform:scale(1)}}
+#intro .rim{fill:url(#rimG)}
+#intro .rimEdge{fill:none;stroke:#fff4cf;stroke-width:.6;opacity:.6}
+#intro .core{fill:url(#coreG)}
+#intro .coreEdge{fill:none;stroke:url(#rimG2);stroke-width:1.5}
+#intro .lace{fill:url(#girihP);opacity:.55}
+#intro .dots{fill:none;stroke:#e8cd8d;stroke-width:.95;stroke-dasharray:0 2.7;stroke-linecap:round;opacity:.9}
+#intro .gloss{fill:none;stroke:#fffbe9;stroke-width:1.5;stroke-linecap:round;opacity:.7}
+#intro .gem{fill:url(#rimG)}
+#intro .hu .nmt,#intro .big .bt{position:absolute;left:0;right:0;margin:0;text-align:center;font-family:"Aref Ruqaa","Amiri",serif;font-weight:700;line-height:1.3;white-space:nowrap;pointer-events:none;
+  background:linear-gradient(180deg,#fff3cc 0%,#f0d28c 40%,#c99a4a 75%,#f3dca0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.55))}
+#intro .hu .nmt{top:24%}
+#intro .hu::after{content:"";position:absolute;left:50%;top:48%;width:155%;height:155%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:-1;
+  background:radial-gradient(circle,rgba(255,220,150,.24) 0%,rgba(255,200,120,0) 62%);animation:huglow 3.2s ease-in-out infinite}
 #intro .hu.b::after{animation-delay:-1.6s}
-@keyframes huglow{0%,100%{opacity:.6}50%{opacity:1}}
+@keyframes huglow{0%,100%{opacity:.55}50%{opacity:1}}
 #intro .hu.grab{cursor:grabbing}
 #intro .hu:focus-visible{outline:2px solid #f3dc9c;outline-offset:8px;border-radius:30%}
 #intro .mhalo{position:absolute;left:0;top:0;z-index:2;width:320px;height:320px;margin:-160px 0 0 -160px;pointer-events:none;border-radius:50%;opacity:0;will-change:transform,opacity;
   background:radial-gradient(circle,rgba(255,236,190,.5) 0%,rgba(255,210,130,.2) 32%,rgba(255,200,120,0) 66%)}
-#intro .fuse{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible;display:none;
-  filter:drop-shadow(0 0 18px rgba(255,214,140,.55))}
+#intro .thread{position:absolute;left:0;top:0;z-index:2;height:2px;margin-top:-1px;transform-origin:0 50%;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,rgba(255,236,190,0),#fff3cf 18%,#fffdf4 50%,#fff3cf 82%,rgba(255,236,190,0));
+  box-shadow:0 0 10px 2px rgba(255,220,150,.6),0 0 24px 6px rgba(255,200,120,.25);transition:opacity .45s ease,clip-path .55s cubic-bezier(.3,.7,.2,1);clip-path:inset(0 50% 0 50%)}
+#intro .thread.on{opacity:1;clip-path:inset(0 0 0 0)}
+#intro.fusing .thread{opacity:0;transition:opacity .5s ease .25s}
+#intro .fuse{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible;display:none}
 #intro .big{position:absolute;left:50%;top:50%;z-index:5;pointer-events:none;opacity:0;transform:translate(-50%,-50%)}
 #intro .big svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;
-  filter:drop-shadow(0 16px 30px rgba(0,0,0,.45)) drop-shadow(0 0 26px rgba(255,214,140,.55))}
-#intro .big .body{fill:url(#heartG)}
-#intro .big .inner{stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset 1.6s ease .1s}
-#intro .big .bt{position:absolute;left:0;right:0;top:30%;margin:0;text-align:center;font-family:"Amiri",serif;font-weight:700;line-height:1.25;white-space:nowrap;
-  color:#45300f;text-shadow:0 1px 0 rgba(255,240,200,.6);opacity:0;filter:blur(6px);transform:scale(.92);transition:opacity 1.1s ease .25s,filter 1.1s ease .25s,transform 1.4s cubic-bezier(.2,.8,.2,1) .25s}
-#intro .big .bt i{font-style:normal;font-weight:400;font-size:.7em;color:#6e4e1f;margin:0 .15em}
-#intro .big .bt small{display:block;margin-top:.15em;font-size:.55em;color:#8a2f2a}
+  filter:drop-shadow(0 16px 30px rgba(0,0,0,.5)) drop-shadow(0 0 28px rgba(255,214,140,.55))}
+#intro .big .bt{top:27%;clip-path:inset(0 0 0 100%);transition:clip-path 1.5s cubic-bezier(.45,.05,.25,1) .35s}
+#intro .big .bt i{font-family:"Amiri",serif;font-style:normal;font-weight:400;font-size:.62em;margin:0 .22em;vertical-align:.12em}
+#intro .big .orn2{position:absolute;left:28%;right:28%;top:52%;height:10px;opacity:0;transform:scaleX(.2);transition:opacity 1s ease 1.4s,transform 1.2s ease 1.4s}
 #intro .wave{position:absolute;left:50%;top:50%;z-index:3;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;pointer-events:none;opacity:0;
   border:1.5px solid rgba(255,230,170,.8);box-shadow:0 0 30px rgba(255,214,140,.5),inset 0 0 30px rgba(255,214,140,.35)}
 #intro.fused .wave{animation:wave 1.8s cubic-bezier(.1,.6,.3,1) forwards}
@@ -338,8 +347,8 @@ body:not(.revealed) .hero .txt,body:not(.revealed) .hero .hq{animation-play-stat
 #intro.fusing .fuse{display:block}
 #intro.fused .fuse{display:none}
 #intro.fused .big{opacity:1}
-#intro.fused .big .inner{stroke-dashoffset:0}
-#intro.fused .big .bt{opacity:1;filter:none;transform:none}
+#intro.fused .big .bt{clip-path:inset(0 0 0 0)}
+#intro.fused .big .orn2{opacity:1;transform:none}
 #intro.fused .rays{opacity:.8}
 #intro.whisper .mtitle{opacity:0;transform:translateY(-6px)}
 #intro.whisper .mwhisper{opacity:1;transform:none;filter:none}
@@ -510,34 +519,43 @@ body:not(.revealed) .hero .txt,body:not(.revealed) .hero .hq{animation-play-stat
     <div class="mhalo" id="mHalo" aria-hidden="true"></div>
     <i class="wave" aria-hidden="true"></i><i class="wave w2" aria-hidden="true"></i><i class="wave w3" aria-hidden="true"></i>
     <div class="hu a" id="huA" role="button" tabindex="0" aria-label="قلب محمود، اسحبه نحو قلب فاطمة أو اضغط Enter ليندمجا">
-      <svg viewBox="0 0 100 90" aria-hidden="true"><use class="body" href="#heartP"/><use class="inner" href="#heartP" transform="translate(50 45) scale(.88) translate(-50 -45)"/><use class="inner2" href="#heartP" transform="translate(50 45) scale(.83) translate(-50 -45)"/><ellipse class="shine" cx="29" cy="21" rx="14" ry="6.5" transform="rotate(-30 29 21)"/></svg>
+      <svg viewBox="0 0 100 90" aria-hidden="true"><use href="#heartArt"/></svg>
       <span class="nmt">محمود</span>
     </div>
     <div class="hu b" id="huB" role="button" tabindex="0" aria-label="قلب فاطمة، اسحبه نحو قلب محمود أو اضغط Enter ليندمجا">
-      <svg viewBox="0 0 100 90" aria-hidden="true"><use class="body" href="#heartP"/><use class="inner" href="#heartP" transform="translate(50 45) scale(.88) translate(-50 -45)"/><use class="inner2" href="#heartP" transform="translate(50 45) scale(.83) translate(-50 -45)"/><ellipse class="shine" cx="29" cy="21" rx="14" ry="6.5" transform="rotate(-30 29 21)"/></svg>
+      <svg viewBox="0 0 100 90" aria-hidden="true"><use href="#heartArt"/></svg>
       <span class="nmt">فاطمة</span>
     </div>
+    <i class="thread" id="mThread" aria-hidden="true"></i>
     <svg class="fuse" id="fuse" aria-hidden="true">
       <defs>
         <filter id="goo" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
           <feGaussianBlur id="gooBlur" in="SourceGraphic" stdDeviation="0"/>
           <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -11"/>
         </filter>
-        <mask id="fuseMask" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000">
+        <mask id="rimMask" class="fzm" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="900">
           <g filter="url(#goo)" fill="#fff"><use id="fuseA" href="#heartP"/><use id="fuseB" href="#heartP"/></g>
         </mask>
-        <linearGradient id="fuseG" x1="0" y1="0" x2=".8" y2="1">
-          <stop offset="0" stop-color="#fbeac0"/><stop offset=".35" stop-color="#e2bf74"/><stop offset=".7" stop-color="#b48434"/><stop offset="1" stop-color="#8a6326"/>
+        <mask id="coreMask" class="fzm" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="900">
+          <g filter="url(#goo)" fill="#fff"><use id="fuseCA" href="#heartP"/><use id="fuseCB" href="#heartP"/></g>
+        </mask>
+        <pattern id="girihF" width="9" height="9" patternUnits="userSpaceOnUse">
+          <g fill="none" stroke="#d4b26b" stroke-width=".3"><rect x="2" y="2" width="5" height="5"/><rect x="2" y="2" width="5" height="5" transform="rotate(45 4.5 4.5)"/></g>
+        </pattern>
+        <linearGradient id="sheenG" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#fffbe9" stop-opacity="0"/><stop offset=".5" stop-color="#fffbe9" stop-opacity=".75"/><stop offset="1" stop-color="#fffbe9" stop-opacity="0"/>
         </linearGradient>
       </defs>
-      <rect id="fuseBody" fill="url(#fuseG)" mask="url(#fuseMask)"/>
-      <g font-family="Amiri, serif" font-weight="700" fill="#4a3212" text-anchor="middle">
+      <g mask="url(#rimMask)"><rect class="fz" id="fuseRim" fill="url(#rimG)"/><rect class="fz" id="fuseSheen" fill="url(#sheenG)"/></g>
+      <g mask="url(#coreMask)"><rect class="fz" id="fuseCore" fill="url(#coreG)"/><rect class="fz" id="fuseLace" fill="url(#girihF)" opacity=".28"/></g>
+      <g font-family="Aref Ruqaa, Amiri, serif" font-weight="700" fill="url(#nameG)" text-anchor="middle">
         <text id="fuseTA">محمود</text><text id="fuseTB">فاطمة</text>
       </g>
     </svg>
     <div class="big" id="bigHeart" aria-hidden="true">
-      <svg viewBox="0 0 100 90"><use class="body" href="#heartP"/><use class="inner" href="#heartP" transform="translate(50 45) scale(.9) translate(-50 -45)"/><use class="inner2" href="#heartP" transform="translate(50 45) scale(.86) translate(-50 -45)"/><ellipse class="shine" cx="29" cy="21" rx="14" ry="6.5" transform="rotate(-30 29 21)"/></svg>
+      <svg viewBox="0 0 100 90"><use href="#heartArt"/></svg>
       <p class="bt">محمود<i>&amp;</i>فاطمة</p>
+      <svg class="orn2" viewBox="0 0 120 10" preserveAspectRatio="none"><path d="M0 5H50M70 5H120" stroke="#d9b878" stroke-width=".8"/><path d="M60 0l5 5-5 5-5-5z" fill="#e8cd8d"/></svg>
     </div>
     <div class="mhint" id="mHint">
       <b><i>←</i>قرّب القلبين من بعض<i class="l">→</i></b>
@@ -575,10 +593,35 @@ body:not(.revealed) .hero .txt,body:not(.revealed) .hero .hq{animation-play-stat
   <button class="skip" id="skipIntro" type="button">تخطي المقدمة</button>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      <path id="heartP" d="M50 88C18 64 2 44 2 26 2 12 13 2 27 2c10 0 18 6 23 14 5-8 13-14 23-14 14 0 25 10 25 24 0 18-16 38-48 62z"/>
-      <linearGradient id="heartG" x1="0" y1="0" x2=".8" y2="1">
-        <stop offset="0" stop-color="#fbeac0"/><stop offset=".35" stop-color="#e2bf74"/><stop offset=".7" stop-color="#b48434"/><stop offset="1" stop-color="#8a6326"/>
+      <path id="heartP" d="M50 86C44 80 6 57 4 30 3 14 14 4 28 4c10 0 18 6 22 14 4-8 12-14 22-14 14 0 25 10 24 26-2 27-40 50-46 56z"/>
+      <linearGradient id="rimG" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#7a5420"/><stop offset=".16" stop-color="#c9973f"/><stop offset=".32" stop-color="#f7e3a3"/><stop offset=".42" stop-color="#fff7dc"/>
+        <stop offset=".54" stop-color="#d6aa58"/><stop offset=".7" stop-color="#9a6c28"/><stop offset=".86" stop-color="#dcb76c"/><stop offset="1" stop-color="#6e4b1b"/>
       </linearGradient>
+      <linearGradient id="rimG2" x1="1" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#fff3cf"/><stop offset=".45" stop-color="#d6aa58"/><stop offset="1" stop-color="#5e3f14"/>
+      </linearGradient>
+      <radialGradient id="coreG" cx=".5" cy=".36" r=".78">
+        <stop offset="0" stop-color="#5e432a"/><stop offset=".55" stop-color="#3a2716"/><stop offset="1" stop-color="#1e140a"/>
+      </radialGradient>
+      <linearGradient id="nameG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff3cc"/><stop offset=".45" stop-color="#f0d28c"/><stop offset=".8" stop-color="#c99a4a"/><stop offset="1" stop-color="#f3dca0"/>
+      </linearGradient>
+      <pattern id="girihP" width="7" height="7" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="#d4b26b" stroke-width=".22"><rect x="1.5" y="1.5" width="4" height="4"/><rect x="1.5" y="1.5" width="4" height="4" transform="rotate(45 3.5 3.5)"/></g>
+      </pattern>
+      <clipPath id="coreClip"><use href="#heartP" transform="translate(50 45) scale(.82) translate(-50 -45)"/></clipPath>
+      <g id="heartArt">
+        <use href="#heartP" fill="url(#rimG)"/>
+        <use href="#heartP" fill="none" stroke="#fff4cf" stroke-width=".6" opacity=".6"/>
+        <use href="#heartP" fill="url(#coreG)" transform="translate(50 45) scale(.82) translate(-50 -45)"/>
+        <rect x="0" y="0" width="100" height="90" fill="url(#girihP)" opacity=".28" clip-path="url(#coreClip)"/>
+        <use href="#heartP" fill="none" stroke="#e8cd8d" stroke-width=".95" stroke-dasharray="0 2.7" stroke-linecap="round" opacity=".9" transform="translate(50 45) scale(.74) translate(-50 -45)"/>
+        <use href="#heartP" fill="none" stroke="url(#rimG2)" stroke-width="1.5" transform="translate(50 45) scale(.82) translate(-50 -45)"/>
+        <path d="M12 26C13 16 20 10 28 10" fill="none" stroke="#fffbe9" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+        <path d="M60 13C63 10 67 9 70 9" fill="none" stroke="#fffbe9" stroke-width="1.5" stroke-linecap="round" opacity=".35"/>
+        <path d="M50 66l3.2 3.2-3.2 3.2-3.2-3.2z" fill="url(#rimG)"/>
+      </g>
       <radialGradient id="sealG" cx=".38" cy=".3" r=".85">
         <stop offset="0" stop-color="#f6e2ae"/><stop offset=".5" stop-color="#cfa65e"/><stop offset="1" stop-color="#8a6534"/>
       </radialGradient>
@@ -829,7 +872,7 @@ const dust = (() => {
 const intro = (() => {
   const root = $("intro"), stage = root.querySelector(".stage"), portal = root.querySelector(".portal");
   const halo = $("mHalo"), seal = $("seal"), big = $("bigHeart"), flashEl = $("mFlash");
-  const fuseA = $("fuseA"), fuseB = $("fuseB"), fuseBody = $("fuseBody"), gooBlur = $("gooBlur");
+  const fuseA = $("fuseA"), fuseB = $("fuseB"), gooBlur = $("gooBlur");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let state = "idle", timers = [], W = 0, H = 0, cx = 0, cy = 0, d0 = 1, dMet = 1, HS = 120, BIG = 260, last = 0, bothT = 0;
   document.body.classList.add("locked");
@@ -859,8 +902,8 @@ const intro = (() => {
     W = root.clientWidth; H = root.clientHeight; cx = W / 2; cy = H * .5;
     HS = Math.round(clamp(Math.min(W * .36, H * .21), 104, 156));
     BIG = Math.round(Math.min(W * .76, 310, H * .5 / .9));
-    hearts.forEach(h => { h.el.style.width = HS + "px"; h.el.style.height = HS * .9 + "px"; h.el.style.fontSize = (HS * .155).toFixed(1) + "px"; });
-    big.style.width = BIG + "px"; big.style.height = BIG * .9 + "px"; big.style.fontSize = (BIG * .105).toFixed(1) + "px";
+    hearts.forEach(h => { h.el.style.width = HS + "px"; h.el.style.height = HS * .9 + "px"; h.el.style.fontSize = (HS * .17).toFixed(1) + "px"; });
+    big.style.width = BIG + "px"; big.style.height = BIG * .9 + "px"; big.style.fontSize = (BIG * .112).toFixed(1) + "px";
     const off = Math.min(W * .27, 200, W / 2 - HS / 2 - 14);
     const dy = Math.min(H * .13, 120);
     A.home = {x: cx + off, y: cy - dy}; B.home = {x: cx - off, y: cy + dy};
@@ -953,14 +996,21 @@ const intro = (() => {
     requestAnimationFrame(loop);
   }
 
-  /* --- the fusion: a short stillness, a soft flash, they turn toward each other and melt into one heart --- */
+  /* --- the fusion: a stillness and two heartbeats, a thread of light joins them, they turn toward each other and melt into one heart --- */
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
   const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-  const easeOut = k => 1 - Math.pow(1 - k, 3);
+  const easeInOut = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
   function touch(){
     state = "pause"; hearts.forEach(h => { h.pid = null; h.el.classList.remove("grab"); });
     root.classList.add("met"); buzz(12);
-    later(() => { flash(); fuseSound(); buzz([16, 40, 26]); fuse(); }, reduce ? 50 : 420);
+    const th = $("mThread"), a = A.vis, b = B.vis, len = Math.hypot(b.x - a.x, b.y - a.y);
+    th.style.width = len.toFixed(1) + "px";
+    th.style.transform = `translate(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px) rotate(${Math.atan2(b.y - a.y, b.x - a.x)}rad)`;
+    if (!reduce){
+      hearts.forEach(h => { h.el.classList.remove("beat"); void h.el.offsetWidth; h.el.classList.add("beat"); });
+      later(() => th.classList.add("on"), 120);
+    }
+    later(() => { flash(); fuseSound(); buzz([16, 40, 26]); fuse(); }, reduce ? 50 : 820);
   }
   function placeHeart(node, x, y, r, s){
     node.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${r.toFixed(2)}) scale(${(s * HS / 100).toFixed(4)}) translate(-50 -45)`);
@@ -968,32 +1018,41 @@ const intro = (() => {
   function fuse(){
     state = "fusing";
     const a0 = A.vis, b0 = B.vis, S = BIG / HS;
-    $("fuse").setAttribute("viewBox", `0 0 ${W} ${H}`);
-    [$("fuseTA"), $("fuseTB")].forEach(el => el.setAttribute("font-size", (HS * .155).toFixed(1)));
+    const fz = $("fuse"), rects = fz.querySelectorAll(".fz"), sheen = $("sheenG");
+    const cA = $("fuseCA"), cB = $("fuseCB"), tA = $("fuseTA"), tB = $("fuseTB");
+    fz.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    const masks = fz.querySelectorAll(".fzm");
+    $("girihF").setAttribute("patternTransform", `scale(${(HS / 100 * 7 / 9 * 1.0).toFixed(3)})`);
+    [tA, tB].forEach(el => el.setAttribute("font-size", (HS * .17).toFixed(1)));
     root.classList.add("fusing");
-    const T = reduce ? 450 : 1900, t0 = performance.now();
+    const T = reduce ? 450 : 2500, t0 = performance.now();
     (function step(now){
       const k = Math.min(1, (now - t0) / T);
-      // phase one (0 to .45): glide in and turn toward each other; phase two: swell into a single heart at the centre
-      const k1 = easeOut(Math.min(1, k / .45)), k2 = ease(clamp((k - .3) / .7, 0, 1));
-      const gap = HS * .34 * (1 - k2);
-      const turn = Math.sin(Math.min(1, k / .6) * Math.PI) * 16 * (1 - k2) + 10 * (1 - k1) * (1 - k2);
-      const sc = (1 + .12 * k1) * (1 - k2) + S * k2 + Math.sin(k2 * Math.PI) * .12 * S;
+      // phase one: they glide together and turn toward each other; phase two: they swell into a single heart at the centre
+      const k1 = easeInOut(Math.min(1, k / .5)), k2 = ease(clamp((k - .34) / .66, 0, 1));
+      const gap = HS * .36 * (1 - k2);
+      const turn = Math.sin(Math.min(1, k / .7) * Math.PI) * 18 * (1 - k2) + 8 * (1 - k1);
+      const beat = Math.sin(clamp((k - .86) / .14, 0, 1) * Math.PI) * .045 * S;          // one last heartbeat of the new heart
+      const sc = (1 + .06 * k1) * (1 - k2) + S * k2 + beat;
       const ax = a0.x + (cx + gap - a0.x) * k1, ay = a0.y + (cy - a0.y) * k1;
       const bx = b0.x + (cx - gap - b0.x) * k1, by = b0.y + (cy - b0.y) * k1;
       placeHeart(fuseA, ax, ay, -turn, sc); placeHeart(fuseB, bx, by, turn, sc);
-      const fo = Math.max(0, 1 - k2 * 1.8).toFixed(2);              // the names drift together with their hearts, then dissolve into the one heart
-      [[fuseTA, ax, ay, -turn], [fuseTB, bx, by, turn]].forEach(([el, x, y, r]) => {
-        el.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(2)}) translate(0 ${(-HS * .02).toFixed(1)})`);
+      placeHeart(cA, ax, ay, -turn, sc * .82); placeHeart(cB, bx, by, turn, sc * .82);
+      const fo = Math.max(0, 1 - k2 * 1.7).toFixed(2);              // the names travel with their hearts, then dissolve into the one heart
+      [[tA, ax, ay, -turn], [tB, bx, by, turn]].forEach(([el, x, y, r]) => {
+        el.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(2)}) translate(0 ${(-HS * .05).toFixed(1)})`);
         el.setAttribute("opacity", fo);
       });
-      const blur = reduce ? 0 : Math.sin(Math.min(1, k / .92) * Math.PI) * HS * .05;    // the liquid bridge between them, gone at the end
+      const blur = reduce ? 0 : Math.sin(Math.min(1, k / .9) * Math.PI) * HS * .045;     // the liquid bridge of gold between them
       gooBlur.setAttribute("stdDeviation", blur.toFixed(2));
-      const hw = HS * sc * .55, hh = HS * sc * .5;
+      const hw = HS * sc * .52, hh = HS * sc * .47;
       const x1 = Math.min(ax, bx) - hw, x2 = Math.max(ax, bx) + hw, y1 = Math.min(ay, by) - hh, y2 = Math.max(ay, by) + hh;
-      fuseBody.setAttribute("x", x1.toFixed(1)); fuseBody.setAttribute("y", y1.toFixed(1));
-      fuseBody.setAttribute("width", (x2 - x1).toFixed(1)); fuseBody.setAttribute("height", (y2 - y1).toFixed(1));
-      halo.style.transform = `translate3d(${cx}px,${cy}px,0) scale(${(1.7 + k2 * .9).toFixed(2)})`; halo.style.opacity = "1";
+      masks.forEach(m => { m.setAttribute("x", (x1 - 20).toFixed(0)); m.setAttribute("y", (y1 - 20).toFixed(0)); m.setAttribute("width", (x2 - x1 + 40).toFixed(0)); m.setAttribute("height", (y2 - y1 + 40).toFixed(0)); });
+      rects.forEach(r => { r.setAttribute("x", x1.toFixed(1)); r.setAttribute("y", y1.toFixed(1)); r.setAttribute("width", (x2 - x1).toFixed(1)); r.setAttribute("height", (y2 - y1).toFixed(1)); });
+      const sk = clamp((k - .45) / .5, 0, 1), sx = x1 - 80 + (x2 - x1 + 160) * sk;    // a band of light sweeps across the gold
+      sheen.setAttribute("x1", (sx - 60).toFixed(1)); sheen.setAttribute("y1", (y1).toFixed(1));
+      sheen.setAttribute("x2", (sx + 20).toFixed(1)); sheen.setAttribute("y2", (y2).toFixed(1));
+      halo.style.transform = `translate3d(${cx}px,${cy}px,0) scale(${(1.6 + k2 * 1).toFixed(2)})`; halo.style.opacity = "1";
       if (k < 1) requestAnimationFrame(step); else fused();
     })(t0);
   }
