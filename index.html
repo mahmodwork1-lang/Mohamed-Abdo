@@ -175,7 +175,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold-hi);border-color:var(--g
 #intro{position:fixed;inset:0;z-index:60;overflow:hidden;color:#f4e6c6;
   background:radial-gradient(120% 80% at 50% 56%,#5d4934 0%,#3c2e21 46%,#1f170f 100%);
   touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;cursor:default}
-#intro .girih{position:absolute;inset:0;width:100%;height:100%;opacity:.08;pointer-events:none}
+#intro .girih{position:absolute;inset:0;width:100%;height:100%;opacity:.11;pointer-events:none}
 #intro .vign{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 42%,rgba(10,6,2,.6) 100%)}
 #introDust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
 #intro .stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.2vh,20px);
@@ -202,21 +202,6 @@ input:focus,textarea:focus{outline:2px solid var(--gold-hi);border-color:var(--g
 #intro .leaf .glow{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease;mix-blend-mode:screen;pointer-events:none}
 #intro .leaf.l .glow{background:radial-gradient(90% 55% at 100% 52%,rgba(255,236,190,.75),rgba(255,214,140,.18) 55%,transparent 80%)}
 #intro .leaf.r .glow{background:radial-gradient(90% 55% at 0% 52%,rgba(255,236,190,.75),rgba(255,214,140,.18) 55%,transparent 80%)}
-#intro .medal{position:absolute;left:50%;top:58%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:5;
-  border:0;padding:0;margin:0;background:none;cursor:grab;touch-action:none;border-radius:50%;color:inherit}
-#intro .medal:active{cursor:grabbing}
-#intro .medal:focus-visible{outline:2px solid #f3dc9c;outline-offset:6px}
-#intro .medal svg{width:100%;height:100%;display:block;overflow:visible}
-#intro .medal .pulse{transform-origin:60px 60px;animation:pulse 2.6s ease-out infinite}
-@keyframes pulse{0%{transform:scale(.92);opacity:.7}100%{transform:scale(1.35);opacity:0}}
-#intro .whisper{font-family:"Amiri",serif;font-size:clamp(1.02rem,4.5vw,1.22rem);color:#ead7ae;margin:0;text-align:center;
-  opacity:0;transform:translateY(8px);transition:opacity 1.6s ease 2s,transform 1.6s ease 2s}
-#intro .hint{font-family:var(--f-ui);font-size:.98rem;color:#f6e3b4;margin:-4px 0 0;display:flex;align-items:center;gap:9px;padding:9px 18px;border-radius:999px;
-  background:rgba(40,28,16,.55);border:1px solid rgba(226,196,136,.7);box-shadow:0 0 18px rgba(255,214,140,.25);
-  opacity:0;transition:opacity 1.2s ease 2.2s;animation:hintglow 2.6s ease-in-out infinite}
-@keyframes hintglow{0%,100%{box-shadow:0 0 10px rgba(255,214,140,.15)}50%{box-shadow:0 0 22px rgba(255,214,140,.45)}}
-#intro .hint svg{width:20px;height:20px;flex:none;animation:hintturn 2.8s ease-in-out infinite}
-@keyframes hintturn{0%,100%{transform:rotate(-30deg)}50%{transform:rotate(30deg)}}
 #intro .skip{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:calc(env(safe-area-inset-left,0px) + 14px);z-index:9;
   font-family:var(--f-ui);font-size:.76rem;color:#cdb382;background:rgba(255,240,210,.06);border:1px solid rgba(214,184,124,.35);
   border-radius:999px;padding:7px 14px;cursor:pointer;opacity:0;transition:opacity 1s ease 2.4s}
@@ -247,22 +232,14 @@ input:focus,textarea:focus{outline:2px solid var(--gold-hi);border-color:var(--g
 #intro .names p{margin:0;font-family:"Amiri",serif;font-size:clamp(1rem,4.4vw,1.25rem);color:#6b5434;
   opacity:0;transform:translateY(6px);transition:opacity 1.4s ease 2.2s,transform 1.4s ease 2.2s}
 
-#intro.ready .basmala,#intro.ready .whisper{opacity:1;transform:none}
-#intro.ready .portal{opacity:1;transform:none}
-#intro.ready .hint,#intro.ready .skip{opacity:1}
-#intro.unlocked .hint,#intro.unlocked .skip{opacity:0;transition:opacity .5s ease 0s}
-#intro.unlocked .medal{pointer-events:none}
-#intro.unlocked .medal .pulse{animation:none;opacity:0}
 #intro.unlocked .leaf .glow{opacity:1}
 #intro.unlocked .light{opacity:.55}
 #intro.unlocked .seam{animation:none;opacity:1;box-shadow:0 0 16px 5px rgba(255,232,175,.95),0 0 60px 18px rgba(255,210,130,.5)}
-#intro.open .medal{transition:opacity .7s ease,transform 1.2s cubic-bezier(.5,0,.2,1);opacity:0;transform:translate(-50%,-50%) scale(1.25)}
 #intro.open .leaf.l{transform:rotateY(-106deg)}
 #intro.open .leaf.r{transform:rotateY(106deg)}
 #intro.open .light{opacity:1}
 #intro.open .seam{opacity:0;transition:opacity .9s ease .5s}
 #intro.open .rays{opacity:1}
-#intro.open .basmala,#intro.open .whisper{opacity:0;transition:opacity 1s ease 0s}
 #intro.open .stage{transform:scale(1.6)}
 #intro.reveal .bloom{opacity:1}
 #intro.reveal .names .eyebrow{opacity:1}
@@ -282,6 +259,98 @@ body:not(.revealed) .hero .txt,body:not(.revealed) .hero .hq{animation-play-stat
   #intro .names .n{filter:none;transform:none}
 }
 
+
+/* ---------- scene one: when hearts meet ---------- */
+#intro .meet{position:absolute;inset:0;z-index:6;transition:opacity 1.1s ease}
+#intro .meet::before{content:"";position:absolute;pointer-events:none;
+  inset:calc(env(safe-area-inset-top,0px) + 10px) 10px calc(env(safe-area-inset-bottom,0px) + 10px);
+  border:1px solid rgba(214,184,124,.32);outline:1px solid rgba(214,184,124,.14);outline-offset:-7px;border-radius:14px;
+  opacity:0;transition:opacity 1.6s ease .2s}
+#intro .mtop{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 12vh);text-align:center;padding:0 26px;
+  opacity:0;transform:translateY(10px);transition:opacity 1.6s ease .3s,transform 1.6s ease .3s}
+#intro .mtop svg{width:120px;height:14px;display:block;margin:0 auto 12px}
+#intro .mwhisper{margin:0;font-family:"Amiri",serif;font-size:clamp(1.25rem,5.6vw,1.6rem);line-height:1.7;color:#ecd9ae;text-shadow:0 0 22px rgba(255,214,140,.25)}
+#intro .nm{position:absolute;left:0;top:0;z-index:3;touch-action:none;cursor:grab;will-change:transform;
+  padding:.1em .55em .3em;border-radius:999px;font-family:"Amiri",serif;font-weight:700;font-size:clamp(1.95rem,9vw,2.6rem);line-height:1.3;white-space:nowrap;
+  background:radial-gradient(120% 140% at 50% 25%,rgba(255,232,185,.1),rgba(28,19,10,.45));border:1px solid rgba(226,196,136,.45);
+  box-shadow:0 0 0 4px rgba(226,196,136,.06),0 12px 30px rgba(0,0,0,.35);
+  opacity:0;transition:opacity 1.2s ease .6s,filter .9s ease,box-shadow .3s ease;-webkit-tap-highlight-color:transparent}
+#intro .nm span{background:linear-gradient(180deg,#fbeecb 0%,#e6c785 45%,#b98a3e 78%,#ecd59f 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;pointer-events:none}
+#intro .nm::after{content:"";position:absolute;inset:-6px;border-radius:inherit;border:1px solid rgba(240,214,150,.55);pointer-events:none;animation:nmring 2.8s ease-out infinite}
+#intro .nm.b::after{animation-delay:1.4s}
+@keyframes nmring{0%{transform:scale(.96);opacity:.8}100%{transform:scale(1.18);opacity:0}}
+#intro .nm.grab{cursor:grabbing;box-shadow:0 0 0 4px rgba(226,196,136,.12),0 0 28px rgba(255,214,140,.45),0 16px 34px rgba(0,0,0,.4)}
+#intro .nm.grab::after,#intro.touched .nm::after{animation:none;opacity:0}
+#intro .nm:focus-visible{outline:2px solid #f3dc9c;outline-offset:6px}
+#intro .hz{position:absolute;left:0;top:0;z-index:4;width:52px;height:47px;margin:0;padding:0;border:0;background:none;cursor:pointer;
+  perspective:420px;will-change:transform;-webkit-tap-highlight-color:transparent;opacity:0;transition:opacity 1.4s ease 1s}
+#intro .hz:focus-visible{outline:2px solid #f3dc9c;outline-offset:8px;border-radius:50%}
+#intro .hz3d{position:absolute;inset:0;transform-style:preserve-3d}
+#intro .hz3d i{position:absolute;inset:0;display:block;transform:translateZ(var(--z))}
+#intro .hz3d svg{width:100%;height:100%;display:block;overflow:visible}
+#intro .hz3d .side use{fill:#7a5626}
+#intro .hz3d .front use{fill:url(#heartG)}
+#intro .hz3d .back{transform:translateZ(-7px) rotateY(180deg)}
+#intro .hz3d .back use{fill:url(#heartG)}
+#intro .hz .shine{fill:#fff;opacity:.32}
+#intro .mhalo{position:absolute;left:0;top:0;z-index:2;width:300px;height:300px;margin:-150px 0 0 -150px;pointer-events:none;border-radius:50%;opacity:0;will-change:transform,opacity;
+  background:radial-gradient(circle,rgba(255,236,190,.55) 0%,rgba(255,210,130,.22) 30%,rgba(255,200,120,0) 66%)}
+#intro .mhint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 11vh);text-align:center;padding:0 20px;
+  opacity:0;transition:opacity 1.2s ease 2s}
+#intro .mhint b{font-family:var(--f-ui);font-weight:500;font-size:.98rem;color:#f6e3b4;display:inline-flex;align-items:center;gap:10px;padding:9px 18px;border-radius:999px;
+  background:rgba(40,28,16,.55);border:1px solid rgba(226,196,136,.7);animation:hintglow 2.6s ease-in-out infinite}
+#intro .mhint b i{font-style:normal;display:inline-block;animation:nudgeR 1.6s ease-in-out infinite}
+#intro .mhint b i.l{animation-name:nudgeL}
+@keyframes nudgeR{0%,100%{transform:translateX(0)}50%{transform:translateX(-5px)}}
+@keyframes nudgeL{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+@keyframes hintglow{0%,100%{box-shadow:0 0 10px rgba(255,214,140,.15)}50%{box-shadow:0 0 22px rgba(255,214,140,.45)}}
+#intro .mhint button{display:block;margin:12px auto 0;font-family:var(--f-ui);font-size:.8rem;color:#cdb382;background:none;border:0;padding:6px 10px;cursor:pointer;
+  text-decoration:underline;text-decoration-color:rgba(205,179,130,.45);text-underline-offset:4px}
+#intro .mhint button:focus-visible{outline:2px solid #f3dc9c;outline-offset:3px;border-radius:6px}
+#intro .flash{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 50% 50%,rgba(255,251,238,.95) 0%,rgba(255,228,165,.55) 20%,rgba(255,210,130,0) 58%)}
+#intro .seal{position:absolute;left:50%;top:50%;z-index:8;width:min(48vw,200px);aspect-ratio:1;pointer-events:none;
+  transform:translate(-50%,-50%) scale(.35);opacity:0;transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,1.2,.3,1);will-change:transform}
+#intro .seal svg{width:100%;height:100%;display:block;overflow:visible;transition:transform 1.2s cubic-bezier(.5,0,.2,1),filter 1s ease;
+  filter:drop-shadow(0 14px 26px rgba(0,0,0,.45)) drop-shadow(0 0 16px rgba(255,214,140,.35))}
+#intro .ayah{position:absolute;left:0;right:0;top:calc(50% + min(24vw,100px) + 22px);z-index:8;margin:0;text-align:center;padding:0 20px;
+  font-family:"Amiri",serif;font-weight:700;font-size:clamp(1.45rem,6.6vw,1.9rem);line-height:1.6;
+  background:linear-gradient(180deg,#fbeecb,#dcb874 60%,#f0dba6);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  opacity:0;transform:translateY(10px);filter:blur(6px);transition:opacity 1.4s ease,transform 1.4s ease,filter 1.4s ease}
+
+#intro.ready .meet::before,#intro.ready .nm,#intro.ready .hz,#intro.ready .mhint{opacity:1}
+#intro.ready .mtop{opacity:1;transform:none}
+#intro.met .mhint,#intro.met .skip{opacity:0;transition:opacity .5s ease 0s;pointer-events:none}
+#intro.met .nm{pointer-events:none}
+#intro.met .nm::after{animation:none;opacity:0}
+#intro.met .rays{opacity:.55}
+@keyframes heart3d{0%{transform:scale(1.15) rotateY(0)}55%{transform:scale(2.4) rotateY(250deg)}100%{transform:scale(2.6) rotateY(360deg)}}
+#intro.spin .hz3d{animation:heart3d 1.45s cubic-bezier(.55,0,.2,1) forwards}
+#intro.sealed .nm{opacity:0;filter:blur(8px);transition:opacity .8s ease,filter .8s ease}
+#intro.sealed .hz{opacity:0;transition:opacity .5s ease}
+#intro.sealed .flash{animation:flash 1.4s ease-out}
+@keyframes flash{0%{opacity:0}16%{opacity:1}100%{opacity:0}}
+#intro.sealed .seal{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#intro.sealed .mtop{opacity:0;transition:opacity .8s ease}
+#intro.ayah-in .ayah{opacity:1;transform:none;filter:none}
+#intro.door .meet{opacity:0;pointer-events:none}
+#intro.door .ayah{opacity:0;transition:opacity .8s ease}
+#intro.door .rays{opacity:.25}
+#intro.door .skip{opacity:1;pointer-events:auto;transition:opacity .8s ease 1s}
+#intro.door .basmala{opacity:1;transform:none;transition:opacity 1.2s ease .5s,transform 1.2s ease .5s}
+#intro.door .portal{opacity:1;transform:none;transition:opacity 1.1s ease .15s,transform 1.6s cubic-bezier(.2,.7,.2,1) .15s}
+#intro.unlocked .seal svg{filter:drop-shadow(0 0 22px rgba(255,226,160,.95)) drop-shadow(0 0 50px rgba(255,210,130,.5))}
+#intro.open .seal{opacity:0;transition:opacity .9s ease .1s}
+#intro.open .seal svg{transform:scale(1.3)}
+#intro.open .skip{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){
+  #intro.spin .hz3d{animation:none}
+  #intro .nm::after{display:none}
+  #intro .seal{transition-duration:.7s}
+}
+
+#intro.open .basmala{opacity:0;transition:opacity 1s ease 0s}
 
 /* ---------- duaa counter ---------- */
 .duaa-sec{background:radial-gradient(120% 80% at 50% 40%,#fbf5ea 0%,var(--paper) 60%,var(--paper-2) 100%)}
@@ -356,7 +425,7 @@ body:not(.revealed) .hero .txt,body:not(.revealed) .hero .hq{animation-play-stat
 </head>
 <body>
 <!-- ===== Opening experience: the door of union ===== -->
-<div id="intro" dir="rtl" lang="ar" role="dialog" aria-label="افتح دعوة خطوبة محمود وفاطمة">
+<div id="intro" dir="rtl" lang="ar" role="dialog" aria-label="حين تلتقي القلوب: قرّب اسم محمود من اسم فاطمة لتفتح الدعوة">
   <svg class="girih" aria-hidden="true" width="100%" height="100%">
     <defs>
       <pattern id="girih" width="64" height="64" patternUnits="userSpaceOnUse">
@@ -413,39 +482,55 @@ body:not(.revealed) .hero .txt,body:not(.revealed) .hero .hq{animation-play-stat
         <rect x="40" y="436" width="220" height="7" fill="#c7ae84" stroke="url(#mgold)" stroke-width=".6"/>
         <rect x="30" y="443" width="240" height="7" fill="#bba077" stroke="url(#mgold)" stroke-width=".6"/>
       </svg>
-      <button class="medal" id="medal" type="button" aria-label="أدِر النجمة أو المسها لفتح الدعوة">
-        <svg viewBox="0 0 120 120" aria-hidden="true">
-          <defs>
-            <radialGradient id="medalG" cx=".38" cy=".32" r=".8">
-              <stop offset="0" stop-color="#f1dca7"/><stop offset=".55" stop-color="#c9a463"/><stop offset="1" stop-color="#8a6738"/>
-            </radialGradient>
-            <radialGradient id="starG" cx=".4" cy=".35" r=".75">
-              <stop offset="0" stop-color="#fbf1d8"/><stop offset="1" stop-color="#e2c993"/>
-            </radialGradient>
-          </defs>
-          <circle class="pulse" cx="60" cy="60" r="58" fill="none" stroke="#f0d9a0" stroke-width="1.2"/>
-          <circle cx="60" cy="60" r="56" fill="url(#medalG)" stroke="#f3e2b8" stroke-width=".8"/>
-          <circle cx="60" cy="60" r="49" fill="none" stroke="#6f5228" stroke-width="3" stroke-dasharray="1 5.41" opacity=".55"/>
-          <circle id="medalProg" cx="60" cy="60" r="56" fill="none" stroke="#fff5d6" stroke-width="2.6" stroke-linecap="round"
-                  stroke-dasharray="351.86" stroke-dashoffset="351.86" transform="rotate(-90 60 60)"/>
-          <g id="medalRot">
-            <rect x="32" y="32" width="56" height="56" fill="url(#starG)" stroke="#8a6a3a" stroke-width="1.2"/>
-            <rect x="32" y="32" width="56" height="56" fill="url(#starG)" stroke="#8a6a3a" stroke-width="1.2" transform="rotate(45 60 60)"/>
-            <rect x="32" y="32" width="56" height="56" fill="none" stroke="#8a6a3a" stroke-width="1.2"/>
-            <circle cx="60" cy="60" r="30" fill="#c9a463" stroke="#7a5a2e" stroke-width="1"/>
-            <circle cx="60" cy="60" r="26.5" fill="none" stroke="#f3e2b8" stroke-width=".6"/>
-            <text x="60" y="52" text-anchor="middle" font-family="Amiri, serif" font-weight="700" font-size="13" fill="#4a3416">محمود</text>
-            <path d="M60 67.5c-.4-.4-5.6-3.6-5.6-7.1 0-1.9 1.4-3.2 3-3.2 1.2 0 2.1.7 2.6 1.6.5-.9 1.4-1.6 2.6-1.6 1.6 0 3 1.3 3 3.2 0 3.5-5.2 6.7-5.6 7.1z" fill="#8a2f2a" stroke="#f3e2b8" stroke-width=".5"/>
-            <text x="60" y="82" text-anchor="middle" font-family="Amiri, serif" font-weight="700" font-size="13" fill="#4a3416">فاطمة</text>
-          </g>
-          <ellipse cx="46" cy="36" rx="22" ry="11" fill="#fff" opacity=".13" transform="rotate(-30 46 36)"/>
-        </svg>
-      </button>
     </div>
-    <p class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>أدِر النجمة لتفتح الباب، أو المسها</p>
-    <p class="whisper">بعض الأقدار تأتي كأنها إجابة دعاء</p>
   </div>
   <canvas id="introDust" aria-hidden="true"></canvas>
+  <div class="meet" id="meet">
+    <div class="mtop">
+      <svg viewBox="0 0 120 14" aria-hidden="true"><path d="M0 7H47M73 7H120" stroke="#c9a463" stroke-width=".8"/><path d="M60 .5l6.5 6.5-6.5 6.5-6.5-6.5z" fill="none" stroke="#e2c88f" stroke-width=".9"/><circle cx="60" cy="7" r="1.7" fill="#e2c88f"/></svg>
+      <p class="mwhisper">بعض الأقدار تأتي كأنها إجابة دعاء</p>
+    </div>
+    <div class="mhalo" id="mHalo" aria-hidden="true"></div>
+    <div class="nm a" id="nmA" role="button" tabindex="0" aria-label="اسم محمود، اسحبه نحو فاطمة أو اضغط Enter ليلتقيا"><span>محمود</span></div>
+    <div class="nm b" id="nmB" role="button" tabindex="0" aria-label="اسم فاطمة، اسحبه نحو محمود أو اضغط Enter ليلتقيا"><span>فاطمة</span></div>
+    <button class="hz" id="mHeart" type="button" aria-label="المس القلب ليلتقي الاسمان">
+      <span class="hz3d" id="mHeart3d" aria-hidden="true">
+        <i class="side" style="--z:-6.2px"><svg viewBox="0 0 100 90"><use href="#heartP"/></svg></i>
+        <i class="side" style="--z:-5.4px"><svg viewBox="0 0 100 90"><use href="#heartP"/></svg></i>
+        <i class="side" style="--z:-4.6px"><svg viewBox="0 0 100 90"><use href="#heartP"/></svg></i>
+        <i class="side" style="--z:-3.8px"><svg viewBox="0 0 100 90"><use href="#heartP"/></svg></i>
+        <i class="side" style="--z:-3px"><svg viewBox="0 0 100 90"><use href="#heartP"/></svg></i>
+        <i class="side" style="--z:-2.2px"><svg viewBox="0 0 100 90"><use href="#heartP"/></svg></i>
+        <i class="side" style="--z:-1.4px"><svg viewBox="0 0 100 90"><use href="#heartP"/></svg></i>
+        <i class="side" style="--z:-.6px"><svg viewBox="0 0 100 90"><use href="#heartP"/></svg></i>
+        <i class="back"><svg viewBox="0 0 100 90"><use href="#heartP"/></svg></i>
+        <i class="front" style="--z:0px"><svg viewBox="0 0 100 90"><use href="#heartP"/><ellipse class="shine" cx="30" cy="22" rx="13" ry="7" transform="rotate(-28 30 22)"/></svg></i>
+      </span>
+    </button>
+    <div class="mhint" id="mHint">
+      <b><i>←</i>قرّب الاسمين من بعض<i class="l">→</i></b>
+      <button type="button" id="mAssist">لا تستطيع السحب؟ المس القلب أو هنا ليلتقيا</button>
+    </div>
+  </div>
+  <div class="flash" aria-hidden="true"></div>
+  <div class="seal" id="seal" aria-hidden="true">
+    <svg viewBox="0 0 200 200">
+      <path d="M100.0 3.0Q110.2 9.6 121.6 5.4Q130.1 14.1 142.1 12.6Q148.4 22.9 160.5 24.2Q164.3 35.7 175.8 39.5Q177.1 51.6 187.4 57.9Q185.9 69.9 194.6 78.4Q190.4 89.8 197.0 100.0Q190.4 110.2 194.6 121.6Q185.9 130.1 187.4 142.1Q177.1 148.4 175.8 160.5Q164.3 164.3 160.5 175.8Q148.4 177.1 142.1 187.4Q130.1 185.9 121.6 194.6Q110.2 190.4 100.0 197.0Q89.8 190.4 78.4 194.6Q69.9 185.9 57.9 187.4Q51.6 177.1 39.5 175.8Q35.7 164.3 24.2 160.5Q22.9 148.4 12.6 142.1Q14.1 130.1 5.4 121.6Q9.6 110.2 3.0 100.0Q9.6 89.8 5.4 78.4Q14.1 69.9 12.6 57.9Q22.9 51.6 24.2 39.5Q35.7 35.7 39.5 24.2Q51.6 22.9 57.9 12.6Q69.9 14.1 78.4 5.4Q89.8 9.6 100.0 3.0Z" fill="url(#sealG)" stroke="#f6e6b8" stroke-width=".8"/>
+      <circle cx="100" cy="100" r="84" fill="none" stroke="#6f5228" stroke-width="1.4"/>
+      <circle cx="100" cy="100" r="79" fill="none" stroke="#fff3d0" stroke-width="2" stroke-dasharray="0 6.2" stroke-linecap="round" opacity=".9"/>
+      <circle cx="100" cy="100" r="72" fill="url(#sealIn)" stroke="#7a5a2e" stroke-width="1"/>
+      <g fill="none" stroke="#7a5a2e" stroke-width=".8" opacity=".28">
+        <rect x="52" y="52" width="96" height="96"/><rect x="52" y="52" width="96" height="96" transform="rotate(45 100 100)"/>
+      </g>
+      <text x="100" y="86" text-anchor="middle" font-family="Amiri, serif" font-weight="700" font-size="27" fill="#45300f">محمود</text>
+      <text x="100" y="116" text-anchor="middle" font-family="Amiri, serif" font-size="24" fill="#5a3f18">&amp;</text>
+      <path transform="translate(74 106) scale(0.13) translate(-50 -50)" d="M50 88C18 64 2 44 2 26 2 12 13 2 27 2c10 0 18 6 23 14 5-8 13-14 23-14 14 0 25 10 25 24 0 18-16 38-48 62z" fill="#8a2f2a" stroke="#f6e6b8" stroke-width="3"/>
+      <path transform="translate(126 106) scale(0.13) translate(-50 -50)" d="M50 88C18 64 2 44 2 26 2 12 13 2 27 2c10 0 18 6 23 14 5-8 13-14 23-14 14 0 25 10 25 24 0 18-16 38-48 62z" fill="#8a2f2a" stroke="#f6e6b8" stroke-width="3"/>
+      <text x="100" y="147" text-anchor="middle" font-family="Amiri, serif" font-weight="700" font-size="27" fill="#45300f">فاطمة</text>
+      <ellipse cx="70" cy="52" rx="34" ry="14" fill="#fff" opacity=".14" transform="rotate(-32 70 52)"/>
+    </svg>
+  </div>
+  <p class="ayah" id="mAyah">وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
   <div class="bloom" aria-hidden="true"></div>
   <div class="names" aria-live="polite">
     <p class="eyebrow">حفل خطوبة</p>
@@ -459,6 +544,16 @@ body:not(.revealed) .hero .txt,body:not(.revealed) .hero .hq{animation-play-stat
   <button class="skip" id="skipIntro" type="button">تخطي المقدمة</button>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
+      <path id="heartP" d="M50 88C18 64 2 44 2 26 2 12 13 2 27 2c10 0 18 6 23 14 5-8 13-14 23-14 14 0 25 10 25 24 0 18-16 38-48 62z"/>
+      <linearGradient id="heartG" x1="0" y1="0" x2=".8" y2="1">
+        <stop offset="0" stop-color="#fbeac0"/><stop offset=".35" stop-color="#e2bf74"/><stop offset=".7" stop-color="#b48434"/><stop offset="1" stop-color="#8a6326"/>
+      </linearGradient>
+      <radialGradient id="sealG" cx=".38" cy=".3" r=".85">
+        <stop offset="0" stop-color="#f6e2ae"/><stop offset=".5" stop-color="#cfa65e"/><stop offset="1" stop-color="#8a6534"/>
+      </radialGradient>
+      <radialGradient id="sealIn" cx=".42" cy=".35" r=".8">
+        <stop offset="0" stop-color="#fbf0d4"/><stop offset=".7" stop-color="#e7cf98"/><stop offset="1" stop-color="#cfae6c"/>
+      </radialGradient>
       <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
         <stop offset="0" stop-color="#5a4329"/><stop offset=".55" stop-color="#7a5f3b"/><stop offset="1" stop-color="#4f3a22"/>
       </linearGradient>
@@ -661,7 +756,7 @@ const dust = (() => {
     }
     for (let i = sparks.length - 1; i >= 0; i--){
       const s = sparks[i];
-      s.vx *= .985; s.vy = s.vy * .985 - 6 * dt; s.x += s.vx * dt; s.y += s.vy * dt; s.life -= dt / s.ttl;
+      if (!s.fl){ s.vx *= .985; s.vy = s.vy * .985 - 6 * dt; } s.x += s.vx * dt; s.y += s.vy * dt; s.life -= dt / s.ttl;
       if (s.life <= 0){ sparks.splice(i, 1); continue; }
       x.globalAlpha = Math.min(1, s.life * 1.4) * .9; x.fillStyle = s.c;
       x.beginPath(); x.arc(s.x, s.y, s.r, 0, 7); x.fill();
@@ -671,35 +766,43 @@ const dust = (() => {
   }
   addEventListener("resize", size); size(); requestAnimationFrame(frame);
   return {
-    burst(cx, cy){
+    burst(cx, cy, n = 120, spread = 90){
       if (reduce) return;
       const cols = ["#fff3d2", "#f3dc9c", "#e2c27e", "#ffffff"];
-      for (let i = 0; i < 120; i++){
+      for (let i = 0; i < n; i++){
         const a = R(0, Math.PI * 2), sp = R(20, 150);
-        sparks.push({x: cx + R(-3, 3), y: cy + R(-90, 90), vx: Math.cos(a) * sp, vy: Math.sin(a) * sp * .6 - R(10, 40), r: R(.6, 2.2), life: 1, ttl: R(1.6, 3.2), c: cols[i % 4]});
+        sparks.push({x: cx + R(-3, 3), y: cy + R(-spread, spread), vx: Math.cos(a) * sp, vy: Math.sin(a) * sp * .6 - R(10, 40), r: R(.6, 2.2), life: 1, ttl: R(1.6, 3.2), c: cols[i % 4]});
+      }
+    },
+    stream(fx, fy, tx, ty){                       // one mote gliding from a name into the heart
+      if (reduce || sparks.length > 240) return;
+      const dx = tx - fx, dy = ty - fy, dist = Math.hypot(dx, dy) || 1, sp = R(60, 110);
+      sparks.push({x: fx, y: fy, vx: dx / dist * sp, vy: dy / dist * sp, r: R(.6, 1.7), life: 1, ttl: dist / sp, c: Math.random() < .5 ? "#fff3d2" : "#f3dc9c", fl: 1});
+    },
+    ring(cx, cy){                                 // a soft ring of light expanding from the heart
+      if (reduce) return;
+      for (let i = 0; i < 72; i++){
+        const a = i / 72 * Math.PI * 2, sp = R(120, 170);
+        sparks.push({x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: R(.8, 1.8), life: 1, ttl: R(1.1, 1.6), c: i % 2 ? "#fff3d2" : "#f3dc9c"});
       }
     },
     stop(){ running = false; x.clearRect(0, 0, W, H); }
   };
 })();
 
-/* ===== opening experience: turn the star, the doors open, the names appear ===== */
+/* ===== opening experience «حين تلتقي القلوب»: bring the two names together, the heart becomes a seal, the seal opens the door ===== */
 const intro = (() => {
-  const root = $("intro"), medal = $("medal"), rotG = $("medalRot"), prog = $("medalProg");
-  const stage = root.querySelector(".stage"), portal = root.querySelector(".portal");
+  const root = $("intro"), stage = root.querySelector(".stage"), portal = root.querySelector(".portal");
+  const heart = $("mHeart"), halo = $("mHalo"), seal = $("seal");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const forced = /[?&]intro=1/.test(location.search);
-  const seen = false;   /* the door greets the guest on every visit and refresh */
-  const CIRC = 351.86, NEED = 150;            // degrees of turning that unlock the door
-  let state = "idle", rot = 0, prevAng = 0, dragging = false, moved = false, downAt = 0, sx = 0, sy = 0, lastTick = 0, timers = [];
+  let state = "idle", timers = [], W = 0, H = 0, cx = 0, cy = 0, d0 = 1, dMet = 1, last = 0, bothT = 0;
 
   function finishNow(){
-    root.classList.add("gone"); document.body.classList.remove("locked"); document.body.classList.add("revealed"); dust.stop();
+    root.classList.add("gone"); document.body.classList.remove("locked"); document.body.classList.add("revealed"); dust.stop(); state = "gone";
   }
-  if (seen && !forced){ finishNow(); return {}; }
   document.body.classList.add("locked");
 
-  /* --- soft, optional sound: a latch click and a faint chime, made in code --- */
+  /* --- soft non-verbal glass chime, made in code (no music, no voice) --- */
   let ac = null;
   function audio(){ try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); } catch(e){} return ac; }
   function tone(freq, dur, gain, type, when){
@@ -709,91 +812,166 @@ const intro = (() => {
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
     o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .05);
   }
-  const tickSound = () => tone(2400, .05, .018, "triangle");
-  const latchSound = () => { tone(180, .12, .05, "triangle"); tone(1318, 1.6, .028, "sine", .05); tone(1976, 1.9, .016, "sine", .09); };
+  const meetSound = () => { tone(1318.5, 1.8, .03); tone(1975.5, 2.1, .018, "sine", .07); tone(2637, 1.4, .008, "sine", .12); };
+  const latchSound = () => { tone(180, .12, .045, "triangle"); tone(1046.5, 1.6, .022, "sine", .05); };
   const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch(e){} };
 
-  /* --- medal rendering --- */
-  function draw(){
-    rotG.setAttribute("transform", `rotate(${rot} 60 60)`);
-    const p = Math.min(1, Math.abs(rot) / NEED);
-    if (state === "idle") prog.setAttribute("stroke-dashoffset", (CIRC * (1 - p)).toFixed(1));
-    root.style.setProperty("--p", p.toFixed(3));
-  }
-  function animateRot(to, ms, ease, done){
-    const from = rot, t0 = performance.now();
-    (function step(now){
-      const k = Math.min(1, (now - t0) / ms); rot = from + (to - from) * ease(k); draw();
-      if (k < 1) requestAnimationFrame(step); else done && done();
-    })(t0);
-  }
-  const easeInOut = k => k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2;
-  const easeOut = k => 1 - Math.pow(1 - k, 3);
+  /* --- the two names: محمود on the right, فاطمة on the left --- */
+  const names = [$("nmA"), $("nmB")].map((el, i) => ({el, i, w: 0, h: 0, home: {x: 0, y: 0}, pos: {x: 0, y: 0}, tgt: {x: 0, y: 0}, pid: null, gx: 0, gy: 0, user: false}));
+  const [A, B] = names;
+  const hp = {x: 0, y: 0};                       // heart position
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-  /* --- gesture: turn the star (anywhere on screen works), or simply tap --- */
-  function center(){ const r = medal.getBoundingClientRect(); return [r.left + r.width/2, r.top + r.height/2]; }
-  function angleOf(e){ const [cx, cy] = center(); return Math.atan2(e.clientY - cy, e.clientX - cx) * 180 / Math.PI; }
-  root.addEventListener("pointerdown", e => {
-    if (e.target.closest(".skip")) return;
-    audio();
-    if (state === "reveal"){ leave(); return; }
-    if (state !== "idle") return;
-    dragging = true; moved = false; downAt = performance.now(); sx = e.clientX; sy = e.clientY; prevAng = angleOf(e);
-    try { root.setPointerCapture(e.pointerId); } catch(_){}
-  });
-  root.addEventListener("pointermove", e => {
-    if (!dragging || state !== "idle") return;
-    if (Math.hypot(e.clientX - sx, e.clientY - sy) > 8) moved = true;
-    const a = angleOf(e); let d = a - prevAng; prevAng = a;
-    if (d > 180) d -= 360; if (d < -180) d += 360;
-    rot += d; draw();
-    if (Math.abs(rot) - lastTick >= 22.5){ lastTick += 22.5; tickSound(); buzz(6); }
-    if (Math.abs(rot) >= NEED) unlock(Math.sign(rot));
-  });
-  function release(){
-    if (!dragging) return; dragging = false;
-    if (state !== "idle") return;
-    if (!moved && performance.now() - downAt < 500){            // a simple tap: the star turns by itself
-      state = "auto"; animateRot(NEED, 900, easeInOut, () => { state = "idle"; unlock(1); });
-    } else if (Math.abs(rot) < NEED){                         // let go too early: it settles back gently
-      animateRot(0, 520, easeOut, () => { lastTick = 0; });
-    }
+  function layout(first){
+    W = root.clientWidth; H = root.clientHeight; cx = W / 2; cy = H * .5;
+    names.forEach(n => { n.w = n.el.offsetWidth; n.h = n.el.offsetHeight; });
+    const off = Math.min(W * .3, 170, W / 2 - Math.max(A.w, B.w) / 2 - 16);
+    const dy = Math.min(H * .15, 130);
+    A.home = {x: cx + off, y: cy - dy}; B.home = {x: cx - off, y: cy + dy};
+    dMet = (A.w + B.w) / 2 + 44;
+    d0 = Math.hypot(A.home.x - B.home.x, A.home.y - B.home.y);
+    names.forEach(n => {
+      if (first){ n.pos = {x: n.home.x + (n.i ? -46 : 46), y: n.home.y}; n.tgt = {...n.home}; }
+      else if (!n.user && state === "idle") n.tgt = {...n.home};
+      else { n.tgt.x = clamp(n.tgt.x, n.w / 2 + 6, W - n.w / 2 - 6); n.tgt.y = clamp(n.tgt.y, n.h / 2 + 6, H - n.h / 2 - 6); }
+    });
+    if (first){ hp.x = cx; hp.y = cy; }
   }
-  root.addEventListener("pointerup", release);
-  root.addEventListener("pointercancel", release);
-  medal.addEventListener("keydown", e => {
-    if ((e.key === "Enter" || e.key === " ") && state === "idle"){ e.preventDefault(); state = "auto"; animateRot(NEED, 700, easeInOut, () => { state = "idle"; unlock(1); }); }
+
+  /* --- drag with Pointer Events (finger or mouse) --- */
+  names.forEach(n => {
+    n.el.addEventListener("pointerdown", e => {
+      if (state !== "idle") return;
+      e.preventDefault(); e.stopPropagation(); audio();
+      n.pid = e.pointerId; n.gx = e.clientX - n.pos.x; n.gy = e.clientY - n.pos.y;
+      try { n.el.setPointerCapture(e.pointerId); } catch(_){}
+      n.el.classList.add("grab"); root.classList.add("touched");
+      if (A.pid != null && B.pid != null){           // both names pressed together: they find each other
+        clearTimeout(bothT); bothT = setTimeout(() => { if (A.pid != null && B.pid != null) autoJoin(); }, 260);
+      }
+    });
+    n.el.addEventListener("pointermove", e => {
+      if (n.pid !== e.pointerId || state !== "idle") return;
+      n.user = true;
+      n.tgt.x = clamp(e.clientX - n.gx, n.w / 2 + 6, W - n.w / 2 - 6);
+      n.tgt.y = clamp(e.clientY - n.gy, n.h / 2 + 6, H - n.h / 2 - 6);
+    });
+    const up = e => { if (n.pid !== e.pointerId) return; n.pid = null; n.el.classList.remove("grab"); clearTimeout(bothT); };
+    n.el.addEventListener("pointerup", up); n.el.addEventListener("pointercancel", up); n.el.addEventListener("lostpointercapture", up);
+    n.el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); audio(); autoJoin(); } });
   });
+  heart.addEventListener("click", () => { audio(); autoJoin(); });
+  $("mAssist").addEventListener("click", () => { audio(); autoJoin(); });
+  root.addEventListener("pointerdown", e => { if (state === "reveal" && !e.target.closest(".skip")) leave(); });
   $("skipIntro").addEventListener("click", () => { audio(); startMusic(); leave(true); });
 
-  /* --- the sequence --- */
-  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
-  function unlock(dir){
-    if (state !== "idle") return; state = "unlocking"; dragging = false;
-    prog.setAttribute("stroke-dashoffset", "0");
-    latchSound(); buzz([14, 50, 22]);
-    root.classList.add("unlocked");
-    const target = (dir || 1) * 360;                          // the star completes a full turn and locks upright
-    animateRot(target, reduce ? 10 : 950, easeOut);
-    const pr = portal.getBoundingClientRect(), sr = stage.getBoundingClientRect();
-    stage.style.transformOrigin = `${pr.left - sr.left + pr.width/2}px ${pr.top - sr.top + pr.height*.56}px`;
-    later(() => { state = "open"; root.classList.add("open"); dust.burst(pr.left + pr.width/2, pr.top + pr.height*.56); }, reduce ? 200 : 900);
-    later(() => { state = "reveal"; root.classList.add("reveal"); }, reduce ? 700 : 2100);
-    later(() => leave(), reduce ? 3200 : 7200);
-  }
-  function leave(fast){
-    if (state === "leaving") return; state = "leaving";
-    timers.forEach(clearTimeout);
-    if (fast) root.classList.add("open", "reveal");
-    root.classList.add("leave");
-    document.body.classList.add("revealed");
-    setTimeout(() => { root.classList.add("gone"); document.body.classList.remove("locked"); dust.stop(); }, 1300);
+  function autoJoin(){
+    if (state !== "idle") return;
+    state = "auto"; root.classList.add("touched");
+    names.forEach(n => { n.pid = null; n.el.classList.remove("grab"); });
   }
 
-  /* --- scene one: light up --- */
+  /* --- the living loop: smoothing, magnetic pull, heart grows with nearness --- */
+  function loop(now){
+    if (state === "gone") return;
+    const t = now / 1000, dt = last ? Math.min(.05, t - last) : .016; last = t;
+    let dx = B.pos.x - A.pos.x, dy = B.pos.y - A.pos.y, d = Math.hypot(dx, dy) || .01;
+    const ux = dx / d, uy = dy / d;
+    const magR = dMet + Math.min(110, Math.max(50, (d0 - dMet) * .5));
+    let mag = 0;
+    if (state === "auto"){
+      const k = 1 - Math.exp(-dt * 2.4);
+      A.tgt.x += (cx + dMet * .42 - A.tgt.x) * k; A.tgt.y += (cy - A.tgt.y) * k;
+      B.tgt.x += (cx - dMet * .42 - B.tgt.x) * k; B.tgt.y += (cy - B.tgt.y) * k;
+    } else if (state === "idle" && (A.user || B.user) && d < magR){
+      mag = Math.pow(1 - (d - dMet) / (magR - dMet), 2);       // 0 at the edge of the field, 1 at the meeting point
+      const pull = 120 * mag * dt;
+      if (A.pid == null){ A.tgt.x += ux * pull; A.tgt.y += uy * pull; }
+      if (B.pid == null){ B.tgt.x -= ux * pull; B.tgt.y -= uy * pull; }
+    }
+    names.forEach(n => {
+      const s = 1 - Math.exp(-dt * (n.pid != null ? 22 : 7));
+      n.pos.x += (n.tgt.x - n.pos.x) * s; n.pos.y += (n.tgt.y - n.pos.y) * s;
+    });
+    dx = B.pos.x - A.pos.x; dy = B.pos.y - A.pos.y; d = Math.hypot(dx, dy) || .01;
+    const p = clamp((d0 - d) / (d0 - dMet), 0, 1);
+
+    const lean = state === "idle" ? mag * 10 : 0;                // the names lean toward each other inside the field
+    names.forEach(n => {
+      const sgn = n.i ? -1 : 1, bob = (state === "idle" && n.pid == null && !reduce) ? Math.sin(t * 1.3 + n.i * 2) * 3 : 0;
+      const x = n.pos.x + sgn * (dx / d) * lean, y = n.pos.y + sgn * (dy / d) * lean + bob;
+      n.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) translate(-50%,-50%) scale(${n.pid != null ? 1.06 : 1})`;
+    });
+    const mx = state === "met" || state === "door" ? cx : (A.pos.x + B.pos.x) / 2, my = state === "met" || state === "door" ? cy : (A.pos.y + B.pos.y) / 2;
+    const hs = 1 - Math.exp(-dt * 8); hp.x += (mx - hp.x) * hs; hp.y += (my - hp.y) * hs;
+    const pulse = reduce ? 0 : Math.sin(t * (2.2 + p * 3)) * (.03 + p * .05);
+    const sc = state === "met" ? 1.15 : .5 + p * .62 + pulse;
+    heart.style.transform = `translate3d(${(hp.x - 26).toFixed(1)}px,${(hp.y - 23.5).toFixed(1)}px,0) scale(${sc.toFixed(3)})`;
+    if (state === "idle" || state === "auto") heart.style.filter = `brightness(${(.55 + p * .55).toFixed(2)}) drop-shadow(0 0 ${(4 + p * 18).toFixed(0)}px rgba(255,214,140,${(.25 + p * .6).toFixed(2)}))`;
+    const ho = state === "met" ? 1 : p * .95;
+    halo.style.opacity = ho.toFixed(2);
+    halo.style.transform = `translate3d(${hp.x.toFixed(1)}px,${hp.y.toFixed(1)}px,0) scale(${(.45 + p * 1.1 + (state === "met" ? .6 : 0)).toFixed(2)})`;
+
+    if (!reduce && (state === "idle" || state === "auto") && p > .12 && Math.random() < p * 1.1){   // gold motes flow from the names into the heart
+      const n = Math.random() < .5 ? A : B;
+      dust.stream(n.pos.x + (Math.random() - .5) * n.w * .6, n.pos.y + (Math.random() - .5) * n.h * .5, hp.x, hp.y);
+    }
+    if ((state === "idle" || state === "auto") && Math.abs(dx) < dMet + 12 && Math.abs(dy) < Math.max(A.h, B.h) * .9) met();
+    requestAnimationFrame(loop);
+  }
+
+  /* --- the meeting --- */
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  function met(){
+    state = "met"; names.forEach(n => { n.pid = null; n.el.classList.remove("grab"); });
+    heart.style.filter = "";
+    A.tgt = {x: cx + A.w / 2 + 34, y: cy}; B.tgt = {x: cx - B.w / 2 - 34, y: cy};
+    meetSound(); buzz([16, 40, 26]);
+    root.classList.add("met");
+    dust.burst(cx, cy, 50, 16);
+    later(() => { root.classList.add("spin"); dust.ring(cx, cy); A.tgt.x = Math.min(cx + A.w / 2 + 84, W - A.w / 2 - 8); B.tgt.x = Math.max(cx - B.w / 2 - 84, B.w / 2 + 8); }, reduce ? 100 : 700);
+    later(() => {                                                  // the names melt into the heart, a flash, and the seal appears
+      A.tgt = {x: cx + 10, y: cy}; B.tgt = {x: cx - 10, y: cy};
+      root.classList.add("sealed"); dust.burst(cx, cy, 120, 24); buzz(20);
+    }, reduce ? 500 : 2050);
+    later(() => root.classList.add("ayah-in"), reduce ? 900 : 2800);
+    later(toDoor, reduce ? 2600 : 5200);
+  }
+
+  /* --- the seal travels to the heart of the door, then the door opens --- */
+  function toDoor(){
+    if (state !== "met") return; state = "door";
+    const r = portal.getBoundingClientRect(), ir = root.getBoundingClientRect();
+    const pw = r.width / .96, ph = r.height / .96;                 // the portal is still in its entry pose (translateY 22px, scale .96)
+    const pcx = r.left - ir.left + r.width / 2, pcy = r.top - ir.top + r.height / 2 - 22 + (.58 - .5) * ph;
+    const s = (pw * .46) / seal.offsetWidth;
+    root.classList.add("door");
+    seal.style.transition = `opacity 1s ease, transform ${reduce ? .7 : 1.9}s cubic-bezier(.6,0,.2,1)`;
+    seal.style.transform = `translate(-50%,-50%) translate(${(pcx - W / 2).toFixed(1)}px,${(pcy - H / 2).toFixed(1)}px) scale(${s.toFixed(3)})`;
+    later(() => { root.classList.add("unlocked"); latchSound(); buzz([12, 40, 18]); }, reduce ? 400 : 2000);
+    later(() => {
+      state = "open";
+      const sr = stage.getBoundingClientRect();
+      stage.style.transformOrigin = `${pcx - (sr.left - ir.left)}px ${pcy - (sr.top - ir.top)}px`;
+      root.classList.add("open"); dust.burst(pcx, pcy, 120);
+    }, reduce ? 700 : 2900);
+    later(() => { state = "reveal"; root.classList.add("reveal"); }, reduce ? 1200 : 4100);
+    later(() => leave(), reduce ? 3700 : 8600);
+  }
+  function leave(fast){
+    if (state === "leaving" || state === "gone") return; state = "leaving";
+    timers.forEach(clearTimeout);
+    if (fast) root.classList.add("door", "open", "reveal");
+    root.classList.add("leave");
+    document.body.classList.add("revealed");
+    setTimeout(() => { root.classList.add("gone"); document.body.classList.remove("locked"); dust.stop(); state = "gone"; }, 1300);
+  }
+
+  addEventListener("resize", () => { if (state === "idle" || state === "auto") layout(false); });
+  layout(true);
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("ready")));
-  draw();
-  return {};
+  requestAnimationFrame(loop);
+  return {finishNow};
 })();
 
 /* countdown */
