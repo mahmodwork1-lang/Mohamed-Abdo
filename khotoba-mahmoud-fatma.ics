@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Mahmoud & Fatma//Khotoba Invitation//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:khotoba-mahmoud-fatma-20270101@khotoba-mahmoud-fatma.vercel.app
+DTSTAMP:20261221T220000Z
+DTSTART:20270101T170000Z
+DTEND:20270101T200000Z
+SUMMARY:خطوبة محمود & فاطمة
+LOCATION:منزل الحاج إسماعيل، السلام، الإسكند
+ رية
+DESCRIPTION:بكل الحب ندعوكم لحفل خطوبة محمود و
+ فاطمة\nالجمعة 1 يناير 2027 · بعد العشاء السا
+ عة 7\nاللوكيشن: https://maps.app.goo.gl/UDVjewvZvsiZbXvw5\nال
+ دعوة: https://khotoba-mahmoud-fatma.vercel.app
+URL:https://khotoba-mahmoud-fatma.vercel.app
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:بكرة خطوبة محمود وفاطمة
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:خطوبة محمود وفاطمة بعد ساعتين
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

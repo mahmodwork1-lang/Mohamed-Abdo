@@ -1,3 +1,10 @@
 {
-  "rewrites": [{ "source": "/guests", "destination": "/api/guests" }]
+  "rewrites": [{ "source": "/guests", "destination": "/api/guests" }],
+  "headers": [
+    { "source": "/khotoba-mahmoud-fatma.ics", "headers": [
+      { "key": "Content-Type", "value": "text/calendar; charset=utf-8" },
+      { "key": "Content-Disposition", "value": "inline; filename=\"khotoba-mahmoud-fatma.ics\"" },
+      { "key": "Cache-Control", "value": "public, max-age=300" }
+    ] }
+  ]
 }
