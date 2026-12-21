@@ -1108,6 +1108,18 @@ const firstTouch = () => { if (!playing) startMusic(); };
 const touchEvents = ["pointerdown", "mousedown", "touchstart", "pointerup", "touchend", "click", "keydown"];
 touchEvents.forEach(t => addEventListener(t, firstTouch, true));
 song.addEventListener("playing", () => touchEvents.forEach(t => removeEventListener(t, firstTouch, true)), {once: true});
+
+/* leaving the site (switching app, locking the phone, closing the tab) stops the nasheed; coming back resumes it */
+let pausedByLeave = false;
+function pauseForLeave(){
+  if (playing){ song.pause(); pausedByLeave = true; }
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) pauseForLeave();
+  else if (pausedByLeave){ pausedByLeave = false; song.play().catch(() => { stopMusic(); }); }
+});
+addEventListener("pagehide", () => { pauseForLeave(); song.pause(); });
+addEventListener("blur", () => { if (document.hidden) pauseForLeave(); });
 </script>
 
 </body>
