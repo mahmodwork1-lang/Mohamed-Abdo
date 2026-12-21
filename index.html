@@ -363,7 +363,7 @@ body:not(.revealed) .hero .txt,body:not(.revealed) .hero .hq{animation-play-stat
 /* ---------- duaa counter ---------- */
 .duaa-sec{background:radial-gradient(120% 80% at 50% 40%,#fbf5ea 0%,var(--paper) 60%,var(--paper-2) 100%)}
 .duaa-sec .lead{font-family:"Amiri",serif;font-size:1.15rem;color:var(--ink-soft);margin:-4px 0 4px}
-.duaa{position:relative;width:min(80vw,310px);aspect-ratio:1;margin:6px 0}
+.duaa{position:relative;width:min(86vw,330px);aspect-ratio:1;margin:6px 0}
 .duaa-ring{position:absolute;inset:0;border:0;padding:0;margin:0;border-radius:50%;cursor:pointer;color:var(--ink);
   background:radial-gradient(circle at 50% 38%,#fffdf8 0%,#fbf3e3 55%,#f1e3c6 100%);
   box-shadow:0 0 0 1px #e2cfa2,0 0 0 7px #fbf6ec,0 0 0 8px #d9c08a,0 18px 40px rgba(120,90,40,.22),inset 0 -10px 30px rgba(184,146,79,.12);
@@ -372,15 +372,23 @@ body:not(.revealed) .hero .txt,body:not(.revealed) .hero .hq{animation-play-stat
 .duaa-ring:focus-visible{outline:2px solid var(--gold);outline-offset:10px}
 .duaa-ring svg.deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .duaa-ring .spin{transform-origin:150px 150px;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-.duaa-ring .inner{position:absolute;inset:18%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.duaa-ring .inner{position:absolute;inset:15%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.duaa-ring .prog{transition:stroke-dashoffset .7s cubic-bezier(.3,.8,.3,1);filter:drop-shadow(0 0 3px rgba(214,176,102,.6))}
+.duaa-pos{font-family:"Amiri",serif;font-size:.95rem;color:#a98a55;font-variant-numeric:tabular-nums;direction:ltr;letter-spacing:.02em}
+.duaa-pos b{font-weight:700;font-size:1.3em;background:linear-gradient(180deg,#a37a35 0%,#c9a058 45%,#e6cc8c 60%,#9c7330 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;display:inline-block}
+.duaa-pos b.bump{animation:bump .5s cubic-bezier(.2,1.4,.3,1)}
+.duaa-total{font-family:var(--f-ui);font-size:.74rem;color:var(--ink-soft);opacity:.85}
+.duaa-total b{font-variant-numeric:tabular-nums;color:var(--gold)}
 .duaa-count{font-family:"Amiri",serif;font-weight:700;font-size:clamp(3rem,15vw,3.8rem);line-height:1;
   background:linear-gradient(180deg,#a37a35 0%,#c9a058 45%,#e6cc8c 60%,#9c7330 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
   font-variant-numeric:tabular-nums}
 .duaa-count.bump{animation:bump .5s cubic-bezier(.2,1.4,.3,1)}
 @keyframes bump{0%{transform:scale(.8);filter:drop-shadow(0 0 0 rgba(230,190,110,0))}40%{transform:scale(1.16);filter:drop-shadow(0 0 10px rgba(230,190,110,.9))}100%{transform:scale(1);filter:none}}
-.duaa-text{font-family:"Amiri",serif;font-size:clamp(.92rem,4.1vw,1.05rem);line-height:1.6;color:var(--ink);min-height:3.2em;
-  display:flex;align-items:center;justify-content:center;transition:opacity .22s ease,transform .22s ease}
-.duaa-text.out{opacity:0;transform:translateY(-6px)}
+.duaa-text{font-family:"Amiri",serif;font-weight:700;font-size:clamp(1.05rem,4.8vw,1.22rem);line-height:1.65;color:var(--ink);min-height:5em;
+  display:flex;align-items:center;justify-content:center;transition:opacity .28s ease,transform .28s ease,filter .28s ease}
+.duaa-text.out{opacity:0;transform:translateY(-8px);filter:blur(3px)}
+.duaa-text.in{opacity:0;transform:translateY(8px);filter:blur(3px);transition:none}
 .duaa-tap{font-family:var(--f-ui);font-size:.72rem;color:var(--gold);display:flex;align-items:center;gap:5px}
 .duaa-tap::before,.duaa-tap::after{content:"";width:16px;height:1px;background:currentColor;opacity:.6}
 .duaa .ripple{position:absolute;inset:0;border-radius:50%;pointer-events:none;border:2px solid rgba(214,176,102,.75);animation:ripple .9s ease-out forwards}
@@ -394,7 +402,7 @@ body:not(.revealed) .hero .txt,body:not(.revealed) .hero .hq{animation-play-stat
 .duaa-tools button svg{width:16px;height:16px}
 .duaa-tools button.warn{border-color:#c9a463;color:#8a5a2a;background:#fbf1de}
 .duaa-foot{font-family:"Amiri",serif;font-size:1.05rem;color:var(--ink-soft);margin:0;text-align:center}
-@media (prefers-reduced-motion:reduce){.duaa-count.bump,.duaa .ripple,.duaa .spark{animation:none}.duaa .spark,.duaa .ripple{display:none}.duaa-ring .spin{transition:none}}
+@media (prefers-reduced-motion:reduce){.duaa-pos b.bump,.duaa .ripple,.duaa .spark{animation:none}.duaa .spark,.duaa .ripple{display:none}.duaa-ring .spin{transition:none}}
 
 /* hero photo */
 .hero{padding:14px 14px 0;background:var(--paper)}
@@ -702,6 +710,9 @@ body:not(.revealed) .hero .txt,body:not(.revealed) .hero .hq{animation-play-stat
             <symbol id="dStar" viewBox="-6 -6 12 12"><rect x="-3.6" y="-3.6" width="7.2" height="7.2" fill="#f7ecd2" stroke="#b8924f" stroke-width=".8"/><rect x="-3.6" y="-3.6" width="7.2" height="7.2" fill="#f7ecd2" stroke="#b8924f" stroke-width=".8" transform="rotate(45)"/></symbol>
           </defs>
           <circle cx="150" cy="150" r="140" fill="none" stroke="#c9a463" stroke-width="1"/>
+          <linearGradient id="dProgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9cf8f"/><stop offset=".5" stop-color="#b8924f"/><stop offset="1" stop-color="#8f6d3c"/></linearGradient>
+          <circle class="prog" id="duaaProg" cx="150" cy="150" r="140" fill="none" stroke="url(#dProgG)" stroke-width="3.4" stroke-linecap="round"
+                  stroke-dasharray="879.65" stroke-dashoffset="879.65" transform="rotate(-90 150 150)"/>
           <circle cx="150" cy="150" r="134" fill="none" stroke="#c9a463" stroke-width="1.6" stroke-dasharray="0 6.2" stroke-linecap="round"/>
           <g class="spin" id="duaaSpin">
             <circle cx="150" cy="150" r="122" fill="none" stroke="#dcc493" stroke-width=".8"/>
@@ -710,8 +721,9 @@ body:not(.revealed) .hero .txt,body:not(.revealed) .hero .hq{animation-play-stat
           <circle cx="150" cy="150" r="112" fill="none" stroke="#e6d4ab" stroke-width=".6"/>
         </svg>
         <span class="inner">
-          <span class="duaa-count" id="duaaCount" aria-live="polite">0</span>
-          <span class="duaa-text" id="duaaText">اضغط هنا وادعُ لمحمود وفاطمة</span>
+          <span class="duaa-pos" id="duaaPos"><b id="duaaPosN">0</b> / 100</span>
+          <span class="duaa-text" id="duaaText" aria-live="polite">اضغط هنا وادعُ لمحمود وفاطمة</span>
+          <span class="duaa-total">عدد الدعوات <b id="duaaCount">0</b></span>
           <span class="duaa-tap">اضغط للدعاء</span>
         </span>
       </button>
@@ -1180,19 +1192,124 @@ $("rsvp").addEventListener("submit", e => {
 
 /* ===== duaa counter: each tap adds one, shows the next supplication, and rings a soft glass chime ===== */
 (() => {
-  const DUAA = [
-    "اللهم بارك لهما وبارك عليهما واجمع بينهما في خير",
-    "اللهم ارزقهما المودة والرحمة والسكينة",
-    "اللهم اجعل بيتهما بيتًا عامرًا بذكرك وطاعتك",
-    "اللهم ألّف بين قلبيهما واجمعهما على الخير",
-    "اللهم ارزقهما حياة طيبة وذرية صالحة",
-    "اللهم اجعل كل أيامهما مودة ورحمة ورضا",
-    "اللهم احفظهما من كل سوء وبارك لهما في عمرهما",
-    "اللهم اجعل اجتماعهما اجتماعًا على طاعتك",
-    "اللهم ارزقهما السعادة والرضا وراحة البال",
-    "اللهم اجعل القرآن نورًا في بيتهما وقلبيهما"
+  /* 100 supplications in 10 themes of 10. They are shown in turns across the themes (one from each theme, then the next round),
+     so consecutive taps feel varied; no supplication repeats until all 100 have been shown. */
+  const THEMES = [
+    ["البركة في الزواج", [
+      "اللهم بارك لهما وبارك عليهما واجمع بينهما في خير",
+      "اللهم اجعل زواجهما مباركًا في أوله وآخره",
+      "اللهم بارك في عقدهما واجعله فاتحة خير عليهما",
+      "يا رب اجعل هذا الزواج بابًا لكل خير لهما",
+      "اللهم أنزل البركة على أيامهما وأوقاتهما",
+      "اللهم بارك في كل خطوة يخطوانها معًا",
+      "اللهم اجعل البركة رفيقة بيتهما ما عاشا",
+      "يا رب بارك لهما في بدايتهما وأتمّ عليهما فرحتهما",
+      "اللهم اجعل لقاءهما لقاءً مباركًا تسعد به القلوب",
+      "اللهم بارك لهما في كل ما وهبتهما من نعم"]],
+    ["المودة والرحمة", [
+      "اللهم اجعل بينهما مودة ورحمة لا تنقطع",
+      "اللهم ألّف بين قلبيهما واجمعهما على الخير",
+      "يا رب زِد المحبة بينهما يومًا بعد يوم",
+      "اللهم اجعل كلًّا منهما رحمة للآخر وعونًا له",
+      "اللهم املأ قلبيهما حبًّا صادقًا يرضيك",
+      "اللهم اجعل الرحمة لغة بيتهما واللين طبعه",
+      "يا رب أدِم الألفة بينهما وأبعد عنهما الجفاء",
+      "اللهم اجعل حبهما سببًا لنيل حبك ورضاك",
+      "اللهم ارزقهما قلوبًا رحيمة تعفو وتسامح",
+      "يا رب اجعل المودة بينهما تزداد مع السنين"]],
+    ["السكينة وراحة البال", [
+      "اللهم أنزل السكينة على قلبيهما وبيتهما",
+      "اللهم ارزقهما راحة البال وطمأنينة القلب",
+      "يا رب اجعل كلًّا منهما سكنًا للآخر",
+      "اللهم اجعل بيتهما واحة أمان وهدوء",
+      "اللهم أبعد عنهما القلق والهمّ والحزن",
+      "يا رب املأ أيامهما سلامًا وطمأنينة",
+      "اللهم اجعل قلبيهما مطمئنين بذكرك",
+      "اللهم ارزقهما رضا النفس وسعة الصدر",
+      "يا رب اكتب لهما حياة هادئة هانئة",
+      "اللهم اجعل الطمأنينة تسكن بيتهما في كل حين"]],
+    ["صلاح الحال والهداية", [
+      "اللهم أصلح لهما دينهما ودنياهما",
+      "اللهم اهدهما واهدِ بهما واجعلهما سببًا للخير",
+      "يا رب أصلح حالهما وحال من يحبان",
+      "اللهم أرشدهما إلى ما تحبه وترضاه",
+      "اللهم اجعلهما من الصالحين المصلحين",
+      "يا رب طهّر قلبيهما وأصلح نيتهما",
+      "اللهم وفقهما لكل قول وعمل يقربهما إليك",
+      "اللهم اجعل الخير طريقهما والهدى دليلهما",
+      "يا رب أصلح ما بينك وبينهما وأصلح ذات بينهما",
+      "اللهم حسّن أخلاقهما وزيّن بالإيمان قلبيهما"]],
+    ["الذرية الصالحة", [
+      "اللهم ارزقهما الذرية الصالحة الطيبة",
+      "اللهم اجعل أبناءهما قرة عين لهما",
+      "يا رب هب لهما ذرية بارّة تحمل حبك في قلوبها",
+      "اللهم أنبت ذريتهما نباتًا حسنًا",
+      "اللهم اجعل ذريتهما من حفظة كتابك",
+      "يا رب اجعل أولادهما عونًا لهما في الدنيا وذخرًا في الآخرة",
+      "اللهم بارك لهما في ذريتهما واحفظها من كل سوء",
+      "اللهم اجعل بيتهما عامرًا بأبناء صالحين",
+      "يا رب أقرّ عينيهما بصلاح أبنائهما",
+      "اللهم وفقهما لحسن تربية أبنائهما وارزقهما برّهم"]],
+    ["الحفظ من الشر والفتن", [
+      "اللهم احفظهما من كل سوء ومكروه",
+      "اللهم احفظهما بعينك التي لا تنام",
+      "يا رب احفظ بيتهما من الحسد والعين",
+      "اللهم اصرف عنهما الفتن ما ظهر منها وما بطن",
+      "اللهم أبعد عنهما كل من يريد بهما شرًّا",
+      "يا رب احفظ ودّهما من كل ما يفسده",
+      "اللهم اجعلهما في حفظك وكنفك وأمانك",
+      "اللهم قِهما شر الخلافات ونزغات الشيطان",
+      "يا رب احرس بيتهما بذكرك وبركتك",
+      "اللهم لا تفرّق بينهما ولا تُشمت بهما أحدًا"]],
+    ["الرزق والبركة في البيت", [
+      "اللهم ارزقهما رزقًا حلالًا طيبًا مباركًا فيه",
+      "اللهم وسّع عليهما في رزقهما وبيتهما",
+      "يا رب افتح لهما أبواب رزقك من حيث لا يحتسبان",
+      "اللهم بارك في بيتهما ومالهما وطعامهما",
+      "اللهم أغنهما بحلالك عن حرامك وبفضلك عمن سواك",
+      "يا رب اجعل بيتهما عامرًا بالخير والبركة",
+      "اللهم ارزقهما القناعة والرضا بما قسمت لهما",
+      "اللهم يسّر لهما أمورهما وسهّل لهما كل صعب",
+      "يا رب اجعل الكرم والعطاء من طبع بيتهما",
+      "اللهم ارزقهما بيتًا واسعًا وجيرانًا صالحين"]],
+    ["الثبات على الطاعة", [
+      "اللهم ثبّتهما على طاعتك حتى يلقياك",
+      "اللهم اجعل بيتهما عامرًا بذكرك وطاعتك",
+      "يا رب اجعلهما عونًا لبعضهما على طاعتك",
+      "اللهم اجعل القرآن نورًا في بيتهما وقلبيهما",
+      "اللهم أعنهما على ذكرك وشكرك وحسن عبادتك",
+      "يا رب حبّب إليهما الصلاة وأقرّ بها أعينهما",
+      "اللهم اجعل اجتماعهما اجتماعًا على طاعتك",
+      "اللهم ثبّت قلبيهما على دينك",
+      "يا رب اجعلهما ممن يتواصون بالحق والصبر",
+      "اللهم اجعل الإيمان والخشوع زينة بيتهما"]],
+    ["حسن العشرة والتفاهم", [
+      "اللهم ارزقهما حسن العشرة ولين الكلام",
+      "اللهم اجعل التفاهم بينهما سهلًا والحوار جميلًا",
+      "يا رب اجعل كلًّا منهما سندًا للآخر في الشدة والرخاء",
+      "اللهم ارزقهما الصبر على بعضهما والتغافل عن الزلات",
+      "اللهم أدِم بينهما الاحترام والتقدير",
+      "يا رب اجعل الكلمة الطيبة حاضرة بينهما في كل حين",
+      "اللهم أعنهما على أداء حقوق بعضهما بالمعروف",
+      "اللهم إذا اختلفا فاجعل اختلافهما رحمة وقربًا",
+      "يا رب ارزقهما الحكمة والرفق في كل أمرهما",
+      "اللهم اجعل كلًّا منهما خير رفيق للآخر"]],
+    ["السعادة في الدنيا والآخرة", [
+      "اللهم ارزقهما السعادة في الدنيا والآخرة",
+      "اللهم آتهما في الدنيا حسنة وفي الآخرة حسنة",
+      "يا رب اجعل أيامهما كلها أفراحًا ومسرات",
+      "اللهم اجمعهما في الجنة كما جمعتهما في الدنيا",
+      "اللهم اجعل حياتهما طيبة وخاتمتهما حسنة",
+      "يا رب اكتب لهما فرحًا يدوم وسعادة لا تنقطع",
+      "اللهم اجعلهما من أهل رضوانك وجنتك",
+      "اللهم أطل عمرهما في طاعتك وأحسن عملهما",
+      "يا رب أتمّ عليهما نعمتك ورضاك",
+      "اللهم اجعل هذه البداية بداية سعادة دائمة لهما"]]
   ];
+  const DUAA = [];
+  for (let round = 0; round < 10; round++) THEMES.forEach(([, list]) => DUAA.push(list[round]));
   const btn = $("duaaBtn"), box = $("duaaBox"), countEl = $("duaaCount"), textEl = $("duaaText"), spin = $("duaaSpin");
+  const posEl = $("duaaPosN"), prog = $("duaaProg"), CIRC = 879.65, N = DUAA.length;
   const muteBtn = $("duaaMute"), resetBtn = $("duaaReset");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const store = {
@@ -1247,15 +1364,23 @@ $("rsvp").addEventListener("submit", e => {
       ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg><span>النغمة مكتومة</span>'
       : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>النغمة شغالة</span>';
   }
+  let swapT = 0;
   function setText(str, animate){
-    if (!animate || reduce){ textEl.textContent = str; return; }
-    textEl.classList.add("out");
-    setTimeout(() => { textEl.textContent = str; textEl.classList.remove("out"); }, 200);
+    clearTimeout(swapT);
+    if (!animate || reduce){ textEl.classList.remove("out", "in"); textEl.textContent = str; return; }
+    textEl.classList.remove("in"); textEl.classList.add("out");             // the old supplication drifts up and fades,
+    swapT = setTimeout(() => {                                             // the new one rises softly into place
+      textEl.textContent = str; textEl.classList.remove("out"); textEl.classList.add("in");
+      void textEl.offsetWidth; textEl.classList.remove("in");
+    }, 260);
   }
+  const posOf = c => c > 0 ? (c - 1) % N + 1 : 0;                          // 1..100, back to 1 after 100
   function paint(animate){
-    countEl.textContent = count;
-    btn.setAttribute("aria-label", `عدد الدعوات ${count}. اضغط لتدعو لمحمود وفاطمة`);
-    setText(count > 0 ? DUAA[(count - 1) % DUAA.length] : "اضغط هنا وادعُ لمحمود وفاطمة", animate);
+    const pos = posOf(count);
+    countEl.textContent = count; posEl.textContent = pos;
+    prog.style.strokeDashoffset = (CIRC * (1 - pos / N)).toFixed(2);
+    btn.setAttribute("aria-label", `الدعاء ${pos} من ${N}، وعدد الدعوات ${count}. اضغط لتدعو لمحمود وفاطمة`);
+    setText(count > 0 ? DUAA[pos - 1] : "اضغط هنا وادعُ لمحمود وفاطمة", animate);
   }
   function sparkle(){
     if (reduce) return;
@@ -1275,7 +1400,7 @@ $("rsvp").addEventListener("submit", e => {
   btn.addEventListener("click", () => {
     count += 1; store.set("mf-duaa-count", String(count));
     chime();
-    countEl.classList.remove("bump"); void countEl.offsetWidth; countEl.classList.add("bump");
+    posEl.classList.remove("bump"); void posEl.offsetWidth; posEl.classList.add("bump");
     turn += 45; spin.style.transform = `rotate(${turn}deg)`;
     sparkle(); paint(true);
   });
