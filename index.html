@@ -54,6 +54,7 @@ body{
   padding-block:0 40px;
 }
 body.locked{overflow:hidden}
+body.locked:not(.revealed) .wrap{visibility:hidden}  /* nothing behind the opening is painted while it plays */
 
 
 /* ---------- save the date: burgundy calendar card ---------- */
@@ -571,7 +572,6 @@ body:not(.revealed) .hero .txt,body:not(.revealed) .hero .hq{animation-play-stat
 @media (prefers-reduced-motion:reduce){.hero .photo img{animation:none}}
 </style>
 
-<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zy4dqjhfm3");</script>
 </head>
 <body>
 <!-- ===== Opening experience: the door of union ===== -->
@@ -1036,22 +1036,24 @@ const dust = (() => {
   let W = 0, H = 0, d = 1, motes = [], bokeh = [], sparks = [], running = true, last = 0;
   const R = (a, b) => a + Math.random() * (b - a);
   function size(){
-    d = Math.min(devicePixelRatio || 1, 2); W = c.clientWidth; H = c.clientHeight;
+    W = c.clientWidth; H = c.clientHeight;
+    d = Math.max(1, Math.min(devicePixelRatio || 1, 2, Math.sqrt(1.1e6 / Math.max(1, W * H))));   // keep the canvas light on big tablet screens
     c.width = Math.round(W * d); c.height = Math.round(H * d); x.setTransform(d, 0, 0, d, 0, 0);
     if (!motes.length){
       motes = Array.from({length: Math.round(Math.min(70, W * H / 9000))}, () => ({x: R(0, W), y: R(0, H), r: R(.5, 1.7), v: R(4, 14), s: R(-4, 4), ph: R(0, 6.3), f: R(.6, 1.6)}));
       bokeh = Array.from({length: 9}, () => ({x: R(0, W), y: R(0, H), r: R(18, 46), v: R(2, 6), ph: R(0, 6.3)}));
     }
   }
+  const bk = document.createElement("canvas"); bk.width = bk.height = 96;          // one soft bokeh disc, drawn once and reused
+  (() => { const g = bk.getContext("2d"), r = g.createRadialGradient(48, 48, 0, 48, 48, 48);
+    r.addColorStop(0, "rgba(255,226,160,.10)"); r.addColorStop(1, "rgba(255,210,130,0)"); g.fillStyle = r; g.fillRect(0, 0, 96, 96); })();
   function frame(now){
     if (!running) return;
     const t = now / 1000, dt = last ? Math.min(.05, t - last) : 0; last = t;
     x.clearRect(0, 0, W, H);
     for (const b of bokeh){
       b.y -= b.v * dt; if (b.y < -b.r) { b.y = H + b.r; b.x = R(0, W); }
-      const g = x.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
-      g.addColorStop(0, "rgba(255,226,160,.10)"); g.addColorStop(1, "rgba(255,210,130,0)");
-      x.globalAlpha = .6 + Math.sin(t * .7 + b.ph) * .4; x.fillStyle = g; x.beginPath(); x.arc(b.x, b.y, b.r, 0, 7); x.fill();
+      x.globalAlpha = .6 + Math.sin(t * .7 + b.ph) * .4; x.drawImage(bk, b.x - b.r, b.y - b.r, b.r * 2, b.r * 2);
     }
     x.fillStyle = "#f3dc9c";
     for (const m of motes){
@@ -1209,7 +1211,8 @@ const intro = (() => {
         const tilt = sway + (h.i ? 1 : -1) * p * 10;          // each heart leans toward the other as they near
         const sc = (h.pid != null ? 1.05 : 1) + p * .06;
         h.el.style.transform = `translate3d(${(x - HS / 2).toFixed(1)}px,${(y - HS * .45).toFixed(1)}px,0) rotate(${tilt.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
-        h.el.style.setProperty("--gl", (8 + p * 22).toFixed(0) + "px"); h.el.style.setProperty("--ga", (.3 + p * .6).toFixed(2));
+        const q = Math.round(p * 5);                     // glow changes in a few steps only: a new filter radius every frame stalls tablets
+        if (h.q !== q){ h.q = q; h.el.style.setProperty("--gl", (8 + q * 4.4).toFixed(0) + "px"); h.el.style.setProperty("--ga", (.3 + q * .12).toFixed(2)); }
         h.vis = {x, y, r: tilt, s: sc};
       });
       hp.x = (A.pos.x + B.pos.x) / 2; hp.y = (A.pos.y + B.pos.y) / 2;
@@ -1231,6 +1234,7 @@ const intro = (() => {
   function touch(){
     state = "pause"; hearts.forEach(h => { h.pid = null; h.el.classList.remove("grab"); });
     root.classList.add("met"); buzz(12);
+    setTimeout(() => { if (state !== "leaving" && state !== "gone") leave(true); }, 24000);   // safety net on very slow devices
     const th = $("mThread"), a = A.vis, b = B.vis, len = Math.hypot(b.x - a.x, b.y - a.y);
     th.style.width = len.toFixed(1) + "px";
     th.style.transform = `translate(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px) rotate(${Math.atan2(b.y - a.y, b.x - a.x)}rad)`;
@@ -1993,16 +1997,21 @@ $("shareBtn").addEventListener("click", () => {
 (() => {
   const c = $("dust"); if (!c) return; const x = c.getContext("2d");
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  let w, h, pts = [];
-  const size = () => { const r = c.getBoundingClientRect(), d = devicePixelRatio||1; w = c.width = r.width*d; h = c.height = r.height*d;
+  let w, h, pts = [], on = false, vis = true, raf = 0;
+  const spr = document.createElement("canvas"); spr.width = spr.height = 64;
+  (() => { const g = spr.getContext("2d"), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, "#fff3c8"); r.addColorStop(1, "rgba(216,180,106,0)"); g.fillStyle = r; g.fillRect(0, 0, 64, 64); })();
+  const size = () => { const r = c.getBoundingClientRect(), d = Math.min(devicePixelRatio||1, 1.5); w = c.width = r.width*d; h = c.height = r.height*d;
     pts = Array.from({length:45}, () => ({x:Math.random()*w, y:Math.random()*h, r:(Math.random()*1.8+.6)*d, v:(Math.random()*.35+.1)*d, a:Math.random()*6.28, dx:(Math.random()-.5)*.2*d})); };
   const draw = () => { x.clearRect(0,0,w,h);
     for (const p of pts){ p.y -= p.v; p.x += p.dx; p.a += .03; if (p.y < -4){ p.y = h+4; p.x = Math.random()*w; }
       const al = .35 + Math.sin(p.a)*.35; x.globalAlpha = Math.max(0, al);
-      const g = x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*3); g.addColorStop(0,"#fff3c8"); g.addColorStop(1,"rgba(216,180,106,0)");
-      x.fillStyle = g; x.beginPath(); x.arc(p.x,p.y,p.r*3,0,7); x.fill(); }
-    requestAnimationFrame(draw); };
-  addEventListener("resize", size); size(); draw();
+      x.drawImage(spr, p.x - p.r*3, p.y - p.r*3, p.r*6, p.r*6); }
+    raf = on ? requestAnimationFrame(draw) : 0; };
+  const sync = () => { on = vis && !document.hidden && !document.body.classList.contains("locked"); if (on && !raf) raf = requestAnimationFrame(draw); };
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => { vis = es[0].isIntersecting; sync(); }).observe(c);
+  document.addEventListener("visibilitychange", sync);
+  new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  addEventListener("resize", size); size(); sync();
 })();
 
 /* song */
@@ -2041,5 +2050,17 @@ addEventListener("blur", () => { if (document.hidden) pauseForLeave(); });
 
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>
+/* Clarity starts only after the opening animation, so recording never slows the hearts or the door */
+(function(){
+  var started = false;
+  function start(){ if (started) return; started = true;
+    (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zy4dqjhfm3");
+  }
+  function check(){ if (!document.body.classList.contains("locked")) setTimeout(start, 1500); }
+  new MutationObserver(check).observe(document.body, {attributes:true, attributeFilter:["class"]});
+  setTimeout(check, 3000);
+})();
+</script>
 </body>
 </html>
